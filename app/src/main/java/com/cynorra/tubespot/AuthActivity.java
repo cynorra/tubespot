@@ -33,10 +33,31 @@ public class AuthActivity extends AppCompatActivity {
                     String accessToken = uri.getFragment(); // Implicit grant returns token in fragment
                     if (accessToken != null && accessToken.contains("access_token=")) {
                         String token = accessToken.split("access_token=")[1].split("&")[0];
-                        // TODO: Save token to SharedPreferences or Firebase
-                        Toast.makeText(AuthActivity.this, "Giriş Başarılı!", Toast.LENGTH_SHORT).show();
-                        startActivity(new Intent(AuthActivity.this, MainActivity.class));
-                        finish();
+                        
+                        // Save token to SharedPreferences
+                        getSharedPreferences("SpotifyPrefs", MODE_PRIVATE).edit()
+                                .putString("spotify_token", token)
+                                .apply();
+                                
+                        // Sign in anonymously to Firebase
+                        com.cynorra.tubespot.data.remote.FirebaseManager.getInstance().getAuth().signInAnonymously()
+                            .addOnCompleteListener(task -> {
+                                if (task.isSuccessful()) {
+                                    String userId = task.getResult().getUser().getUid();
+                                    // Save initial user data
+                                    java.util.Map<String, Object> userData = new java.util.HashMap<>();
+                                    userData.put("createdAt", com.google.firebase.firestore.FieldValue.serverTimestamp());
+                                    userData.put("spotifyToken", token); // for reference
+                                    com.cynorra.tubespot.data.remote.FirebaseManager.getInstance().getDb()
+                                        .collection("users").document(userId).set(userData, com.google.firebase.firestore.SetOptions.merge());
+                                        
+                                    Toast.makeText(AuthActivity.this, "Giriş Başarılı!", Toast.LENGTH_SHORT).show();
+                                    startActivity(new Intent(AuthActivity.this, MainActivity.class));
+                                    finish();
+                                } else {
+                                    Toast.makeText(AuthActivity.this, "Firebase Giriş Hatası!", Toast.LENGTH_SHORT).show();
+                                }
+                            });
                     }
                     return true;
                 }
