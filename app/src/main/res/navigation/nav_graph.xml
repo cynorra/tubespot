@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/nav_feed">
+
+    <fragment
+        android:id="@+id/nav_feed"
+        android:name="com.cynorra.tubespot.presentation.feed.FeedFragment"
+        android:label="Feed"
+        tools:layout="@layout/fragment_feed" />
+
+    <fragment
+        android:id="@+id/nav_match"
+        android:name="com.cynorra.tubespot.presentation.match.MatchFragment"
+        android:label="Match"
+        tools:layout="@layout/fragment_match" />
+
+    <fragment
+        android:id="@+id/nav_concert"
+        android:name="com.cynorra.tubespot.presentation.concert.ConcertFragment"
+        android:label="Concerts"
+        tools:layout="@layout/fragment_concert" />
+
+    <fragment
+        android:id="@+id/nav_collab"
+        android:name="com.cynorra.tubespot.presentation.collab.CollabFragment"
+        android:label="Collab"
+        tools:layout="@layout/fragment_collab" />
+
+    <fragment
+        android:id="@+id/nav_profile"
+        android:name="com.cynorra.tubespot.presentation.profile.ProfileFragment"
+        android:label="Profile"
+        tools:layout="@layout/fragment_profile" />
+</navigation>

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "787597396926",
+    "project_id": "tubespot-61a46",
+    "storage_bucket": "tubespot-61a46.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:787597396926:android:558621fec1f78aa69507ef",
+        "android_client_info": {
+          "package_name": "com.cynorra.tubespot"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC15UISp66q2PGbwUUqfxbRrO7LuhnZxRM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
