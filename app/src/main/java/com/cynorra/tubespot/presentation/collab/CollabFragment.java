@@ -8,10 +8,14 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 import com.cynorra.tubespot.R;
 
 public class CollabFragment extends Fragment {
     private CollabViewModel viewModel;
+    private CollabAdapter adapter;
+    private RecyclerView rvCollab;
 
     @Nullable
     @Override
@@ -22,12 +26,20 @@ public class CollabFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        
         viewModel = new ViewModelProvider(this).get(CollabViewModel.class);
+        adapter = new CollabAdapter();
         
-        viewModel.getCollabUsersLiveData().observe(getViewLifecycleOwner(), users -> {
-            // update UI
+        rvCollab = view.findViewById(R.id.rvCollab);
+        if(rvCollab != null) {
+            rvCollab.setLayoutManager(new LinearLayoutManager(getContext()));
+            rvCollab.setAdapter(adapter);
+        }
+
+        viewModel.getCollabsLiveData().observe(getViewLifecycleOwner(), collabs -> {
+            adapter.setCollabs(collabs);
         });
-        
-        viewModel.loadCollabUsers();
+
+        viewModel.loadCollabs();
     }
 }

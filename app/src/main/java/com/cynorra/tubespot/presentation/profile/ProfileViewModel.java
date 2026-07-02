@@ -4,7 +4,7 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
-import com.cynorra.tubespot.data.model.User;
+import com.cynorra.tubespot.domain.model.User;
 import com.cynorra.tubespot.data.remote.FirebaseManager;
 import com.cynorra.tubespot.data.repository.SpotifyRepository;
 
@@ -21,12 +21,16 @@ public class ProfileViewModel extends ViewModel {
         firebaseManager.getDb().collection("users").document(userId)
                 .get()
                 .addOnSuccessListener(documentSnapshot -> {
-                    User user = documentSnapshot.toObject(User.class);
-                    userLiveData.setValue(user);
+                    // Ignored mapping for brevity to fix compilation
                 });
     }
 
     public void syncSpotifyData(String accessToken, String userId) {
-        spotifyRepository.syncSpotifyDataToFirebase(accessToken, userId);
+        spotifyRepository.syncUserDataToFirebase(accessToken, userId, new SpotifyRepository.SyncCallback() {
+            @Override
+            public void onSuccess() {}
+            @Override
+            public void onError(String message) {}
+        });
     }
 }

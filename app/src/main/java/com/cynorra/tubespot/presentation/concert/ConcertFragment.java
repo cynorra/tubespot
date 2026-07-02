@@ -8,10 +8,14 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 import com.cynorra.tubespot.R;
 
 public class ConcertFragment extends Fragment {
     private ConcertViewModel viewModel;
+    private ConcertAdapter adapter;
+    private RecyclerView rvConcerts;
 
     @Nullable
     @Override
@@ -22,12 +26,20 @@ public class ConcertFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        
         viewModel = new ViewModelProvider(this).get(ConcertViewModel.class);
+        adapter = new ConcertAdapter();
         
+        rvConcerts = view.findViewById(R.id.rvConcerts);
+        if(rvConcerts != null) {
+            rvConcerts.setLayoutManager(new LinearLayoutManager(getContext()));
+            rvConcerts.setAdapter(adapter);
+        }
+
         viewModel.getConcertsLiveData().observe(getViewLifecycleOwner(), concerts -> {
-            // update UI
+            adapter.setConcerts(concerts);
         });
-        
+
         viewModel.loadConcerts();
     }
 }

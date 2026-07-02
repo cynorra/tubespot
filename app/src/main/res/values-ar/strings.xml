@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">TubeSpot</string>
+    <string name="common_artists">مشترك: %s</string>
+    <string name="match_score">%d%% تطابق</string>
+    <string name="currently_playing">يستمع الآن: %s</string>
+    <string name="currently_playing_same">أنتم تستمعون لنفس الأغنية!</string>
+    <string name="last_message">آخر رسالة...</string>
+    <string name="btn_connect">تواصل</string>
+    <string name="role_listener">مستمع</string>
+    <string name="role_musician">موسيقي</string>
+    <string name="no_instrument">لا يوجد</string>
+</resources>

@@ -4,16 +4,13 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
-import android.widget.ImageView;
 import android.widget.TextView;
-
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
-
 import com.bumptech.glide.Glide;
 import com.cynorra.tubespot.R;
-import com.cynorra.tubespot.data.model.User;
-
+import com.cynorra.tubespot.domain.model.User;
+import com.google.android.material.imageview.ShapeableImageView;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -35,10 +32,18 @@ public class FeedAdapter extends RecyclerView.Adapter<FeedAdapter.UserViewHolder
     @Override
     public void onBindViewHolder(@NonNull UserViewHolder holder, int position) {
         User user = users.get(position);
-        holder.tvDisplayName.setText(user.getDisplayName() != null ? user.getDisplayName() : "Unknown");
-        holder.tvCurrentlyPlaying.setText(user.getCurrentlyPlaying() != null ? "Listening: " + user.getCurrentlyPlaying() : "Offline");
+        holder.tvName.setText(user.getName());
+        holder.tvRole.setText(user.getRole() + " • " + user.getInstrument());
         
-        String topArtistsStr = "Top Artists: ";
+        TextView tvCurrentlyPlaying = holder.itemView.findViewById(R.id.tvCurrentlyPlaying);
+        if (user.getCurrentlyPlaying() != null && !user.getCurrentlyPlaying().isEmpty()) {
+            tvCurrentlyPlaying.setVisibility(View.VISIBLE);
+            tvCurrentlyPlaying.setText("🎵 " + user.getCurrentlyPlaying());
+        } else {
+            tvCurrentlyPlaying.setVisibility(View.GONE);
+        }
+
+        String topArtistsStr = "Ortak: ";
         if (user.getTopArtists() != null && !user.getTopArtists().isEmpty()) {
             topArtistsStr += String.join(", ", user.getTopArtists());
         }
@@ -47,12 +52,11 @@ public class FeedAdapter extends RecyclerView.Adapter<FeedAdapter.UserViewHolder
         if (user.getPhotoUrl() != null && !user.getPhotoUrl().isEmpty()) {
             Glide.with(holder.itemView.getContext())
                     .load(user.getPhotoUrl())
-                    .circleCrop()
-                    .into(holder.ivProfilePic);
+                    .into(holder.ivProfile);
         }
 
-        holder.btnCollab.setOnClickListener(v -> {
-            // Match request logic goes here
+        holder.btnConnect.setOnClickListener(v -> {
+            // Connect request logic goes here
         });
     }
 
@@ -62,19 +66,20 @@ public class FeedAdapter extends RecyclerView.Adapter<FeedAdapter.UserViewHolder
     }
 
     static class UserViewHolder extends RecyclerView.ViewHolder {
-        ImageView ivProfilePic;
-        TextView tvDisplayName;
-        TextView tvCurrentlyPlaying;
+        ShapeableImageView ivProfile;
+        TextView tvName;
+        TextView tvRole;
         TextView tvTopArtists;
-        Button btnCollab;
+        Button btnConnect;
 
         public UserViewHolder(@NonNull View itemView) {
             super(itemView);
-            ivProfilePic = itemView.findViewById(R.id.ivProfilePic);
-            tvDisplayName = itemView.findViewById(R.id.tvDisplayName);
-            tvCurrentlyPlaying = itemView.findViewById(R.id.tvCurrentlyPlaying);
+            ivProfile = itemView.findViewById(R.id.ivProfile);
+            tvName = itemView.findViewById(R.id.tvName);
+            tvRole = itemView.findViewById(R.id.tvRole);
             tvTopArtists = itemView.findViewById(R.id.tvTopArtists);
-            btnCollab = itemView.findViewById(R.id.btnCollab);
+            btnConnect = itemView.findViewById(R.id.btnConnect);
         }
     }
 }
+

@@ -3,20 +3,19 @@ package com.cynorra.tubespot.presentation.collab;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
-import com.cynorra.tubespot.data.model.User;
-import java.util.ArrayList;
+import com.cynorra.tubespot.domain.model.User;
+
 import java.util.List;
 
 public class CollabViewModel extends ViewModel {
-    private final MutableLiveData<List<User>> collabUsersLiveData = new MutableLiveData<>();
+    private MutableLiveData<List<User>> collabsLiveData = new MutableLiveData<>();
 
-    public LiveData<List<User>> getCollabUsersLiveData() {
-        return collabUsersLiveData;
+    public LiveData<List<User>> getCollabsLiveData() {
+        return collabsLiveData;
     }
 
-    public void loadCollabUsers() {
-        // Mock data
-        List<User> mockList = new ArrayList<>();
-        collabUsersLiveData.setValue(mockList);
+    public void loadCollabs() {
+        // Fetch from Firebase (TODO: implement real fetch logic, currently returns empty)
+        collabsLiveData.setValue(new java.util.ArrayList<>());
     }
 }

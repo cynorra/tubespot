@@ -10,11 +10,14 @@
         <!-- Secondary brand color. -->
         <item name="colorSecondary">@color/colorPrimary</item>
         <item name="colorSecondaryVariant">@color/colorPrimaryVariant</item>
-        <item name="colorOnSecondary">@color/colorOnPrimary</item>
+        <item name="colorOnSecondary">@color/colorTextSecondary</item>
         
         <!-- Status bar color. -->
         <item name="android:statusBarColor" tools:targetApi="l">@color/colorBackground</item>
-        <item name="android:navigationBarColor">@color/colorBackground</item>
+        <!-- Navigation bar color. -->
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
         
         <!-- Background and Surface -->
         <item name="android:colorBackground">@color/colorBackground</item>
@@ -32,5 +35,10 @@
         <item name="itemIconTint">@color/nav_item_color_state</item>
         <item name="itemTextColor">@color/nav_item_color_state</item>
         <item name="itemRippleColor">@color/glassBackground</item>
+    </style>
+    
+    <style name="CircleImageView" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
     </style>
 </resources>

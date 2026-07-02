@@ -4,19 +4,18 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-
 import com.cynorra.tubespot.R;
 
 public class MatchFragment extends Fragment {
     private MatchViewModel viewModel;
-    private RecyclerView rvMatches;
+    private MatchAdapter adapter;
+    private RecyclerView rvMatch;
 
     @Nullable
     @Override
@@ -27,13 +26,18 @@ public class MatchFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-
+        
         viewModel = new ViewModelProvider(this).get(MatchViewModel.class);
-        rvMatches = view.findViewById(R.id.rvMatches);
-        rvMatches.setLayoutManager(new LinearLayoutManager(getContext()));
+        adapter = new MatchAdapter();
+        
+        rvMatch = view.findViewById(R.id.rvMatches);
+        if(rvMatch != null) {
+            rvMatch.setLayoutManager(new LinearLayoutManager(getContext()));
+            rvMatch.setAdapter(adapter);
+        }
 
         viewModel.getMatchesLiveData().observe(getViewLifecycleOwner(), matches -> {
-            // Update adapter here
+            adapter.setMatches(matches);
         });
 
         viewModel.loadMatches();

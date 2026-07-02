@@ -13,7 +13,7 @@ import androidx.appcompat.app.AppCompatActivity;
 public class AuthActivity extends AppCompatActivity {
 
     private WebView webView;
-    private static final String CLIENT_ID = "REPLACE_WITH_YOUR_SPOTIFY_CLIENT_ID";
+    private static final String CLIENT_ID = "049362f3e6c04e2ca26af07cd2d6174f";
     private static final String REDIRECT_URI = "tubespot://callback";
     private static final String SCOPES = "user-top-read user-read-currently-playing";
 
@@ -44,16 +44,22 @@ public class AuthActivity extends AppCompatActivity {
                             .addOnCompleteListener(task -> {
                                 if (task.isSuccessful()) {
                                     String userId = task.getResult().getUser().getUid();
-                                    // Save initial user data
-                                    java.util.Map<String, Object> userData = new java.util.HashMap<>();
-                                    userData.put("createdAt", com.google.firebase.firestore.FieldValue.serverTimestamp());
-                                    userData.put("spotifyToken", token); // for reference
-                                    com.cynorra.tubespot.data.remote.FirebaseManager.getInstance().getDb()
-                                        .collection("users").document(userId).set(userData, com.google.firebase.firestore.SetOptions.merge());
-                                        
-                                    Toast.makeText(AuthActivity.this, "Giriş Başarılı!", Toast.LENGTH_SHORT).show();
-                                    startActivity(new Intent(AuthActivity.this, MainActivity.class));
-                                    finish();
+                                    
+                                    new com.cynorra.tubespot.data.repository.SpotifyRepository().syncUserDataToFirebase(
+                                        token, userId, new com.cynorra.tubespot.data.repository.SpotifyRepository.SyncCallback() {
+                                            @Override
+                                            public void onSuccess() {
+                                                Toast.makeText(AuthActivity.this, "Giriş ve Senkronizasyon Başarılı!", Toast.LENGTH_SHORT).show();
+                                                startActivity(new Intent(AuthActivity.this, MainActivity.class));
+                                                finish();
+                                            }
+
+                                            @Override
+                                            public void onError(String message) {
+                                                Toast.makeText(AuthActivity.this, "Senkronizasyon Hatası: " + message, Toast.LENGTH_LONG).show();
+                                            }
+                                        }
+                                    );
                                 } else {
                                     Toast.makeText(AuthActivity.this, "Firebase Giriş Hatası!", Toast.LENGTH_SHORT).show();
                                 }

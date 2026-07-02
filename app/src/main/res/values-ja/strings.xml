@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">TubeSpot</string>
+    <string name="common_artists">共通: %s</string>
+    <string name="match_score">%d%% マッチ</string>
+    <string name="currently_playing">再生中: %s</string>
+    <string name="currently_playing_same">同じ曲を聴いています！</string>
+    <string name="last_message">最後のメッセージ...</string>
+    <string name="btn_connect">接続</string>
+    <string name="role_listener">リスナー</string>
+    <string name="role_musician">ミュージシャン</string>
+    <string name="no_instrument">なし</string>
+</resources>

@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">TubeSpot</string>
+    <string name="common_artists">Common: %s</string>
+    <string name="match_score">%d%% Match</string>
+    <string name="currently_playing">Currently playing: %s</string>
+    <string name="currently_playing_same">You are listening to the same song!</string>
+    <string name="last_message">Last message...</string>
+    <string name="btn_connect">Connect</string>
+    <string name="role_listener">Listener</string>
+    <string name="role_musician">Musician</string>
+    <string name="no_instrument">None</string>
+</resources>

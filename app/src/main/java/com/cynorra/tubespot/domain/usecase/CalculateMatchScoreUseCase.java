@@ -1,6 +1,6 @@
 package com.cynorra.tubespot.domain.usecase;
 
-import com.cynorra.tubespot.data.model.User;
+import com.cynorra.tubespot.domain.model.User;
 
 public class CalculateMatchScoreUseCase {
 
