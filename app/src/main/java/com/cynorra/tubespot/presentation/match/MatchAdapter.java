@@ -15,6 +15,15 @@ import java.util.List;
 
 public class MatchAdapter extends RecyclerView.Adapter<MatchAdapter.MatchViewHolder> {
     private List<Match> matches = new ArrayList<>();
+    private OnMatchClickListener listener;
+
+    public interface OnMatchClickListener {
+        void onMatchClick(Match match);
+    }
+
+    public void setOnMatchClickListener(OnMatchClickListener listener) {
+        this.listener = listener;
+    }
 
     public void setMatches(List<Match> matches) {
         this.matches = matches;
@@ -40,6 +49,12 @@ public class MatchAdapter extends RecyclerView.Adapter<MatchAdapter.MatchViewHol
                     .load(match.getOtherUser().getPhotoUrl())
                     .into(holder.ivMatchProfile);
         }
+
+        holder.itemView.setOnClickListener(v -> {
+            if (listener != null) {
+                listener.onMatchClick(match);
+            }
+        });
     }
 
     @Override

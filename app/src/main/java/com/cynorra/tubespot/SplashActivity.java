@@ -14,6 +14,9 @@ public class SplashActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_splash);
         
+        // Initialize AdMob
+        com.google.android.gms.ads.MobileAds.initialize(this, initializationStatus -> {});
+
         // Simple splash screen delay
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
             startActivity(new Intent(SplashActivity.this, AuthActivity.class));

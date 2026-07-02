@@ -13,6 +13,9 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
+import com.google.android.gms.ads.AdRequest;
+import com.google.android.gms.ads.AdView;
+
 import com.cynorra.tubespot.R;
 
 public class FeedFragment extends Fragment {
@@ -48,5 +51,12 @@ public class FeedFragment extends Fragment {
 
         // Initial load
         viewModel.loadUsers();
+
+        // Load AdMob Banner
+        AdView adViewFeed = view.findViewById(R.id.adViewFeed);
+        if (adViewFeed != null) {
+            AdRequest adRequest = new AdRequest.Builder().build();
+            adViewFeed.loadAd(adRequest);
+        }
     }
 }
