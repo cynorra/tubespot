@@ -9,6 +9,6 @@
     <string name="role_listener">Listener</string>
     <string name="role_musician">Musician</string>
     <string name="no_instrument">None</string>
-    <string name="feed_load_error">Could not load feed. Pull down to try again.</string>
-    <string name="match_load_error">Could not load matches. Please try again later.</string>
+    <string name="feed_load_error" translatable="false">Could not load feed. Pull down to try again.</string>
+    <string name="match_load_error" translatable="false">Could not load matches. Please try again later.</string>
 </resources>

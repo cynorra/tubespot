@@ -17,7 +17,7 @@
         <!-- Navigation bar color. -->
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowDrawsSystemBarBackgrounds">true</item>
-        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="android:enforceNavigationBarContrast" tools:targetApi="q">false</item>
         
         <!-- Background and Surface -->
         <item name="android:colorBackground">@color/colorBackground</item>
