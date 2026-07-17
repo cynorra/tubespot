@@ -10,12 +10,23 @@ import java.util.List;
 public class ConcertViewModel extends ViewModel {
     private MutableLiveData<List<Concert>> concertsLiveData = new MutableLiveData<>();
 
+    private com.cynorra.tubespot.data.repository.FirebaseRepository repository;
+
+    public ConcertViewModel() {
+        repository = new com.cynorra.tubespot.data.repository.FirebaseRepository();
+    }
+
     public LiveData<List<Concert>> getConcertsLiveData() {
         return concertsLiveData;
     }
 
     public void loadConcerts() {
-        // Fetch from Firebase (TODO: implement real fetch logic, currently returns empty)
-        concertsLiveData.setValue(new java.util.ArrayList<>());
+        repository.fetchConcerts(
+            concerts -> concertsLiveData.postValue(concerts),
+            error -> {
+                // Handle error or just post empty list
+                concertsLiveData.postValue(new java.util.ArrayList<>());
+            }
+        );
     }
 }

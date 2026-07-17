@@ -7,8 +7,7 @@
     android:layout_marginVertical="8dp"
     android:background="@drawable/bg_glass_card"
     android:padding="16dp"
-    android:elevation="4dp"
-    android:animation="@anim/shimmer">
+    android:elevation="4dp">
 
     <!-- Avatar Placeholder -->
     <View

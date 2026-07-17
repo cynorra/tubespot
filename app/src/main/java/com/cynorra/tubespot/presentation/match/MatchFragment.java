@@ -48,6 +48,12 @@ public class MatchFragment extends Fragment {
             adapter.setMatches(matches);
         });
 
+        viewModel.getErrorLiveData().observe(getViewLifecycleOwner(), message -> {
+            if (getContext() != null) {
+                Toast.makeText(getContext(), getString(R.string.match_load_error), Toast.LENGTH_SHORT).show();
+            }
+        });
+
         adapter.setOnMatchClickListener(match -> {
             if (mInterstitialAd != null) {
                 mInterstitialAd.show(requireActivity());

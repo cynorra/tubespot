@@ -10,12 +10,23 @@ import java.util.List;
 public class CollabViewModel extends ViewModel {
     private MutableLiveData<List<User>> collabsLiveData = new MutableLiveData<>();
 
+    private com.cynorra.tubespot.data.repository.FirebaseRepository repository;
+
+    public CollabViewModel() {
+        repository = new com.cynorra.tubespot.data.repository.FirebaseRepository();
+    }
+
     public LiveData<List<User>> getCollabsLiveData() {
         return collabsLiveData;
     }
 
     public void loadCollabs() {
-        // Fetch from Firebase (TODO: implement real fetch logic, currently returns empty)
-        collabsLiveData.setValue(new java.util.ArrayList<>());
+        repository.fetchCollabs(
+            users -> collabsLiveData.postValue(users),
+            error -> {
+                // Handle error or just post empty list
+                collabsLiveData.postValue(new java.util.ArrayList<>());
+            }
+        );
     }
 }

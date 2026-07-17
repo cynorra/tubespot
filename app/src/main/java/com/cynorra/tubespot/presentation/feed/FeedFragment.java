@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.animation.AnimationUtils;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -12,6 +13,8 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
+
+import android.widget.Toast;
 
 import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdView;
@@ -23,6 +26,7 @@ public class FeedFragment extends Fragment {
     private FeedAdapter adapter;
     private SwipeRefreshLayout swipeRefresh;
     private RecyclerView rvFeed;
+    private View shimmerContainer;
 
     @Nullable
     @Override
@@ -44,9 +48,28 @@ public class FeedFragment extends Fragment {
         swipeRefresh = view.findViewById(R.id.swipeRefresh);
         swipeRefresh.setOnRefreshListener(() -> viewModel.loadUsers());
 
-        viewModel.getUsersLiveData().observe(getViewLifecycleOwner(), users -> {
-            adapter.setUsers(users);
-            swipeRefresh.setRefreshing(false);
+        shimmerContainer = view.findViewById(R.id.shimmerContainer);
+
+        viewModel.getUsersLiveData().observe(getViewLifecycleOwner(), users -> adapter.setUsers(users));
+
+        viewModel.getLoadingLiveData().observe(getViewLifecycleOwner(), isLoading -> {
+            boolean isFirstLoad = adapter.getItemCount() == 0;
+            if (isLoading && isFirstLoad) {
+                shimmerContainer.setVisibility(View.VISIBLE);
+                shimmerContainer.startAnimation(AnimationUtils.loadAnimation(getContext(), R.anim.shimmer));
+            } else {
+                shimmerContainer.clearAnimation();
+                shimmerContainer.setVisibility(View.GONE);
+            }
+            if (!isLoading) {
+                swipeRefresh.setRefreshing(false);
+            }
+        });
+
+        viewModel.getErrorLiveData().observe(getViewLifecycleOwner(), message -> {
+            if (getContext() != null) {
+                Toast.makeText(getContext(), getString(R.string.feed_load_error), Toast.LENGTH_SHORT).show();
+            }
         });
 
         // Initial load

@@ -13,13 +13,22 @@ public class SplashActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_splash);
-        
+
         // Initialize AdMob
         com.google.android.gms.ads.MobileAds.initialize(this, initializationStatus -> {});
 
         // Simple splash screen delay
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
-            startActivity(new Intent(SplashActivity.this, AuthActivity.class));
+            boolean hasSpotifyToken = getSharedPreferences("SpotifyPrefs", MODE_PRIVATE)
+                    .getString("spotify_token", null) != null;
+            boolean hasFirebaseSession = com.cynorra.tubespot.data.remote.FirebaseManager.getInstance()
+                    .getAuth().getCurrentUser() != null;
+
+            Class<?> destination = (hasSpotifyToken && hasFirebaseSession)
+                    ? MainActivity.class
+                    : AuthActivity.class;
+
+            startActivity(new Intent(SplashActivity.this, destination));
             finish();
         }, 2000);
     }

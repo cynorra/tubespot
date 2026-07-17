@@ -8,7 +8,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
-import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.cynorra.tubespot.R;
 
@@ -32,7 +31,8 @@ public class ConcertFragment extends Fragment {
         
         rvConcerts = view.findViewById(R.id.rvConcerts);
         if(rvConcerts != null) {
-            rvConcerts.setLayoutManager(new LinearLayoutManager(getContext()));
+            int spanCount = getResources().getInteger(R.integer.grid_span_count);
+            rvConcerts.setLayoutManager(new androidx.recyclerview.widget.GridLayoutManager(getContext(), spanCount));
             rvConcerts.setAdapter(adapter);
         }
 

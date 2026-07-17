@@ -9,4 +9,6 @@
     <string name="role_listener">Dinleyici</string>
     <string name="role_musician">Müzisyen</string>
     <string name="no_instrument">Yok</string>
+    <string name="feed_load_error">Akış yüklenemedi. Tekrar denemek için aşağı çekin.</string>
+    <string name="match_load_error">Eşleşmeler yüklenemedi. Lütfen daha sonra tekrar deneyin.</string>
 </resources>

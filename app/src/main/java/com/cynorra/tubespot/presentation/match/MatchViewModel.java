@@ -9,9 +9,14 @@ import java.util.List;
 
 public class MatchViewModel extends ViewModel {
     private MutableLiveData<List<Match>> matchesLiveData = new MutableLiveData<>();
+    private MutableLiveData<String> errorLiveData = new MutableLiveData<>();
 
     public LiveData<List<Match>> getMatchesLiveData() {
         return matchesLiveData;
+    }
+
+    public LiveData<String> getErrorLiveData() {
+        return errorLiveData;
     }
 
     public void loadMatches() {
@@ -76,6 +81,7 @@ public class MatchViewModel extends ViewModel {
                     java.util.Collections.sort(matchList, (m1, m2) -> Integer.compare(m2.getMatchScorePercentage(), m1.getMatchScorePercentage()));
                     
                     matchesLiveData.setValue(matchList);
-                });
+                })
+                .addOnFailureListener(e -> errorLiveData.setValue(e.getMessage()));
     }
 }

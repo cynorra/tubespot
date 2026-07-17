@@ -36,7 +36,12 @@ public class ProfileFragment extends Fragment {
             rvTopArtists.setVisibility(View.GONE);
         }
 
-        String currentUserId = com.cynorra.tubespot.data.remote.FirebaseManager.getInstance().getAuth().getCurrentUser().getUid();
+        com.google.firebase.auth.FirebaseUser currentUser = com.cynorra.tubespot.data.remote.FirebaseManager.getInstance().getAuth().getCurrentUser();
+        if (currentUser == null) {
+            tvProfileName.setText("Kullanıcı");
+            return;
+        }
+        String currentUserId = currentUser.getUid();
         com.cynorra.tubespot.data.remote.FirebaseManager.getInstance().getDb().collection("users").document(currentUserId)
             .get().addOnSuccessListener(documentSnapshot -> {
                 if (documentSnapshot.exists()) {

@@ -39,6 +39,25 @@
             
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
+    <LinearLayout
+        android:id="@+id/shimmerContainer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="16dp"
+        android:background="@color/colorBackground"
+        android:orientation="vertical"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@+id/adViewFeed"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvFeedTitle">
+
+        <include layout="@layout/shimmer_user_card" />
+        <include layout="@layout/shimmer_user_card" />
+        <include layout="@layout/shimmer_user_card" />
+
+    </LinearLayout>
+
     <com.google.android.gms.ads.AdView
         android:id="@+id/adViewFeed"
         android:layout_width="wrap_content"

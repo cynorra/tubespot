@@ -10,9 +10,12 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import java.util.UUID;
+
 public class AuthActivity extends AppCompatActivity {
 
     private WebView webView;
+    private String pendingState;
     private static final String CLIENT_ID = "049362f3e6c04e2ca26af07cd2d6174f";
     private static final String REDIRECT_URI = "tubespot://callback";
     private static final String SCOPES = "user-top-read user-read-currently-playing";
@@ -30,10 +33,16 @@ public class AuthActivity extends AppCompatActivity {
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri uri = request.getUrl();
                 if (uri.getScheme() != null && uri.getScheme().equals("tubespot")) {
-                    String accessToken = uri.getFragment(); // Implicit grant returns token in fragment
-                    if (accessToken != null && accessToken.contains("access_token=")) {
-                        String token = accessToken.split("access_token=")[1].split("&")[0];
-                        
+                    String fragment = uri.getFragment(); // Implicit grant returns token in fragment
+                    if (fragment != null && fragment.contains("access_token=")) {
+                        String token = extractFragmentParam(fragment, "access_token");
+                        String returnedState = extractFragmentParam(fragment, "state");
+
+                        if (pendingState == null || !pendingState.equals(returnedState)) {
+                            Toast.makeText(AuthActivity.this, "Güvenlik doğrulaması başarısız oldu, lütfen tekrar deneyin.", Toast.LENGTH_LONG).show();
+                            return true;
+                        }
+
                         // Save token to SharedPreferences
                         getSharedPreferences("SpotifyPrefs", MODE_PRIVATE).edit()
                                 .putString("spotify_token", token)
@@ -71,10 +80,22 @@ public class AuthActivity extends AppCompatActivity {
             }
         });
 
+        pendingState = UUID.randomUUID().toString();
         String authUrl = "https://accounts.spotify.com/authorize?client_id=" + CLIENT_ID +
                 "&response_type=token&redirect_uri=" + REDIRECT_URI +
-                "&scope=" + SCOPES;
-        
+                "&scope=" + SCOPES +
+                "&state=" + pendingState;
+
         webView.loadUrl(authUrl);
+    }
+
+    private static String extractFragmentParam(String fragment, String key) {
+        for (String part : fragment.split("&")) {
+            int eq = part.indexOf('=');
+            if (eq > 0 && part.substring(0, eq).equals(key)) {
+                return part.substring(eq + 1);
+            }
+        }
+        return null;
     }
 }

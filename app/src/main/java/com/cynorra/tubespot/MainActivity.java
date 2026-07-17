@@ -4,12 +4,17 @@ import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.navigation.NavController;
+import androidx.navigation.NavOptions;
 import androidx.navigation.fragment.NavHostFragment;
-import androidx.navigation.ui.NavigationUI;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 public class MainActivity extends AppCompatActivity {
+
+    // Bottom nav tab order, used to decide slide direction between tabs.
+    private static final int[] TAB_ORDER = {
+            R.id.nav_feed, R.id.nav_match, R.id.nav_concert, R.id.nav_collab, R.id.nav_profile
+    };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,7 +40,56 @@ public class MainActivity extends AppCompatActivity {
                 return insets;
             });
             
-            NavigationUI.setupWithNavController(bottomNav, navController);
+            setupBottomNavWithAnimations(bottomNav, navController);
         }
+    }
+
+    private void setupBottomNavWithAnimations(BottomNavigationView bottomNav, NavController navController) {
+        bottomNav.setOnItemSelectedListener(item -> {
+            if (navController.getCurrentDestination() != null
+                    && item.getItemId() == navController.getCurrentDestination().getId()) {
+                return true;
+            }
+
+            int currentIndex = indexOf(navController.getCurrentDestination() != null
+                    ? navController.getCurrentDestination().getId() : R.id.nav_feed);
+            int targetIndex = indexOf(item.getItemId());
+            boolean forward = targetIndex >= currentIndex;
+
+            NavOptions navOptions = new NavOptions.Builder()
+                    .setLaunchSingleTop(true)
+                    .setRestoreState(true)
+                    .setPopUpTo(navController.getGraph().getStartDestinationId(), false, true)
+                    .setEnterAnim(forward ? R.anim.slide_in_right : R.anim.slide_in_left)
+                    .setExitAnim(forward ? R.anim.slide_out_left : R.anim.slide_out_right)
+                    .setPopEnterAnim(forward ? R.anim.slide_in_right : R.anim.slide_in_left)
+                    .setPopExitAnim(forward ? R.anim.slide_out_left : R.anim.slide_out_right)
+                    .build();
+
+            try {
+                navController.navigate(item.getItemId(), null, navOptions);
+            } catch (IllegalArgumentException e) {
+                return false;
+            }
+            return true;
+        });
+
+        navController.addOnDestinationChangedListener((controller, destination, arguments) -> {
+            for (int id : TAB_ORDER) {
+                if (destination.getId() == id) {
+                    bottomNav.getMenu().findItem(id).setChecked(true);
+                    break;
+                }
+            }
+        });
+    }
+
+    private static int indexOf(int destinationId) {
+        for (int i = 0; i < TAB_ORDER.length; i++) {
+            if (TAB_ORDER[i] == destinationId) {
+                return i;
+            }
+        }
+        return 0;
     }
 }

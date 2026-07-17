@@ -9,15 +9,26 @@ import java.util.List;
 
 public class FeedViewModel extends ViewModel {
     private MutableLiveData<List<User>> usersLiveData = new MutableLiveData<>();
+    private MutableLiveData<Boolean> loadingLiveData = new MutableLiveData<>();
+    private MutableLiveData<String> errorLiveData = new MutableLiveData<>();
 
     public LiveData<List<User>> getUsersLiveData() {
         return usersLiveData;
     }
 
+    public LiveData<Boolean> getLoadingLiveData() {
+        return loadingLiveData;
+    }
+
+    public LiveData<String> getErrorLiveData() {
+        return errorLiveData;
+    }
+
     public void loadUsers() {
-        String currentUserId = com.cynorra.tubespot.data.remote.FirebaseManager.getInstance().getAuth().getCurrentUser() != null 
+        String currentUserId = com.cynorra.tubespot.data.remote.FirebaseManager.getInstance().getAuth().getCurrentUser() != null
                 ? com.cynorra.tubespot.data.remote.FirebaseManager.getInstance().getAuth().getCurrentUser().getUid() : "";
-        
+
+        loadingLiveData.setValue(true);
         com.cynorra.tubespot.data.remote.FirebaseManager.getInstance().getDb().collection("users")
                 .get()
                 .addOnSuccessListener(queryDocumentSnapshots -> {
@@ -30,11 +41,16 @@ public class FeedViewModel extends ViewModel {
                             String instrument = doc.getString("instrument");
                             List<String> topArtists = (List<String>) doc.get("topArtists");
                             List<String> topTracks = (List<String>) doc.get("topTracks");
-                            
+
                             userList.add(new User(doc.getId(), name, photoUrl, role, instrument, topArtists, topTracks));
                         }
                     }
+                    loadingLiveData.setValue(false);
                     usersLiveData.setValue(userList);
+                })
+                .addOnFailureListener(e -> {
+                    loadingLiveData.setValue(false);
+                    errorLiveData.setValue(e.getMessage());
                 });
     }
 }
