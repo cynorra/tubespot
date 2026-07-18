@@ -11,4 +11,27 @@
     <string name="no_instrument">Ninguno</string>
     <string name="feed_load_error">No se pudo cargar el feed. Desliza hacia abajo para reintentar.</string>
     <string name="match_load_error">No se pudieron cargar las coincidencias. Inténtalo más tarde.</string>
+    <string name="default_user_name">Usuario</string>
+    <string name="profile_load_error">No se pudo cargar el perfil.</string>
+    <string name="lbl_top_artists">Artistas Más Escuchados</string>
+    <string name="btn_logout">Cerrar Sesión</string>
+    <string name="btn_privacy_policy">Política de Privacidad</string>
+    <string name="btn_back">Atrás</string>
+    <string name="btn_send">Enviar</string>
+    <string name="chat_input_hint">Escribe un mensaje…</string>
+    <string name="chat_missing_user">No se pudo abrir la conversación.</string>
+    <string name="chat_load_error">No se pudieron cargar los mensajes.</string>
+    <string name="title_feed">Descubrir</string>
+    <string name="title_match">Coincidencias</string>
+    <string name="title_concerts">Conciertos</string>
+    <string name="title_collab">Red de Músicos</string>
+    <string name="btn_collab_offer">Ofrecer</string>
+    <string name="collab_influenced_by">Influenciado por: %s</string>
+    <string name="concert_load_error">No se pudieron cargar los conciertos. Desliza hacia abajo para reintentar.</string>
+    <string name="collab_load_error">No se pudieron cargar los músicos. Desliza hacia abajo para reintentar.</string>
+    <string name="notification_channel_messages">Mensajes</string>
+    <string name="empty_feed_message">Aún no hay nadie que descubrir. Desliza hacia abajo para actualizar.</string>
+    <string name="empty_match_message">Aún no hay coincidencias. ¡Vuelve cuando se unan más personas!</string>
+    <string name="empty_concert_message">Aún no se han anunciado conciertos.</string>
+    <string name="empty_collab_message">Aún no hay músicos con quién conectar.</string>
 </resources>

@@ -11,4 +11,27 @@
     <string name="no_instrument">无</string>
     <string name="feed_load_error">无法加载动态，下拉重试。</string>
     <string name="match_load_error">无法加载匹配，请稍后重试。</string>
+    <string name="default_user_name">用户</string>
+    <string name="profile_load_error">无法加载个人资料。</string>
+    <string name="lbl_top_artists">最常听的艺术家</string>
+    <string name="btn_logout">退出登录</string>
+    <string name="btn_privacy_policy">隐私政策</string>
+    <string name="btn_back">返回</string>
+    <string name="btn_send">发送</string>
+    <string name="chat_input_hint">输入消息…</string>
+    <string name="chat_missing_user">无法打开对话。</string>
+    <string name="chat_load_error">无法加载消息。</string>
+    <string name="title_feed">发现</string>
+    <string name="title_match">匹配</string>
+    <string name="title_concerts">演唱会</string>
+    <string name="title_collab">音乐人网络</string>
+    <string name="btn_collab_offer">提议</string>
+    <string name="collab_influenced_by">受影响于: %s</string>
+    <string name="concert_load_error">无法加载演唱会，下拉重试。</string>
+    <string name="collab_load_error">无法加载音乐人，下拉重试。</string>
+    <string name="notification_channel_messages">消息</string>
+    <string name="empty_feed_message">暂时没有可发现的人。下拉刷新。</string>
+    <string name="empty_match_message">暂无匹配。等更多人加入后再来看看！</string>
+    <string name="empty_concert_message">暂无演唱会公告。</string>
+    <string name="empty_collab_message">暂无可联系的音乐人。</string>
 </resources>

@@ -11,4 +11,27 @@
     <string name="no_instrument">कोई नहीं</string>
     <string name="feed_load_error">फ़ीड लोड नहीं हो सकी। फिर से कोशिश करने के लिए नीचे खींचें।</string>
     <string name="match_load_error">मैच लोड नहीं हो सके। कृपया बाद में पुनः प्रयास करें।</string>
+    <string name="default_user_name">उपयोगकर्ता</string>
+    <string name="profile_load_error">प्रोफ़ाइल लोड नहीं हो सकी।</string>
+    <string name="lbl_top_artists">सबसे ज़्यादा सुने गए कलाकार</string>
+    <string name="btn_logout">लॉग आउट करें</string>
+    <string name="btn_privacy_policy">गोपनीयता नीति</string>
+    <string name="btn_back">वापस</string>
+    <string name="btn_send">भेजें</string>
+    <string name="chat_input_hint">एक संदेश लिखें…</string>
+    <string name="chat_missing_user">बातचीत नहीं खोली जा सकी।</string>
+    <string name="chat_load_error">संदेश लोड नहीं हो सके।</string>
+    <string name="title_feed">खोजें</string>
+    <string name="title_match">मैच</string>
+    <string name="title_concerts">कॉन्सर्ट</string>
+    <string name="title_collab">संगीतकार नेटवर्क</string>
+    <string name="btn_collab_offer">प्रस्ताव दें</string>
+    <string name="collab_influenced_by">इनसे प्रभावित: %s</string>
+    <string name="concert_load_error">कॉन्सर्ट लोड नहीं हो सके। फिर से कोशिश करने के लिए नीचे खींचें।</string>
+    <string name="collab_load_error">संगीतकार लोड नहीं हो सके। फिर से कोशिश करने के लिए नीचे खींचें।</string>
+    <string name="notification_channel_messages">संदेश</string>
+    <string name="empty_feed_message">अभी खोजने के लिए कोई नहीं है। रीफ़्रेश करने के लिए नीचे खींचें।</string>
+    <string name="empty_match_message">अभी कोई मैच नहीं है। और लोगों के जुड़ने के बाद फिर देखें!</string>
+    <string name="empty_concert_message">अभी तक कोई कॉन्सर्ट घोषित नहीं हुआ है।</string>
+    <string name="empty_collab_message">अभी जुड़ने के लिए कोई संगीतकार नहीं है।</string>
 </resources>

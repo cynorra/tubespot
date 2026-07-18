@@ -11,4 +11,27 @@
     <string name="no_instrument">Нет</string>
     <string name="feed_load_error">Не удалось загрузить ленту. Потяните вниз, чтобы повторить.</string>
     <string name="match_load_error">Не удалось загрузить совпадения. Попробуйте позже.</string>
+    <string name="default_user_name">Пользователь</string>
+    <string name="profile_load_error">Не удалось загрузить профиль.</string>
+    <string name="lbl_top_artists">Самые прослушиваемые исполнители</string>
+    <string name="btn_logout">Выйти</string>
+    <string name="btn_privacy_policy">Политика конфиденциальности</string>
+    <string name="btn_back">Назад</string>
+    <string name="btn_send">Отправить</string>
+    <string name="chat_input_hint">Введите сообщение…</string>
+    <string name="chat_missing_user">Не удалось открыть диалог.</string>
+    <string name="chat_load_error">Не удалось загрузить сообщения.</string>
+    <string name="title_feed">Обзор</string>
+    <string name="title_match">Совпадения</string>
+    <string name="title_concerts">Концерты</string>
+    <string name="title_collab">Сеть музыкантов</string>
+    <string name="btn_collab_offer">Предложить</string>
+    <string name="collab_influenced_by">Вдохновлены: %s</string>
+    <string name="concert_load_error">Не удалось загрузить концерты. Потяните вниз, чтобы повторить.</string>
+    <string name="collab_load_error">Не удалось загрузить музыкантов. Потяните вниз, чтобы повторить.</string>
+    <string name="notification_channel_messages">Сообщения</string>
+    <string name="empty_feed_message">Пока некого открывать. Потяните вниз, чтобы обновить.</string>
+    <string name="empty_match_message">Пока нет совпадений. Загляните позже, когда присоединится больше людей!</string>
+    <string name="empty_concert_message">Концерты пока не анонсированы.</string>
+    <string name="empty_collab_message">Пока нет музыкантов для связи.</string>
 </resources>

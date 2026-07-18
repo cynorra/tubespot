@@ -11,4 +11,27 @@
     <string name="no_instrument">なし</string>
     <string name="feed_load_error">フィードを読み込めませんでした。下に引っ張って再試行してください。</string>
     <string name="match_load_error">マッチを読み込めませんでした。後でもう一度お試しください。</string>
+    <string name="default_user_name">ユーザー</string>
+    <string name="profile_load_error">プロフィールを読み込めませんでした。</string>
+    <string name="lbl_top_artists">よく聴くアーティスト</string>
+    <string name="btn_logout">ログアウト</string>
+    <string name="btn_privacy_policy">プライバシーポリシー</string>
+    <string name="btn_back">戻る</string>
+    <string name="btn_send">送信</string>
+    <string name="chat_input_hint">メッセージを入力…</string>
+    <string name="chat_missing_user">会話を開けませんでした。</string>
+    <string name="chat_load_error">メッセージを読み込めませんでした。</string>
+    <string name="title_feed">発見</string>
+    <string name="title_match">マッチ</string>
+    <string name="title_concerts">コンサート</string>
+    <string name="title_collab">ミュージシャンネットワーク</string>
+    <string name="btn_collab_offer">オファー</string>
+    <string name="collab_influenced_by">影響を受けたアーティスト: %s</string>
+    <string name="concert_load_error">コンサートを読み込めませんでした。下に引っ張って再試行してください。</string>
+    <string name="collab_load_error">ミュージシャンを読み込めませんでした。下に引っ張って再試行してください。</string>
+    <string name="notification_channel_messages">メッセージ</string>
+    <string name="empty_feed_message">まだ発見できる人がいません。下に引っ張って更新してください。</string>
+    <string name="empty_match_message">まだマッチがありません。もっと人が参加したらまた確認してください！</string>
+    <string name="empty_concert_message">まだコンサートの発表がありません。</string>
+    <string name="empty_collab_message">まだつながれるミュージシャンがいません。</string>
 </resources>

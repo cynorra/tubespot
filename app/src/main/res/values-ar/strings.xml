@@ -11,4 +11,27 @@
     <string name="no_instrument">لا يوجد</string>
     <string name="feed_load_error">تعذّر تحميل التغذية. اسحب للأسفل للمحاولة مجددًا.</string>
     <string name="match_load_error">تعذّر تحميل التطابقات. حاول مرة أخرى لاحقًا.</string>
+    <string name="default_user_name">مستخدم</string>
+    <string name="profile_load_error">تعذّر تحميل الملف الشخصي.</string>
+    <string name="lbl_top_artists">الفنانون الأكثر استماعًا</string>
+    <string name="btn_logout">تسجيل الخروج</string>
+    <string name="btn_privacy_policy">سياسة الخصوصية</string>
+    <string name="btn_back">رجوع</string>
+    <string name="btn_send">إرسال</string>
+    <string name="chat_input_hint">اكتب رسالة…</string>
+    <string name="chat_missing_user">تعذّر فتح المحادثة.</string>
+    <string name="chat_load_error">تعذّر تحميل الرسائل.</string>
+    <string name="title_feed">اكتشف</string>
+    <string name="title_match">التطابقات</string>
+    <string name="title_concerts">الحفلات</string>
+    <string name="title_collab">شبكة الموسيقيين</string>
+    <string name="btn_collab_offer">تقديم عرض</string>
+    <string name="collab_influenced_by">متأثر بـ: %s</string>
+    <string name="concert_load_error">تعذّر تحميل الحفلات. اسحب للأسفل للمحاولة مجددًا.</string>
+    <string name="collab_load_error">تعذّر تحميل الموسيقيين. اسحب للأسفل للمحاولة مجددًا.</string>
+    <string name="notification_channel_messages">الرسائل</string>
+    <string name="empty_feed_message">لا يوجد أحد لاكتشافه بعد. اسحب للأسفل للتحديث.</string>
+    <string name="empty_match_message">لا توجد تطابقات بعد. عد لاحقًا بعد انضمام المزيد من الأشخاص!</string>
+    <string name="empty_concert_message">لم يُعلن عن أي حفلات بعد.</string>
+    <string name="empty_collab_message">لا يوجد موسيقيون للتواصل معهم بعد.</string>
 </resources>
