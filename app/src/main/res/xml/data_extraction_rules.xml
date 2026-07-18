@@ -4,16 +4,12 @@
    for details.
 -->
 <data-extraction-rules>
+    <!-- Keystore-encrypted; the master key never leaves this device, so a restored/transferred
+         copy of this file would be undecryptable garbage anyway. Exclude it outright. -->
     <cloud-backup>
-        <!-- TODO: Use <include> and <exclude> to control what is backed up.
-        <include .../>
-        <exclude .../>
-        -->
+        <exclude domain="sharedpref" path="spotify_secure_prefs.xml" />
     </cloud-backup>
-    <!--
     <device-transfer>
-        <include .../>
-        <exclude .../>
+        <exclude domain="sharedpref" path="spotify_secure_prefs.xml" />
     </device-transfer>
-    -->
 </data-extraction-rules>

@@ -10,6 +10,7 @@ import androidx.browser.customtabs.CustomTabsIntent;
 
 import com.cynorra.tubespot.data.local.TokenStore;
 import com.cynorra.tubespot.data.remote.FirebaseManager;
+import com.cynorra.tubespot.data.remote.SpotifyConfig;
 import com.cynorra.tubespot.data.repository.SpotifyAuthRepository;
 import com.cynorra.tubespot.data.repository.SpotifyRepository;
 import com.cynorra.tubespot.util.PkceUtil;
@@ -22,10 +23,7 @@ import java.util.UUID;
  */
 public class AuthActivity extends AppCompatActivity {
 
-    private static final String CLIENT_ID = "049362f3e6c04e2ca26af07cd2d6174f";
-    private static final String REDIRECT_URI = "tubespot://callback";
     private static final String REDIRECT_SCHEME = "tubespot";
-    private static final String SCOPES = "user-top-read user-read-currently-playing";
 
     private TokenStore tokenStore;
     private SpotifyAuthRepository authRepository;
@@ -65,12 +63,12 @@ public class AuthActivity extends AppCompatActivity {
         tokenStore.savePendingState(state);
 
         Uri authUri = Uri.parse("https://accounts.spotify.com/authorize").buildUpon()
-                .appendQueryParameter("client_id", CLIENT_ID)
+                .appendQueryParameter("client_id", SpotifyConfig.CLIENT_ID)
                 .appendQueryParameter("response_type", "code")
-                .appendQueryParameter("redirect_uri", REDIRECT_URI)
+                .appendQueryParameter("redirect_uri", SpotifyConfig.REDIRECT_URI)
                 .appendQueryParameter("code_challenge_method", "S256")
                 .appendQueryParameter("code_challenge", codeChallenge)
-                .appendQueryParameter("scope", SCOPES)
+                .appendQueryParameter("scope", SpotifyConfig.SCOPES)
                 .appendQueryParameter("state", state)
                 .build();
 
@@ -102,7 +100,7 @@ public class AuthActivity extends AppCompatActivity {
         }
 
         exchangeInFlight = true;
-        authRepository.exchangeCodeForTokens(this, code, codeVerifier, REDIRECT_URI, CLIENT_ID,
+        authRepository.exchangeCodeForTokens(this, code, codeVerifier, SpotifyConfig.REDIRECT_URI, SpotifyConfig.CLIENT_ID,
                 new SpotifyAuthRepository.TokenCallback() {
                     @Override
                     public void onSuccess(String accessToken) {

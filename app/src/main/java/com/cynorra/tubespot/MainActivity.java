@@ -4,6 +4,8 @@ import android.Manifest;
 import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.View;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -14,7 +16,12 @@ import androidx.navigation.NavController;
 import androidx.navigation.NavOptions;
 import androidx.navigation.fragment.NavHostFragment;
 
+import com.cynorra.tubespot.data.remote.FirebaseManager;
+import com.cynorra.tubespot.data.remote.SpotifyConfig;
+import com.cynorra.tubespot.data.repository.SpotifyAuthRepository;
+import com.cynorra.tubespot.data.repository.SpotifyRepository;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.firebase.auth.FirebaseUser;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -23,10 +30,21 @@ public class MainActivity extends AppCompatActivity {
             R.id.nav_feed, R.id.nav_match, R.id.nav_concert, R.id.nav_collab, R.id.nav_profile
     };
 
+    private static final long CURRENTLY_PLAYING_POLL_INTERVAL_MS = 60_000L;
+
     private final ActivityResultLauncher<String> notificationPermissionLauncher =
             registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
                 // No-op either way: push is a nice-to-have, the app works fully without it.
             });
+
+    private final Handler currentlyPlayingHandler = new Handler(Looper.getMainLooper());
+    private final Runnable currentlyPlayingPoller = new Runnable() {
+        @Override
+        public void run() {
+            pollCurrentlyPlaying();
+            currentlyPlayingHandler.postDelayed(this, CURRENTLY_PLAYING_POLL_INTERVAL_MS);
+        }
+    };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -99,6 +117,42 @@ public class MainActivity extends AppCompatActivity {
             }
             bottomNav.setVisibility(isTopLevelTab ? View.VISIBLE : View.GONE);
         });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        currentlyPlayingHandler.post(currentlyPlayingPoller);
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        currentlyPlayingHandler.removeCallbacks(currentlyPlayingPoller);
+    }
+
+    /**
+     * Refreshes what the current user is listening to on Spotify right now, so the Feed's
+     * "currently playing" badge and Match's same-song bonus have real data to work with.
+     */
+    private void pollCurrentlyPlaying() {
+        FirebaseUser currentUser = FirebaseManager.getInstance().getAuth().getCurrentUser();
+        if (currentUser == null) {
+            return;
+        }
+        String userId = currentUser.getUid();
+        new SpotifyAuthRepository().ensureValidAccessToken(this, SpotifyConfig.CLIENT_ID,
+                new SpotifyAuthRepository.TokenCallback() {
+                    @Override
+                    public void onSuccess(String accessToken) {
+                        new SpotifyRepository().fetchAndSyncCurrentlyPlaying(accessToken, userId);
+                    }
+
+                    @Override
+                    public void onError(String message) {
+                        // Best-effort background sync; a stale/expired session here isn't user-facing.
+                    }
+                });
     }
 
     private void requestNotificationPermissionIfNeeded() {

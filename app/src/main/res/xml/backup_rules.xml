@@ -6,8 +6,7 @@
    See https://developer.android.com/about/versions/12/backup-restore
 -->
 <full-backup-content>
-    <!--
-   <include domain="sharedpref" path="."/>
-   <exclude domain="sharedpref" path="device.xml"/>
--->
+    <!-- Keystore-encrypted; the master key never leaves this device, so a restored copy
+         of this file would be undecryptable garbage anyway. Exclude it outright. -->
+    <exclude domain="sharedpref" path="spotify_secure_prefs.xml" />
 </full-backup-content>

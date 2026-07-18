@@ -46,19 +46,32 @@ public class TokenStore {
 
     private static SharedPreferences createEncryptedPrefs(Context context) {
         try {
-            MasterKey masterKey = new MasterKey.Builder(context)
-                    .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
-                    .build();
-            return EncryptedSharedPreferences.create(
-                    context,
-                    PREFS_NAME,
-                    masterKey,
-                    EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
-                    EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
-            );
+            return buildEncryptedPrefs(context);
         } catch (GeneralSecurityException | IOException e) {
-            throw new IllegalStateException("Unable to create encrypted token store", e);
+            // The prefs file exists but can't be decrypted with the current Keystore master
+            // key (e.g. leftover state, or somehow restored from another device despite the
+            // backup exclusion). Wipe it and start fresh instead of crashing the whole app —
+            // worst case the user has to log in again.
+            context.deleteSharedPreferences(PREFS_NAME);
+            try {
+                return buildEncryptedPrefs(context);
+            } catch (GeneralSecurityException | IOException retryFailure) {
+                throw new IllegalStateException("Unable to create encrypted token store", retryFailure);
+            }
         }
+    }
+
+    private static SharedPreferences buildEncryptedPrefs(Context context) throws GeneralSecurityException, IOException {
+        MasterKey masterKey = new MasterKey.Builder(context)
+                .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
+                .build();
+        return EncryptedSharedPreferences.create(
+                context,
+                PREFS_NAME,
+                masterKey,
+                EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
+                EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
+        );
     }
 
     public synchronized void saveTokens(String accessToken, String refreshToken, long expiresInSeconds) {

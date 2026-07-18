@@ -9,6 +9,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.cynorra.tubespot.data.local.TokenStore;
 import com.cynorra.tubespot.data.remote.FirebaseManager;
+import com.cynorra.tubespot.data.remote.SpotifyConfig;
 import com.cynorra.tubespot.data.repository.SpotifyAuthRepository;
 import com.google.android.gms.ads.MobileAds;
 import com.google.android.ump.ConsentInformation;
@@ -17,7 +18,6 @@ import com.google.android.ump.UserMessagingPlatform;
 
 public class SplashActivity extends AppCompatActivity {
 
-    private static final String CLIENT_ID = "049362f3e6c04e2ca26af07cd2d6174f";
     private static final long MIN_SPLASH_DELAY_MS = 1200L;
 
     @Override
@@ -67,7 +67,7 @@ public class SplashActivity extends AppCompatActivity {
 
         // Access token expired but we still have a refresh token: try a silent refresh
         // before forcing the user through the login screen again.
-        new SpotifyAuthRepository().refreshAccessToken(this, CLIENT_ID, new SpotifyAuthRepository.TokenCallback() {
+        new SpotifyAuthRepository().refreshAccessToken(this, SpotifyConfig.CLIENT_ID, new SpotifyAuthRepository.TokenCallback() {
             @Override
             public void onSuccess(String accessToken) {
                 goTo(MainActivity.class);
