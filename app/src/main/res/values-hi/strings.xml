@@ -9,4 +9,6 @@
     <string name="role_listener">श्रोता</string>
     <string name="role_musician">संगीतकार</string>
     <string name="no_instrument">कोई नहीं</string>
+    <string name="feed_load_error">फ़ीड लोड नहीं हो सकी। फिर से कोशिश करने के लिए नीचे खींचें।</string>
+    <string name="match_load_error">मैच लोड नहीं हो सके। कृपया बाद में पुनः प्रयास करें।</string>
 </resources>

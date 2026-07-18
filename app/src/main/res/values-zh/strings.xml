@@ -9,4 +9,6 @@
     <string name="role_listener">听众</string>
     <string name="role_musician">音乐家</string>
     <string name="no_instrument">无</string>
+    <string name="feed_load_error">无法加载动态，下拉重试。</string>
+    <string name="match_load_error">无法加载匹配，请稍后重试。</string>
 </resources>

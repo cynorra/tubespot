@@ -9,4 +9,6 @@
     <string name="role_listener">リスナー</string>
     <string name="role_musician">ミュージシャン</string>
     <string name="no_instrument">なし</string>
+    <string name="feed_load_error">フィードを読み込めませんでした。下に引っ張って再試行してください。</string>
+    <string name="match_load_error">マッチを読み込めませんでした。後でもう一度お試しください。</string>
 </resources>

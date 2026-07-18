@@ -36,11 +36,9 @@ public class CollabAdapter extends RecyclerView.Adapter<CollabAdapter.CollabView
         holder.tvCollabName.setText(user.getName());
         holder.chipRole.setText(user.getInstrument());
         
-        String topArtistsStr = "Etkilendikleri: ";
-        if (user.getTopArtists() != null && !user.getTopArtists().isEmpty()) {
-            topArtistsStr += String.join(", ", user.getTopArtists());
-        }
-        holder.tvCollabTopArtists.setText(topArtistsStr);
+        String influencedBy = user.getTopArtists() != null && !user.getTopArtists().isEmpty()
+                ? String.join(", ", user.getTopArtists()) : "";
+        holder.tvCollabTopArtists.setText(holder.itemView.getContext().getString(R.string.collab_influenced_by, influencedBy));
 
         if (user.getPhotoUrl() != null && !user.getPhotoUrl().isEmpty()) {
             Glide.with(holder.itemView.getContext())

@@ -39,11 +39,11 @@
         android:layout_width="wrap_content"
         android:layout_height="32dp"
         android:layout_marginTop="4dp"
-        android:text="Bateri"
         android:textColor="@color/colorBackground"
         app:chipBackgroundColor="@color/colorPrimary"
         app:layout_constraintStart_toStartOf="@+id/tvCollabName"
-        app:layout_constraintTop_toBottomOf="@+id/tvCollabName" />
+        app:layout_constraintTop_toBottomOf="@+id/tvCollabName"
+        tools:text="Bateri" />
 
     <TextView
         android:id="@+id/tvCollabTopArtists"
@@ -64,7 +64,7 @@
         style="@style/Widget.MaterialComponents.Button.OutlinedButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Teklif Et"
+        android:text="@string/btn_collab_offer"
         android:textColor="@color/colorPrimary"
         app:strokeColor="@color/colorPrimary"
         app:cornerRadius="12dp"

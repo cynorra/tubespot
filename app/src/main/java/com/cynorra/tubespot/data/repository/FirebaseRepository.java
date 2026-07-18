@@ -1,14 +1,28 @@
 package com.cynorra.tubespot.data.repository;
 
 import androidx.core.util.Consumer;
+
 import com.cynorra.tubespot.domain.model.Concert;
+import com.cynorra.tubespot.domain.model.Message;
 import com.cynorra.tubespot.domain.model.User;
+import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.ListenerRegistration;
+import com.google.firebase.firestore.Query;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
+import com.google.firebase.firestore.SetOptions;
+
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class FirebaseRepository {
+
+    /** Bounds unfiltered collection reads so a single screen load can't scan the whole table. */
+    private static final long DEFAULT_QUERY_LIMIT = 100;
+
     private FirebaseFirestore db;
 
     public FirebaseRepository() {
@@ -25,6 +39,7 @@ public class FirebaseRepository {
             return;
         }
         db.collection("concerts")
+                .limit(DEFAULT_QUERY_LIMIT)
                 .get()
                 .addOnCompleteListener(task -> {
                     if (task.isSuccessful()) {
@@ -53,6 +68,7 @@ public class FirebaseRepository {
             return;
         }
         db.collection("users")
+                .limit(DEFAULT_QUERY_LIMIT)
                 .get()
                 .addOnCompleteListener(task -> {
                     if (task.isSuccessful()) {
@@ -73,6 +89,64 @@ public class FirebaseRepository {
                     } else {
                         if (onError != null) onError.accept(task.getException());
                     }
+                });
+    }
+
+    public interface MessagesListener {
+        void onMessagesChanged(List<Message> messages);
+
+        void onError(Exception error);
+    }
+
+    /** Real-time listener for a chat's messages, oldest first. Caller must remove() it when done. */
+    public ListenerRegistration listenMessages(String chatId, MessagesListener listener) {
+        if (db == null) {
+            listener.onMessagesChanged(new ArrayList<>());
+            return null;
+        }
+        return db.collection("chats").document(chatId).collection("messages")
+                .orderBy("createdAt", Query.Direction.ASCENDING)
+                .addSnapshotListener((snapshots, error) -> {
+                    if (error != null) {
+                        listener.onError(error);
+                        return;
+                    }
+                    List<Message> messages = new ArrayList<>();
+                    if (snapshots != null) {
+                        for (QueryDocumentSnapshot doc : snapshots) {
+                            Message message = doc.toObject(Message.class);
+                            message.setId(doc.getId());
+                            messages.add(message);
+                        }
+                    }
+                    listener.onMessagesChanged(messages);
+                });
+    }
+
+    public void sendMessage(String chatId, String currentUserId, String otherUserId, String text, Consumer<Exception> onError) {
+        if (db == null) {
+            return;
+        }
+        Map<String, Object> chatUpdate = new HashMap<>();
+        chatUpdate.put("participants", Arrays.asList(currentUserId, otherUserId));
+        chatUpdate.put("lastMessage", text);
+        chatUpdate.put("updatedAt", FieldValue.serverTimestamp());
+
+        Map<String, Object> messageDoc = new HashMap<>();
+        messageDoc.put("senderId", currentUserId);
+        messageDoc.put("text", text);
+        messageDoc.put("createdAt", FieldValue.serverTimestamp());
+
+        db.collection("chats").document(chatId)
+                .set(chatUpdate, SetOptions.merge())
+                .addOnSuccessListener(unused -> db.collection("chats").document(chatId)
+                        .collection("messages")
+                        .add(messageDoc)
+                        .addOnFailureListener(e -> {
+                            if (onError != null) onError.accept(e);
+                        }))
+                .addOnFailureListener(e -> {
+                    if (onError != null) onError.accept(e);
                 });
     }
 }

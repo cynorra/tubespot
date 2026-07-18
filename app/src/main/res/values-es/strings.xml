@@ -9,4 +9,6 @@
     <string name="role_listener">Oyente</string>
     <string name="role_musician">Músico</string>
     <string name="no_instrument">Ninguno</string>
+    <string name="feed_load_error">No se pudo cargar el feed. Desliza hacia abajo para reintentar.</string>
+    <string name="match_load_error">No se pudieron cargar las coincidencias. Inténtalo más tarde.</string>
 </resources>

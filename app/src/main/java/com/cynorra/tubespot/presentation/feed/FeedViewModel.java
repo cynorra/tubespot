@@ -30,6 +30,7 @@ public class FeedViewModel extends ViewModel {
 
         loadingLiveData.setValue(true);
         com.cynorra.tubespot.data.remote.FirebaseManager.getInstance().getDb().collection("users")
+                .limit(100)
                 .get()
                 .addOnSuccessListener(queryDocumentSnapshots -> {
                     List<User> userList = new java.util.ArrayList<>();

@@ -8,6 +8,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.fragment.NavHostFragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import android.widget.Toast;
@@ -18,12 +19,15 @@ import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback;
 import com.google.android.gms.ads.FullScreenContentCallback;
 import com.google.android.gms.ads.AdError;
 import com.cynorra.tubespot.R;
+import com.cynorra.tubespot.domain.model.Match;
+import com.cynorra.tubespot.presentation.chat.ChatFragment;
 
 public class MatchFragment extends Fragment {
     private MatchViewModel viewModel;
     private MatchAdapter adapter;
     private RecyclerView rvMatch;
     private InterstitialAd mInterstitialAd;
+    private Match pendingMatch;
 
     @Nullable
     @Override
@@ -34,10 +38,10 @@ public class MatchFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        
+
         viewModel = new ViewModelProvider(this).get(MatchViewModel.class);
         adapter = new MatchAdapter();
-        
+
         rvMatch = view.findViewById(R.id.rvMatches);
         if(rvMatch != null) {
             rvMatch.setLayoutManager(new LinearLayoutManager(getContext()));
@@ -56,9 +60,10 @@ public class MatchFragment extends Fragment {
 
         adapter.setOnMatchClickListener(match -> {
             if (mInterstitialAd != null) {
+                pendingMatch = match;
                 mInterstitialAd.show(requireActivity());
             } else {
-                Toast.makeText(getContext(), "Bağlantı kuruluyor: " + match.getOtherUser().getName(), Toast.LENGTH_SHORT).show();
+                openChat(match);
             }
         });
 
@@ -66,9 +71,20 @@ public class MatchFragment extends Fragment {
         loadInterstitialAd();
     }
 
+    private void openChat(Match match) {
+        if (match.getOtherUser() == null || getContext() == null) {
+            return;
+        }
+        Bundle args = new Bundle();
+        args.putString(ChatFragment.ARG_OTHER_USER_ID, match.getOtherUser().getId());
+        args.putString(ChatFragment.ARG_OTHER_USER_NAME, match.getOtherUser().getName());
+        args.putString(ChatFragment.ARG_OTHER_USER_PHOTO_URL, match.getOtherUser().getPhotoUrl());
+        NavHostFragment.findNavController(this).navigate(R.id.nav_chat, args);
+    }
+
     private void loadInterstitialAd() {
         AdRequest adRequest = new AdRequest.Builder().build();
-        InterstitialAd.load(requireContext(),"ca-app-pub-4674211063760769/9294505851", adRequest,
+        InterstitialAd.load(requireContext(), getString(R.string.admob_interstitial_match_unit_id), adRequest,
                 new InterstitialAdLoadCallback() {
                     @Override
                     public void onAdLoaded(@NonNull InterstitialAd interstitialAd) {
@@ -76,14 +92,20 @@ public class MatchFragment extends Fragment {
                         mInterstitialAd.setFullScreenContentCallback(new FullScreenContentCallback() {
                             @Override
                             public void onAdDismissedFullScreenContent() {
-                                // Ad closed, proceed and reload
                                 mInterstitialAd = null;
-                                Toast.makeText(getContext(), "Bağlantı ekranına gidiliyor...", Toast.LENGTH_SHORT).show();
+                                if (pendingMatch != null) {
+                                    openChat(pendingMatch);
+                                    pendingMatch = null;
+                                }
                                 loadInterstitialAd();
                             }
                             @Override
                             public void onAdFailedToShowFullScreenContent(AdError adError) {
                                 mInterstitialAd = null;
+                                if (pendingMatch != null) {
+                                    openChat(pendingMatch);
+                                    pendingMatch = null;
+                                }
                             }
                         });
                     }

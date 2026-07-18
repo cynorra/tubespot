@@ -9,6 +9,30 @@
     <string name="role_listener">Listener</string>
     <string name="role_musician">Musician</string>
     <string name="no_instrument">None</string>
-    <string name="feed_load_error" translatable="false">Could not load feed. Pull down to try again.</string>
-    <string name="match_load_error" translatable="false">Could not load matches. Please try again later.</string>
+    <string name="feed_load_error">Could not load feed. Pull down to try again.</string>
+    <string name="match_load_error">Could not load matches. Please try again later.</string>
+    <string name="default_user_name">User</string>
+    <string name="profile_load_error">Could not load profile.</string>
+    <string name="lbl_top_artists">Most Listened Artists</string>
+    <string name="btn_logout">Log Out</string>
+    <string name="btn_privacy_policy">Privacy Policy</string>
+    <string name="btn_back">Back</string>
+    <string name="btn_send">Send</string>
+    <string name="chat_input_hint">Type a message…</string>
+    <string name="chat_missing_user">Could not open the conversation.</string>
+    <string name="chat_load_error">Could not load messages.</string>
+    <string name="splash_brand_name" translatable="false">TUBESPOT</string>
+    <string name="title_feed">Discover</string>
+    <string name="title_match">Matches</string>
+    <string name="title_concerts">Concerts</string>
+    <string name="title_collab">Musician Network</string>
+    <string name="btn_checkin" translatable="false">Check-in</string>
+    <string name="btn_collab_offer">Offer</string>
+    <string name="collab_influenced_by">Influenced by: %s</string>
+    <string name="admob_app_id" translatable="false">ca-app-pub-4674211063760769~3975501074</string>
+    <string name="admob_banner_feed_unit_id" translatable="false">ca-app-pub-4674211063760769/5312633473</string>
+    <string name="admob_interstitial_match_unit_id" translatable="false">ca-app-pub-4674211063760769/9294505851</string>
+    <string name="concert_load_error">Could not load concerts. Pull down to try again.</string>
+    <string name="collab_load_error">Could not load musicians. Pull down to try again.</string>
+    <string name="notification_channel_messages">Messages</string>
 </resources>

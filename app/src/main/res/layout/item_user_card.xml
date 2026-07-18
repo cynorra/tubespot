@@ -96,7 +96,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:backgroundTint="@color/colorPrimary"
-        android:text="Bağlantı Kur"
+        android:text="@string/btn_connect"
         android:textColor="@color/colorOnPrimary"
         app:cornerRadius="12dp"
         app:layout_constraintEnd_toEndOf="parent"

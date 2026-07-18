@@ -16,6 +16,15 @@ import java.util.List;
 
 public class FeedAdapter extends RecyclerView.Adapter<FeedAdapter.UserViewHolder> {
     private List<User> users = new ArrayList<>();
+    private OnConnectClickListener listener;
+
+    public interface OnConnectClickListener {
+        void onConnectClick(User user);
+    }
+
+    public void setOnConnectClickListener(OnConnectClickListener listener) {
+        this.listener = listener;
+    }
 
     public void setUsers(List<User> users) {
         this.users = users;
@@ -43,11 +52,9 @@ public class FeedAdapter extends RecyclerView.Adapter<FeedAdapter.UserViewHolder
             tvCurrentlyPlaying.setVisibility(View.GONE);
         }
 
-        String topArtistsStr = "Ortak: ";
-        if (user.getTopArtists() != null && !user.getTopArtists().isEmpty()) {
-            topArtistsStr += String.join(", ", user.getTopArtists());
-        }
-        holder.tvTopArtists.setText(topArtistsStr);
+        String commonArtists = user.getTopArtists() != null && !user.getTopArtists().isEmpty()
+                ? String.join(", ", user.getTopArtists()) : "";
+        holder.tvTopArtists.setText(holder.itemView.getContext().getString(R.string.common_artists, commonArtists));
 
         if (user.getPhotoUrl() != null && !user.getPhotoUrl().isEmpty()) {
             Glide.with(holder.itemView.getContext())
@@ -56,7 +63,9 @@ public class FeedAdapter extends RecyclerView.Adapter<FeedAdapter.UserViewHolder
         }
 
         holder.btnConnect.setOnClickListener(v -> {
-            // Connect request logic goes here
+            if (listener != null) {
+                listener.onConnectClick(user);
+            }
         });
     }
 

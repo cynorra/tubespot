@@ -9,4 +9,6 @@
     <string name="role_listener">Слушатель</string>
     <string name="role_musician">Музыкант</string>
     <string name="no_instrument">Нет</string>
+    <string name="feed_load_error">Не удалось загрузить ленту. Потяните вниз, чтобы повторить.</string>
+    <string name="match_load_error">Не удалось загрузить совпадения. Попробуйте позже.</string>
 </resources>

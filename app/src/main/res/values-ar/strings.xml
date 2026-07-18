@@ -9,4 +9,6 @@
     <string name="role_listener">مستمع</string>
     <string name="role_musician">موسيقي</string>
     <string name="no_instrument">لا يوجد</string>
+    <string name="feed_load_error">تعذّر تحميل التغذية. اسحب للأسفل للمحاولة مجددًا.</string>
+    <string name="match_load_error">تعذّر تحميل التطابقات. حاول مرة أخرى لاحقًا.</string>
 </resources>

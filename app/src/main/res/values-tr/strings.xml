@@ -11,4 +11,25 @@
     <string name="no_instrument">Yok</string>
     <string name="feed_load_error">Akış yüklenemedi. Tekrar denemek için aşağı çekin.</string>
     <string name="match_load_error">Eşleşmeler yüklenemedi. Lütfen daha sonra tekrar deneyin.</string>
+    <string name="default_user_name">Kullanıcı</string>
+    <string name="profile_load_error">Profil yüklenemedi.</string>
+    <string name="lbl_top_artists">En Çok Dinlenen Sanatçılar</string>
+    <string name="btn_logout">Çıkış Yap</string>
+    <string name="btn_privacy_policy">Gizlilik Politikası</string>
+    <string name="btn_back">Geri</string>
+    <string name="btn_send">Gönder</string>
+    <string name="chat_input_hint">Bir mesaj yazın…</string>
+    <string name="chat_missing_user">Sohbet açılamadı.</string>
+    <string name="chat_load_error">Mesajlar yüklenemedi.</string>
+    <string name="splash_brand_name" translatable="false">TUBESPOT</string>
+    <string name="title_feed">Keşfet</string>
+    <string name="title_match">Eşleşmeler</string>
+    <string name="title_concerts">Konserler</string>
+    <string name="title_collab">Müzisyen Ağı</string>
+    <string name="btn_checkin" translatable="false">Check-in</string>
+    <string name="btn_collab_offer">Teklif Et</string>
+    <string name="collab_influenced_by">Etkilendikleri: %s</string>
+    <string name="concert_load_error">Konserler yüklenemedi. Tekrar denemek için aşağı çekin.</string>
+    <string name="collab_load_error">Müzisyenler yüklenemedi. Tekrar denemek için aşağı çekin.</string>
+    <string name="notification_channel_messages">Mesajlar</string>
 </resources>

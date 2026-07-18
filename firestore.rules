@@ -1,0 +1,50 @@
+rules_version = '2';
+
+// NOT DEPLOYED AUTOMATICALLY. Deploy with:
+//   firebase deploy --only firestore:rules
+// (requires Firebase CLI login for this project, which this environment does not have).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isParticipant(participants) {
+      return isSignedIn() && request.auth.uid in participants;
+    }
+
+    // Public-ish profile documents, one per user. Anyone signed in can read
+    // (needed for feed/match discovery); only the owner can write their own doc.
+    match /users/{userId} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Concert listings are curated content, not user-generated: readable by
+    // signed-in users, writable only via the Firebase console/Admin SDK (no
+    // client write path exists in the app).
+    match /concerts/{concertId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+
+    // Chats are keyed by a deterministic "smallerUid_biggerUid" id and store
+    // the two participant uids so only the two people involved can read/write.
+    match /chats/{chatId} {
+      allow read: if isParticipant(resource.data.participants);
+      allow create: if isParticipant(request.resource.data.participants)
+                    && request.resource.data.participants.size() == 2;
+      allow update: if isParticipant(resource.data.participants)
+                    && request.resource.data.participants == resource.data.participants;
+      allow delete: if false;
+
+      match /messages/{messageId} {
+        allow read: if isParticipant(get(/databases/$(database)/documents/chats/$(chatId)).data.participants);
+        allow create: if isParticipant(get(/databases/$(database)/documents/chats/$(chatId)).data.participants)
+                      && request.resource.data.senderId == request.auth.uid;
+        allow update, delete: if false;
+      }
+    }
+  }
+}

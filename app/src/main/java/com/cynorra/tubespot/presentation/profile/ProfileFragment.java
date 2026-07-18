@@ -1,21 +1,35 @@
 package com.cynorra.tubespot.presentation.profile;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.TextView;
+import android.widget.Toast;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-import com.bumptech.glide.Glide;
-import com.cynorra.tubespot.R;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
-import com.cynorra.tubespot.domain.model.User;
+import com.bumptech.glide.Glide;
+import com.cynorra.tubespot.AuthActivity;
+import com.cynorra.tubespot.PrivacyPolicyActivity;
+import com.cynorra.tubespot.R;
+import com.cynorra.tubespot.data.local.TokenStore;
+import com.cynorra.tubespot.data.remote.FirebaseManager;
 import com.google.android.material.imageview.ShapeableImageView;
+import com.google.firebase.auth.FirebaseUser;
 
 public class ProfileFragment extends Fragment {
-    
+
+    private ProfileViewModel viewModel;
+    private final TopArtistsAdapter topArtistsAdapter = new TopArtistsAdapter();
+
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -25,40 +39,65 @@ public class ProfileFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        
+
+        viewModel = new ViewModelProvider(this).get(ProfileViewModel.class);
+
         ShapeableImageView ivProfilePicture = view.findViewById(R.id.ivProfilePicture);
         TextView tvProfileName = view.findViewById(R.id.tvProfileName);
         TextView tvRoleTitle = view.findViewById(R.id.tvRoleTitle);
-        View rvTopArtists = view.findViewById(R.id.rvTopArtists);
+        RecyclerView rvTopArtists = view.findViewById(R.id.rvTopArtists);
+        Button btnLogout = view.findViewById(R.id.btnLogout);
+        Button btnPrivacyPolicy = view.findViewById(R.id.btnPrivacyPolicy);
 
-        // Hide recycler view for MVP mock, just show basic data
-        if(rvTopArtists != null) {
-            rvTopArtists.setVisibility(View.GONE);
-        }
+        rvTopArtists.setLayoutManager(new LinearLayoutManager(getContext(), RecyclerView.HORIZONTAL, false));
+        rvTopArtists.setAdapter(topArtistsAdapter);
 
-        com.google.firebase.auth.FirebaseUser currentUser = com.cynorra.tubespot.data.remote.FirebaseManager.getInstance().getAuth().getCurrentUser();
+        viewModel.getUserLiveData().observe(getViewLifecycleOwner(), user -> {
+            if (user == null) {
+                return;
+            }
+            tvProfileName.setText(user.getName() != null ? user.getName() : getString(R.string.default_user_name));
+            String role = user.getRole() != null ? user.getRole() : getString(R.string.role_listener);
+            String instrument = user.getInstrument() != null ? user.getInstrument() : getString(R.string.no_instrument);
+            tvRoleTitle.setText(role + " • " + instrument);
+            topArtistsAdapter.setArtists(user.getTopArtists());
+
+            if (user.getPhotoUrl() != null && !user.getPhotoUrl().isEmpty()) {
+                Glide.with(this).load(user.getPhotoUrl()).into(ivProfilePicture);
+            }
+        });
+
+        viewModel.getErrorLiveData().observe(getViewLifecycleOwner(), error -> {
+            if (error != null && getContext() != null) {
+                Toast.makeText(getContext(), getString(R.string.profile_load_error), Toast.LENGTH_SHORT).show();
+            }
+        });
+
+        btnLogout.setOnClickListener(v -> logout());
+        btnPrivacyPolicy.setOnClickListener(v -> {
+            if (getContext() != null) {
+                startActivity(new Intent(getContext(), PrivacyPolicyActivity.class));
+            }
+        });
+
+        FirebaseUser currentUser = FirebaseManager.getInstance().getAuth().getCurrentUser();
         if (currentUser == null) {
-            tvProfileName.setText("Kullanıcı");
+            tvProfileName.setText(getString(R.string.default_user_name));
             return;
         }
-        String currentUserId = currentUser.getUid();
-        com.cynorra.tubespot.data.remote.FirebaseManager.getInstance().getDb().collection("users").document(currentUserId)
-            .get().addOnSuccessListener(documentSnapshot -> {
-                if (documentSnapshot.exists()) {
-                    String name = documentSnapshot.getString("name");
-                    String photoUrl = documentSnapshot.getString("photoUrl");
-                    String role = documentSnapshot.getString("role");
-                    String instrument = documentSnapshot.getString("instrument");
+        viewModel.loadUserProfile(currentUser.getUid());
+    }
 
-                    tvProfileName.setText(name != null ? name : "Kullanıcı");
-                    tvRoleTitle.setText((role != null ? role : "Listener") + " • " + (instrument != null ? instrument : "Yok"));
-
-                    if (photoUrl != null && !photoUrl.isEmpty() && getContext() != null) {
-                        Glide.with(this)
-                                .load(photoUrl)
-                                .into(ivProfilePicture);
-                    }
-                }
-            });
+    private void logout() {
+        FirebaseManager.getInstance().getAuth().signOut();
+        if (getContext() != null) {
+            TokenStore.getInstance(getContext()).clear();
+        }
+        Intent intent = new Intent(getActivity(), AuthActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        if (getActivity() != null) {
+            getActivity().finish();
+        }
     }
 }

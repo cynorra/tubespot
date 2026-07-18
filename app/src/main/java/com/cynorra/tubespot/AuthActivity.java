@@ -3,99 +3,148 @@ package com.cynorra.tubespot;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
-import android.webkit.WebResourceRequest;
-import android.webkit.WebView;
-import android.webkit.WebViewClient;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.browser.customtabs.CustomTabsIntent;
+
+import com.cynorra.tubespot.data.local.TokenStore;
+import com.cynorra.tubespot.data.remote.FirebaseManager;
+import com.cynorra.tubespot.data.repository.SpotifyAuthRepository;
+import com.cynorra.tubespot.data.repository.SpotifyRepository;
+import com.cynorra.tubespot.util.PkceUtil;
 
 import java.util.UUID;
 
+/**
+ * Spotify Authorization Code + PKCE login, driven through a Chrome Custom Tab
+ * (Spotify's developer terms disallow embedded WebView login).
+ */
 public class AuthActivity extends AppCompatActivity {
 
-    private WebView webView;
-    private String pendingState;
     private static final String CLIENT_ID = "049362f3e6c04e2ca26af07cd2d6174f";
     private static final String REDIRECT_URI = "tubespot://callback";
+    private static final String REDIRECT_SCHEME = "tubespot";
     private static final String SCOPES = "user-top-read user-read-currently-playing";
+
+    private TokenStore tokenStore;
+    private SpotifyAuthRepository authRepository;
+    private boolean exchangeInFlight = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_auth);
 
-        webView = findViewById(R.id.webView);
-        webView.getSettings().setJavaScriptEnabled(true);
-        
-        webView.setWebViewClient(new WebViewClient() {
-            @Override
-            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                Uri uri = request.getUrl();
-                if (uri.getScheme() != null && uri.getScheme().equals("tubespot")) {
-                    String fragment = uri.getFragment(); // Implicit grant returns token in fragment
-                    if (fragment != null && fragment.contains("access_token=")) {
-                        String token = extractFragmentParam(fragment, "access_token");
-                        String returnedState = extractFragmentParam(fragment, "state");
+        tokenStore = TokenStore.getInstance(this);
+        authRepository = new SpotifyAuthRepository();
 
-                        if (pendingState == null || !pendingState.equals(returnedState)) {
-                            Toast.makeText(AuthActivity.this, "Güvenlik doğrulaması başarısız oldu, lütfen tekrar deneyin.", Toast.LENGTH_LONG).show();
-                            return true;
-                        }
-
-                        // Save token to SharedPreferences
-                        getSharedPreferences("SpotifyPrefs", MODE_PRIVATE).edit()
-                                .putString("spotify_token", token)
-                                .apply();
-                                
-                        // Sign in anonymously to Firebase
-                        com.cynorra.tubespot.data.remote.FirebaseManager.getInstance().getAuth().signInAnonymously()
-                            .addOnCompleteListener(task -> {
-                                if (task.isSuccessful()) {
-                                    String userId = task.getResult().getUser().getUid();
-                                    
-                                    new com.cynorra.tubespot.data.repository.SpotifyRepository().syncUserDataToFirebase(
-                                        token, userId, new com.cynorra.tubespot.data.repository.SpotifyRepository.SyncCallback() {
-                                            @Override
-                                            public void onSuccess() {
-                                                Toast.makeText(AuthActivity.this, "Giriş ve Senkronizasyon Başarılı!", Toast.LENGTH_SHORT).show();
-                                                startActivity(new Intent(AuthActivity.this, MainActivity.class));
-                                                finish();
-                                            }
-
-                                            @Override
-                                            public void onError(String message) {
-                                                Toast.makeText(AuthActivity.this, "Senkronizasyon Hatası: " + message, Toast.LENGTH_LONG).show();
-                                            }
-                                        }
-                                    );
-                                } else {
-                                    Toast.makeText(AuthActivity.this, "Firebase Giriş Hatası!", Toast.LENGTH_SHORT).show();
-                                }
-                            });
-                    }
-                    return true;
-                }
-                return false;
-            }
-        });
-
-        pendingState = UUID.randomUUID().toString();
-        String authUrl = "https://accounts.spotify.com/authorize?client_id=" + CLIENT_ID +
-                "&response_type=token&redirect_uri=" + REDIRECT_URI +
-                "&scope=" + SCOPES +
-                "&state=" + pendingState;
-
-        webView.loadUrl(authUrl);
+        Uri redirectData = getIntent() != null ? getIntent().getData() : null;
+        if (redirectData != null && REDIRECT_SCHEME.equals(redirectData.getScheme())) {
+            handleRedirect(redirectData);
+        } else {
+            startLogin();
+        }
     }
 
-    private static String extractFragmentParam(String fragment, String key) {
-        for (String part : fragment.split("&")) {
-            int eq = part.indexOf('=');
-            if (eq > 0 && part.substring(0, eq).equals(key)) {
-                return part.substring(eq + 1);
-            }
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        Uri redirectData = intent.getData();
+        if (redirectData != null && REDIRECT_SCHEME.equals(redirectData.getScheme())) {
+            handleRedirect(redirectData);
         }
-        return null;
+    }
+
+    private void startLogin() {
+        String codeVerifier = PkceUtil.generateCodeVerifier();
+        String codeChallenge = PkceUtil.generateCodeChallenge(codeVerifier);
+        String state = UUID.randomUUID().toString();
+        tokenStore.savePendingCodeVerifier(codeVerifier);
+        tokenStore.savePendingState(state);
+
+        Uri authUri = Uri.parse("https://accounts.spotify.com/authorize").buildUpon()
+                .appendQueryParameter("client_id", CLIENT_ID)
+                .appendQueryParameter("response_type", "code")
+                .appendQueryParameter("redirect_uri", REDIRECT_URI)
+                .appendQueryParameter("code_challenge_method", "S256")
+                .appendQueryParameter("code_challenge", codeChallenge)
+                .appendQueryParameter("scope", SCOPES)
+                .appendQueryParameter("state", state)
+                .build();
+
+        CustomTabsIntent customTabsIntent = new CustomTabsIntent.Builder().build();
+        customTabsIntent.launchUrl(this, authUri);
+    }
+
+    private void handleRedirect(Uri redirectUri) {
+        if (exchangeInFlight) {
+            return;
+        }
+
+        String authError = redirectUri.getQueryParameter("error");
+        if (authError != null) {
+            Toast.makeText(this, "Spotify girişi tamamlanmadı.", Toast.LENGTH_LONG).show();
+            finish();
+            return;
+        }
+
+        String code = redirectUri.getQueryParameter("code");
+        String returnedState = redirectUri.getQueryParameter("state");
+        String pendingState = tokenStore.consumePendingState();
+        String codeVerifier = tokenStore.consumePendingCodeVerifier();
+
+        if (code == null || codeVerifier == null || pendingState == null || !pendingState.equals(returnedState)) {
+            Toast.makeText(this, "Güvenlik doğrulaması başarısız oldu, lütfen tekrar deneyin.", Toast.LENGTH_LONG).show();
+            finish();
+            return;
+        }
+
+        exchangeInFlight = true;
+        authRepository.exchangeCodeForTokens(this, code, codeVerifier, REDIRECT_URI, CLIENT_ID,
+                new SpotifyAuthRepository.TokenCallback() {
+                    @Override
+                    public void onSuccess(String accessToken) {
+                        signInToFirebaseAndSync(accessToken);
+                    }
+
+                    @Override
+                    public void onError(String message) {
+                        exchangeInFlight = false;
+                        Toast.makeText(AuthActivity.this, "Spotify token alınamadı: " + message, Toast.LENGTH_LONG).show();
+                    }
+                });
+    }
+
+    private void signInToFirebaseAndSync(String accessToken) {
+        FirebaseManager.getInstance().getAuth().signInAnonymously()
+                .addOnCompleteListener(task -> {
+                    if (task.isSuccessful() && task.getResult() != null && task.getResult().getUser() != null) {
+                        String userId = task.getResult().getUser().getUid();
+                        new SpotifyRepository().syncUserDataToFirebase(accessToken, userId,
+                                new SpotifyRepository.SyncCallback() {
+                                    @Override
+                                    public void onSuccess() {
+                                        goToMain();
+                                    }
+
+                                    @Override
+                                    public void onError(String message) {
+                                        Toast.makeText(AuthActivity.this,
+                                                "Senkronizasyon Hatası: " + message, Toast.LENGTH_LONG).show();
+                                        goToMain();
+                                    }
+                                });
+                    } else {
+                        exchangeInFlight = false;
+                        Toast.makeText(AuthActivity.this, "Firebase Giriş Hatası!", Toast.LENGTH_SHORT).show();
+                    }
+                });
+    }
+
+    private void goToMain() {
+        startActivity(new Intent(AuthActivity.this, MainActivity.class));
+        finish();
     }
 }

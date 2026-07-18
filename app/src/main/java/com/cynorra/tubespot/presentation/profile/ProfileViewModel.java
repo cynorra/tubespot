@@ -4,12 +4,18 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
-import com.cynorra.tubespot.domain.model.User;
 import com.cynorra.tubespot.data.remote.FirebaseManager;
 import com.cynorra.tubespot.data.repository.SpotifyRepository;
+import com.cynorra.tubespot.domain.model.User;
+import com.google.firebase.firestore.DocumentSnapshot;
+
+import java.util.List;
 
 public class ProfileViewModel extends ViewModel {
     private final MutableLiveData<User> userLiveData = new MutableLiveData<>();
+    private final MutableLiveData<Boolean> loadingLiveData = new MutableLiveData<>();
+    private final MutableLiveData<String> errorLiveData = new MutableLiveData<>();
+
     private final FirebaseManager firebaseManager = FirebaseManager.getInstance();
     private final SpotifyRepository spotifyRepository = new SpotifyRepository();
 
@@ -17,20 +23,54 @@ public class ProfileViewModel extends ViewModel {
         return userLiveData;
     }
 
+    public LiveData<Boolean> getLoadingLiveData() {
+        return loadingLiveData;
+    }
+
+    public LiveData<String> getErrorLiveData() {
+        return errorLiveData;
+    }
+
     public void loadUserProfile(String userId) {
+        loadingLiveData.setValue(true);
         firebaseManager.getDb().collection("users").document(userId)
                 .get()
-                .addOnSuccessListener(documentSnapshot -> {
-                    // Ignored mapping for brevity to fix compilation
+                .addOnSuccessListener(this::onProfileLoaded)
+                .addOnFailureListener(e -> {
+                    loadingLiveData.setValue(false);
+                    errorLiveData.setValue(e.getMessage());
                 });
+    }
+
+    private void onProfileLoaded(DocumentSnapshot documentSnapshot) {
+        loadingLiveData.setValue(false);
+        if (!documentSnapshot.exists()) {
+            errorLiveData.setValue("Profil bulunamadı.");
+            return;
+        }
+        String name = documentSnapshot.getString("name");
+        String photoUrl = documentSnapshot.getString("photoUrl");
+        String role = documentSnapshot.getString("role");
+        String instrument = documentSnapshot.getString("instrument");
+        @SuppressWarnings("unchecked")
+        List<String> topArtists = (List<String>) documentSnapshot.get("topArtists");
+        @SuppressWarnings("unchecked")
+        List<String> topTracks = (List<String>) documentSnapshot.get("topTracks");
+
+        userLiveData.setValue(new User(documentSnapshot.getId(), name, photoUrl, role, instrument, topArtists, topTracks));
     }
 
     public void syncSpotifyData(String accessToken, String userId) {
         spotifyRepository.syncUserDataToFirebase(accessToken, userId, new SpotifyRepository.SyncCallback() {
             @Override
-            public void onSuccess() {}
+            public void onSuccess() {
+                loadUserProfile(userId);
+            }
+
             @Override
-            public void onError(String message) {}
+            public void onError(String message) {
+                errorLiveData.setValue(message);
+            }
         });
     }
 }

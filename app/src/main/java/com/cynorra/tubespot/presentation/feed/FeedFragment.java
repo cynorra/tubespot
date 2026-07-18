@@ -10,6 +10,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.fragment.NavHostFragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
@@ -20,6 +21,7 @@ import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdView;
 
 import com.cynorra.tubespot.R;
+import com.cynorra.tubespot.presentation.chat.ChatFragment;
 
 public class FeedFragment extends Fragment {
     private FeedViewModel viewModel;
@@ -51,6 +53,17 @@ public class FeedFragment extends Fragment {
         shimmerContainer = view.findViewById(R.id.shimmerContainer);
 
         viewModel.getUsersLiveData().observe(getViewLifecycleOwner(), users -> adapter.setUsers(users));
+
+        adapter.setOnConnectClickListener(user -> {
+            if (getContext() == null) {
+                return;
+            }
+            Bundle args = new Bundle();
+            args.putString(ChatFragment.ARG_OTHER_USER_ID, user.getId());
+            args.putString(ChatFragment.ARG_OTHER_USER_NAME, user.getName());
+            args.putString(ChatFragment.ARG_OTHER_USER_PHOTO_URL, user.getPhotoUrl());
+            NavHostFragment.findNavController(this).navigate(R.id.nav_chat, args);
+        });
 
         viewModel.getLoadingLiveData().observe(getViewLifecycleOwner(), isLoading -> {
             boolean isFirstLoad = adapter.getItemCount() == 0;

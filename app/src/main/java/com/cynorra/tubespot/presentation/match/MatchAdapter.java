@@ -9,6 +9,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.cynorra.tubespot.R;
 import com.cynorra.tubespot.domain.model.Match;
+import com.cynorra.tubespot.domain.model.User;
 import com.google.android.material.imageview.ShapeableImageView;
 import java.util.ArrayList;
 import java.util.List;
@@ -40,13 +41,15 @@ public class MatchAdapter extends RecyclerView.Adapter<MatchAdapter.MatchViewHol
     @Override
     public void onBindViewHolder(@NonNull MatchViewHolder holder, int position) {
         Match match = matches.get(position);
-        holder.tvMatchName.setText(match.getOtherUser().getName());
+        User otherUser = match.getOtherUser();
+        holder.tvMatchName.setText(otherUser != null ? otherUser.getName() : "");
         holder.tvLastMessage.setText(match.getLastMessage());
-        holder.tvMatchScore.setText("%" + match.getMatchScorePercentage() + " Uyumlu");
+        holder.tvMatchScore.setText(holder.itemView.getContext()
+                .getString(R.string.match_score, match.getMatchScorePercentage()));
 
-        if (match.getOtherUser().getPhotoUrl() != null && !match.getOtherUser().getPhotoUrl().isEmpty()) {
+        if (otherUser != null && otherUser.getPhotoUrl() != null && !otherUser.getPhotoUrl().isEmpty()) {
             Glide.with(holder.itemView.getContext())
-                    .load(match.getOtherUser().getPhotoUrl())
+                    .load(otherUser.getPhotoUrl())
                     .into(holder.ivMatchProfile);
         }
 
