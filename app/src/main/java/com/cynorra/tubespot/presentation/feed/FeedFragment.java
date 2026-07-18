@@ -4,19 +4,21 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.animation.AnimationUtils;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.NavOptions;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
+import android.widget.TextView;
 import android.widget.Toast;
 
+import com.facebook.shimmer.ShimmerFrameLayout;
 import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdView;
 
@@ -28,7 +30,8 @@ public class FeedFragment extends Fragment {
     private FeedAdapter adapter;
     private SwipeRefreshLayout swipeRefresh;
     private RecyclerView rvFeed;
-    private View shimmerContainer;
+    private ShimmerFrameLayout shimmerContainer;
+    private View emptyState;
 
     @Nullable
     @Override
@@ -39,20 +42,29 @@ public class FeedFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        
+
         viewModel = new ViewModelProvider(this).get(FeedViewModel.class);
         adapter = new FeedAdapter();
-        
+
         rvFeed = view.findViewById(R.id.rvFeed);
         rvFeed.setLayoutManager(new LinearLayoutManager(getContext()));
         rvFeed.setAdapter(adapter);
-        
+
         swipeRefresh = view.findViewById(R.id.swipeRefresh);
         swipeRefresh.setOnRefreshListener(() -> viewModel.loadUsers());
 
         shimmerContainer = view.findViewById(R.id.shimmerContainer);
 
-        viewModel.getUsersLiveData().observe(getViewLifecycleOwner(), users -> adapter.setUsers(users));
+        emptyState = view.findViewById(R.id.emptyState);
+        TextView tvEmptyStateMessage = view.findViewById(R.id.tvEmptyStateMessage);
+        if (tvEmptyStateMessage != null) {
+            tvEmptyStateMessage.setText(R.string.empty_feed_message);
+        }
+
+        viewModel.getUsersLiveData().observe(getViewLifecycleOwner(), users -> {
+            adapter.setUsers(users);
+            emptyState.setVisibility(users != null && users.isEmpty() ? View.VISIBLE : View.GONE);
+        });
 
         adapter.setOnConnectClickListener(user -> {
             if (getContext() == null) {
@@ -62,16 +74,16 @@ public class FeedFragment extends Fragment {
             args.putString(ChatFragment.ARG_OTHER_USER_ID, user.getId());
             args.putString(ChatFragment.ARG_OTHER_USER_NAME, user.getName());
             args.putString(ChatFragment.ARG_OTHER_USER_PHOTO_URL, user.getPhotoUrl());
-            NavHostFragment.findNavController(this).navigate(R.id.nav_chat, args);
+            NavHostFragment.findNavController(this).navigate(R.id.nav_chat, args, chatNavOptions());
         });
 
         viewModel.getLoadingLiveData().observe(getViewLifecycleOwner(), isLoading -> {
             boolean isFirstLoad = adapter.getItemCount() == 0;
             if (isLoading && isFirstLoad) {
                 shimmerContainer.setVisibility(View.VISIBLE);
-                shimmerContainer.startAnimation(AnimationUtils.loadAnimation(getContext(), R.anim.shimmer));
+                shimmerContainer.startShimmer();
             } else {
-                shimmerContainer.clearAnimation();
+                shimmerContainer.stopShimmer();
                 shimmerContainer.setVisibility(View.GONE);
             }
             if (!isLoading) {
@@ -94,5 +106,14 @@ public class FeedFragment extends Fragment {
             AdRequest adRequest = new AdRequest.Builder().build();
             adViewFeed.loadAd(adRequest);
         }
+    }
+
+    private static NavOptions chatNavOptions() {
+        return new NavOptions.Builder()
+                .setEnterAnim(R.anim.fade_in_slide_up)
+                .setExitAnim(android.R.anim.fade_out)
+                .setPopEnterAnim(android.R.anim.fade_in)
+                .setPopExitAnim(R.anim.fade_out_slide_down)
+                .build();
     }
 }

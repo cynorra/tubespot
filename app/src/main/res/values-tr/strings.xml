@@ -32,4 +32,8 @@
     <string name="concert_load_error">Konserler yüklenemedi. Tekrar denemek için aşağı çekin.</string>
     <string name="collab_load_error">Müzisyenler yüklenemedi. Tekrar denemek için aşağı çekin.</string>
     <string name="notification_channel_messages">Mesajlar</string>
+    <string name="empty_feed_message">Henüz keşfedilecek kimse yok. Yenilemek için aşağı çekin.</string>
+    <string name="empty_match_message">Henüz eşleşme yok. Daha fazla kişi katıldıkça tekrar bak!</string>
+    <string name="empty_concert_message">Henüz duyurulmuş bir konser yok.</string>
+    <string name="empty_collab_message">Henüz bağlantı kurulacak müzisyen yok.</string>
 </resources>

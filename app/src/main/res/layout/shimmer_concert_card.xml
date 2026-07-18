@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="16dp"
+    android:layout_marginVertical="8dp"
+    android:background="@drawable/bg_glass_card"
+    android:padding="16dp">
+
+    <View
+        android:id="@+id/ivConcertImagePlaceholder"
+        android:layout_width="0dp"
+        android:layout_height="120dp"
+        android:background="@drawable/bg_rounded_placeholder"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <View
+        android:id="@+id/tvConcertNamePlaceholder"
+        android:layout_width="180dp"
+        android:layout_height="20dp"
+        android:layout_marginTop="12dp"
+        android:background="@color/colorSurfaceElevated"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/ivConcertImagePlaceholder" />
+
+    <View
+        android:id="@+id/tvConcertDetailsPlaceholder"
+        android:layout_width="120dp"
+        android:layout_height="16dp"
+        android:layout_marginTop="8dp"
+        android:background="@color/colorSurfaceElevated"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvConcertNamePlaceholder" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

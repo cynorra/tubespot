@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -15,12 +16,15 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import com.cynorra.tubespot.R;
+import com.facebook.shimmer.ShimmerFrameLayout;
 
 public class ConcertFragment extends Fragment {
     private ConcertViewModel viewModel;
     private ConcertAdapter adapter;
     private RecyclerView rvConcerts;
     private SwipeRefreshLayout swipeRefresh;
+    private ShimmerFrameLayout shimmerContainer;
+    private View emptyState;
 
     @Nullable
     @Override
@@ -47,9 +51,32 @@ public class ConcertFragment extends Fragment {
             swipeRefresh.setOnRefreshListener(() -> viewModel.loadConcerts());
         }
 
-        viewModel.getConcertsLiveData().observe(getViewLifecycleOwner(), concerts -> adapter.setConcerts(concerts));
+        shimmerContainer = view.findViewById(R.id.shimmerContainerConcerts);
+
+        emptyState = view.findViewById(R.id.emptyState);
+        TextView tvEmptyStateMessage = view.findViewById(R.id.tvEmptyStateMessage);
+        if (tvEmptyStateMessage != null) {
+            tvEmptyStateMessage.setText(R.string.empty_concert_message);
+        }
+
+        viewModel.getConcertsLiveData().observe(getViewLifecycleOwner(), concerts -> {
+            adapter.setConcerts(concerts);
+            if (emptyState != null) {
+                emptyState.setVisibility(concerts != null && concerts.isEmpty() ? View.VISIBLE : View.GONE);
+            }
+        });
 
         viewModel.getLoadingLiveData().observe(getViewLifecycleOwner(), isLoading -> {
+            boolean isFirstLoad = adapter.getItemCount() == 0;
+            if (shimmerContainer != null) {
+                if (Boolean.TRUE.equals(isLoading) && isFirstLoad) {
+                    shimmerContainer.setVisibility(View.VISIBLE);
+                    shimmerContainer.startShimmer();
+                } else {
+                    shimmerContainer.stopShimmer();
+                    shimmerContainer.setVisibility(View.GONE);
+                }
+            }
             if (swipeRefresh != null && (isLoading == null || !isLoading)) {
                 swipeRefresh.setRefreshing(false);
             }

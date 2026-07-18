@@ -47,7 +47,9 @@ public class FeedAdapter extends RecyclerView.Adapter<FeedAdapter.UserViewHolder
         TextView tvCurrentlyPlaying = holder.itemView.findViewById(R.id.tvCurrentlyPlaying);
         if (user.getCurrentlyPlaying() != null && !user.getCurrentlyPlaying().isEmpty()) {
             tvCurrentlyPlaying.setVisibility(View.VISIBLE);
-            tvCurrentlyPlaying.setText("🎵 " + user.getCurrentlyPlaying());
+            tvCurrentlyPlaying.setText(user.getCurrentlyPlaying());
+            tvCurrentlyPlaying.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_music_note, 0, 0, 0);
+            tvCurrentlyPlaying.setCompoundDrawablePadding(6);
         } else {
             tvCurrentlyPlaying.setVisibility(View.GONE);
         }

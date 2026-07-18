@@ -8,9 +8,11 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.NavOptions;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import android.widget.TextView;
 import android.widget.Toast;
 import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.LoadAdError;
@@ -28,6 +30,7 @@ public class MatchFragment extends Fragment {
     private RecyclerView rvMatch;
     private InterstitialAd mInterstitialAd;
     private Match pendingMatch;
+    private View emptyState;
 
     @Nullable
     @Override
@@ -48,8 +51,17 @@ public class MatchFragment extends Fragment {
             rvMatch.setAdapter(adapter);
         }
 
+        emptyState = view.findViewById(R.id.emptyState);
+        TextView tvEmptyStateMessage = view.findViewById(R.id.tvEmptyStateMessage);
+        if (tvEmptyStateMessage != null) {
+            tvEmptyStateMessage.setText(R.string.empty_match_message);
+        }
+
         viewModel.getMatchesLiveData().observe(getViewLifecycleOwner(), matches -> {
             adapter.setMatches(matches);
+            if (emptyState != null) {
+                emptyState.setVisibility(matches != null && matches.isEmpty() ? View.VISIBLE : View.GONE);
+            }
         });
 
         viewModel.getErrorLiveData().observe(getViewLifecycleOwner(), message -> {
@@ -79,7 +91,13 @@ public class MatchFragment extends Fragment {
         args.putString(ChatFragment.ARG_OTHER_USER_ID, match.getOtherUser().getId());
         args.putString(ChatFragment.ARG_OTHER_USER_NAME, match.getOtherUser().getName());
         args.putString(ChatFragment.ARG_OTHER_USER_PHOTO_URL, match.getOtherUser().getPhotoUrl());
-        NavHostFragment.findNavController(this).navigate(R.id.nav_chat, args);
+        NavOptions navOptions = new NavOptions.Builder()
+                .setEnterAnim(R.anim.fade_in_slide_up)
+                .setExitAnim(android.R.anim.fade_out)
+                .setPopEnterAnim(android.R.anim.fade_in)
+                .setPopExitAnim(R.anim.fade_out_slide_down)
+                .build();
+        NavHostFragment.findNavController(this).navigate(R.id.nav_chat, args, navOptions);
     }
 
     private void loadInterstitialAd() {

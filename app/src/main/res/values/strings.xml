@@ -35,4 +35,8 @@
     <string name="concert_load_error">Could not load concerts. Pull down to try again.</string>
     <string name="collab_load_error">Could not load musicians. Pull down to try again.</string>
     <string name="notification_channel_messages">Messages</string>
+    <string name="empty_feed_message">No one to discover yet. Pull down to refresh.</string>
+    <string name="empty_match_message">No matches yet. Check back after more people join!</string>
+    <string name="empty_concert_message">No concerts announced yet.</string>
+    <string name="empty_collab_message">No musicians to connect with yet.</string>
 </resources>
