@@ -67,6 +67,8 @@ public class FirebaseRepository {
             onSuccess.accept(new ArrayList<>());
             return;
         }
+        com.google.firebase.auth.FirebaseUser currentUser = com.google.firebase.auth.FirebaseAuth.getInstance().getCurrentUser();
+        String currentUserId = currentUser != null ? currentUser.getUid() : "";
         db.collection("users")
                 .limit(DEFAULT_QUERY_LIMIT)
                 .get()
@@ -74,6 +76,9 @@ public class FirebaseRepository {
                     if (task.isSuccessful()) {
                         List<User> list = new ArrayList<>();
                         for (QueryDocumentSnapshot document : task.getResult()) {
+                            if (document.getId().equals(currentUserId)) {
+                                continue;
+                            }
                             try {
                                 String id = document.getId();
                                 String name = document.getString("name");

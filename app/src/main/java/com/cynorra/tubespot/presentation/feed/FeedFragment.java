@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -59,6 +60,10 @@ public class FeedFragment extends Fragment {
         TextView tvEmptyStateMessage = view.findViewById(R.id.tvEmptyStateMessage);
         if (tvEmptyStateMessage != null) {
             tvEmptyStateMessage.setText(R.string.empty_feed_message);
+        }
+        ImageView ivEmptyStateIcon = view.findViewById(R.id.ivEmptyStateIcon);
+        if (ivEmptyStateIcon != null) {
+            ivEmptyStateIcon.setImageResource(R.drawable.ic_nav_discover);
         }
 
         viewModel.getUsersLiveData().observe(getViewLifecycleOwner(), users -> {

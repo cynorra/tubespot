@@ -25,6 +25,8 @@
     <string name="title_match">매치</string>
     <string name="title_concerts">콘서트</string>
     <string name="title_collab">뮤지션 네트워크</string>
+    <string name="nav_collab">콜라보</string>
+    <string name="nav_profile">프로필</string>
     <string name="btn_collab_offer">제안하기</string>
     <string name="collab_influenced_by">영향을 받은 아티스트: %s</string>
     <string name="concert_load_error">콘서트를 불러올 수 없습니다. 아래로 당겨 다시 시도하세요.</string>

@@ -25,6 +25,8 @@
     <string name="title_match">Coincidencias</string>
     <string name="title_concerts">Conciertos</string>
     <string name="title_collab">Red de Músicos</string>
+    <string name="nav_collab">Colabora</string>
+    <string name="nav_profile">Perfil</string>
     <string name="btn_collab_offer">Ofrecer</string>
     <string name="collab_influenced_by">Influenciado por: %s</string>
     <string name="concert_load_error">No se pudieron cargar los conciertos. Desliza hacia abajo para reintentar.</string>

@@ -50,6 +50,7 @@ public class MatchAdapter extends RecyclerView.Adapter<MatchAdapter.MatchViewHol
         if (otherUser != null && otherUser.getPhotoUrl() != null && !otherUser.getPhotoUrl().isEmpty()) {
             Glide.with(holder.itemView.getContext())
                     .load(otherUser.getPhotoUrl())
+                    .placeholder(R.drawable.ic_avatar_placeholder)
                     .into(holder.ivMatchProfile);
         }
 

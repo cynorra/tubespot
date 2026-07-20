@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -57,6 +58,10 @@ public class CollabFragment extends Fragment {
         TextView tvEmptyStateMessage = view.findViewById(R.id.tvEmptyStateMessage);
         if (tvEmptyStateMessage != null) {
             tvEmptyStateMessage.setText(R.string.empty_collab_message);
+        }
+        ImageView ivEmptyStateIcon = view.findViewById(R.id.ivEmptyStateIcon);
+        if (ivEmptyStateIcon != null) {
+            ivEmptyStateIcon.setImageResource(R.drawable.ic_nav_collab);
         }
 
         viewModel.getCollabsLiveData().observe(getViewLifecycleOwner(), collabs -> {

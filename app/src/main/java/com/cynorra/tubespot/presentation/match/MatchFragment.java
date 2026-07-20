@@ -12,6 +12,7 @@ import androidx.navigation.NavOptions;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 import com.google.android.gms.ads.AdRequest;
@@ -55,6 +56,10 @@ public class MatchFragment extends Fragment {
         TextView tvEmptyStateMessage = view.findViewById(R.id.tvEmptyStateMessage);
         if (tvEmptyStateMessage != null) {
             tvEmptyStateMessage.setText(R.string.empty_match_message);
+        }
+        ImageView ivEmptyStateIcon = view.findViewById(R.id.ivEmptyStateIcon);
+        if (ivEmptyStateIcon != null) {
+            ivEmptyStateIcon.setImageResource(R.drawable.ic_nav_match);
         }
 
         viewModel.getMatchesLiveData().observe(getViewLifecycleOwner(), matches -> {

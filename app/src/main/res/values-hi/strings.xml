@@ -25,6 +25,8 @@
     <string name="title_match">मैच</string>
     <string name="title_concerts">कॉन्सर्ट</string>
     <string name="title_collab">संगीतकार नेटवर्क</string>
+    <string name="nav_collab">सहयोग</string>
+    <string name="nav_profile">प्रोफ़ाइल</string>
     <string name="btn_collab_offer">प्रस्ताव दें</string>
     <string name="collab_influenced_by">इनसे प्रभावित: %s</string>
     <string name="concert_load_error">कॉन्सर्ट लोड नहीं हो सके। फिर से कोशिश करने के लिए नीचे खींचें।</string>

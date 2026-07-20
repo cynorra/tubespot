@@ -63,7 +63,9 @@ public class ProfileFragment extends Fragment {
             topArtistsAdapter.setArtists(user.getTopArtists());
 
             if (user.getPhotoUrl() != null && !user.getPhotoUrl().isEmpty()) {
-                Glide.with(this).load(user.getPhotoUrl()).into(ivProfilePicture);
+                Glide.with(this).load(user.getPhotoUrl())
+                        .placeholder(R.drawable.ic_avatar_placeholder)
+                        .into(ivProfilePicture);
             }
         });
 

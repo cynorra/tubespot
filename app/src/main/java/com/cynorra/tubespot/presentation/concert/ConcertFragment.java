@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -57,6 +58,10 @@ public class ConcertFragment extends Fragment {
         TextView tvEmptyStateMessage = view.findViewById(R.id.tvEmptyStateMessage);
         if (tvEmptyStateMessage != null) {
             tvEmptyStateMessage.setText(R.string.empty_concert_message);
+        }
+        ImageView ivEmptyStateIcon = view.findViewById(R.id.ivEmptyStateIcon);
+        if (ivEmptyStateIcon != null) {
+            ivEmptyStateIcon.setImageResource(R.drawable.ic_nav_concert);
         }
 
         viewModel.getConcertsLiveData().observe(getViewLifecycleOwner(), concerts -> {

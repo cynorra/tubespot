@@ -43,6 +43,7 @@ public class CollabAdapter extends RecyclerView.Adapter<CollabAdapter.CollabView
         if (user.getPhotoUrl() != null && !user.getPhotoUrl().isEmpty()) {
             Glide.with(holder.itemView.getContext())
                     .load(user.getPhotoUrl())
+                    .placeholder(R.drawable.ic_avatar_placeholder)
                     .into(holder.ivCollabProfile);
         }
     }

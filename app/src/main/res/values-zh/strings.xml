@@ -25,6 +25,8 @@
     <string name="title_match">匹配</string>
     <string name="title_concerts">演唱会</string>
     <string name="title_collab">音乐人网络</string>
+    <string name="nav_collab">合作</string>
+    <string name="nav_profile">我的</string>
     <string name="btn_collab_offer">提议</string>
     <string name="collab_influenced_by">受影响于: %s</string>
     <string name="concert_load_error">无法加载演唱会，下拉重试。</string>

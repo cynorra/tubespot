@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
@@ -7,21 +8,31 @@
     android:orientation="vertical"
     android:paddingHorizontal="32dp">
 
-    <ImageView
-        android:layout_width="64dp"
-        android:layout_height="64dp"
-        android:alpha="0.6"
-        android:contentDescription="@null"
-        android:src="@drawable/ic_empty_state" />
+    <FrameLayout
+        android:layout_width="88dp"
+        android:layout_height="88dp"
+        android:background="@drawable/bg_empty_state_badge">
+
+        <ImageView
+            android:id="@+id/ivEmptyStateIcon"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_gravity="center"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_empty_state"
+            app:tint="@color/colorPrimary" />
+
+    </FrameLayout>
 
     <TextView
         android:id="@+id/tvEmptyStateMessage"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="20dp"
         android:gravity="center"
         android:textColor="@color/colorTextSecondary"
         android:textSize="15sp"
+        android:lineSpacingExtra="2dp"
         tools:text="Henüz kimse yok" />
 
 </LinearLayout>

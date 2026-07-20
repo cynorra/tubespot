@@ -15,22 +15,25 @@
         <View
             android:id="@+id/headerBackground"
             android:layout_width="match_parent"
-            android:layout_height="200dp"
-            android:background="@drawable/bg_glass_card"
+            android:layout_height="160dp"
+            android:background="@drawable/bg_profile_header_gradient"
             app:layout_constraintTop_toTopOf="parent" />
 
         <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/ivProfilePicture"
             android:layout_width="120dp"
             android:layout_height="120dp"
-            android:layout_marginTop="140dp"
-            android:background="#33FFFFFF"
+            android:layout_marginTop="100dp"
+            android:background="@color/colorSurfaceElevated"
             android:elevation="8dp"
             android:scaleType="centerCrop"
+            android:src="@drawable/ic_avatar_placeholder"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:shapeAppearanceOverlay="@style/CircleImageView"
+            app:strokeColor="@color/colorBackground"
+            app:strokeWidth="4dp"
             tools:srcCompat="@tools:sample/avatars" />
 
         <TextView

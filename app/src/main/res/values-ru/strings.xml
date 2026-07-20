@@ -25,6 +25,8 @@
     <string name="title_match">Совпадения</string>
     <string name="title_concerts">Концерты</string>
     <string name="title_collab">Сеть музыкантов</string>
+    <string name="nav_collab">Коллаб</string>
+    <string name="nav_profile">Профиль</string>
     <string name="btn_collab_offer">Предложить</string>
     <string name="collab_influenced_by">Вдохновлены: %s</string>
     <string name="concert_load_error">Не удалось загрузить концерты. Потяните вниз, чтобы повторить.</string>

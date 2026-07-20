@@ -26,6 +26,8 @@
     <string name="title_match">Eşleşmeler</string>
     <string name="title_concerts">Konserler</string>
     <string name="title_collab">Müzisyen Ağı</string>
+    <string name="nav_collab">İşbirliği</string>
+    <string name="nav_profile">Profil</string>
     <string name="btn_checkin" translatable="false">Check-in</string>
     <string name="btn_collab_offer">Teklif Et</string>
     <string name="collab_influenced_by">Etkilendikleri: %s</string>

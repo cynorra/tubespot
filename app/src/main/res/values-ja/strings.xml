@@ -25,6 +25,8 @@
     <string name="title_match">マッチ</string>
     <string name="title_concerts">コンサート</string>
     <string name="title_collab">ミュージシャンネットワーク</string>
+    <string name="nav_collab">コラボ</string>
+    <string name="nav_profile">プロフィール</string>
     <string name="btn_collab_offer">オファー</string>
     <string name="collab_influenced_by">影響を受けたアーティスト: %s</string>
     <string name="concert_load_error">コンサートを読み込めませんでした。下に引っ張って再試行してください。</string>

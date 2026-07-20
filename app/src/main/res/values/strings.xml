@@ -26,6 +26,8 @@
     <string name="title_match">Matches</string>
     <string name="title_concerts">Concerts</string>
     <string name="title_collab">Musician Network</string>
+    <string name="nav_collab">Collab</string>
+    <string name="nav_profile">Profile</string>
     <string name="btn_checkin" translatable="false">Check-in</string>
     <string name="btn_collab_offer">Offer</string>
     <string name="collab_influenced_by">Influenced by: %s</string>
