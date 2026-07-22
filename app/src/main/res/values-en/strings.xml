@@ -5,6 +5,7 @@
     <string name="currently_playing">Currently playing: %s</string>
     <string name="currently_playing_same">You are listening to the same song!</string>
     <string name="last_message">Last message...</string>
+    <string name="match_reason_similar_genre">You both listen to %s</string>
     <string name="btn_connect">Connect</string>
     <string name="role_listener">Listener</string>
     <string name="role_musician">Musician</string>
@@ -34,6 +35,8 @@
     <string name="notification_channel_messages">Messages</string>
     <string name="empty_feed_message">No one to discover yet. Pull down to refresh.</string>
     <string name="empty_match_message">No matches yet. Check back after more people join!</string>
+    <string name="match_section_same_song">Listening to the Same Song</string>
+    <string name="match_section_similar_genre">Similar Genre Listeners</string>
     <string name="empty_concert_message">No concerts announced yet.</string>
     <string name="empty_collab_message">No musicians to connect with yet.</string>
     <string name="error_spotify_login_incomplete">Spotify login did not complete.</string>

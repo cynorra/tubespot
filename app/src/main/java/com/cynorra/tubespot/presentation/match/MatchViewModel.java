@@ -24,7 +24,7 @@ public class MatchViewModel extends AndroidViewModel {
     /** Candidate pool size for a single matching pass; keeps the read bounded and cheap. */
     private static final long MAX_CANDIDATES = 100;
 
-    private final MutableLiveData<List<Match>> matchesLiveData = new MutableLiveData<>();
+    private final MutableLiveData<List<MatchListItem>> matchesLiveData = new MutableLiveData<>();
     private final MutableLiveData<String> errorLiveData = new MutableLiveData<>();
     private final CalculateMatchScoreUseCase calculateMatchScoreUseCase = new CalculateMatchScoreUseCase();
 
@@ -32,7 +32,7 @@ public class MatchViewModel extends AndroidViewModel {
         super(application);
     }
 
-    public LiveData<List<Match>> getMatchesLiveData() {
+    public LiveData<List<MatchListItem>> getMatchesLiveData() {
         return matchesLiveData;
     }
 
@@ -72,29 +72,55 @@ public class MatchViewModel extends AndroidViewModel {
                 .addOnFailureListener(e -> errorLiveData.setValue(e.getMessage()));
     }
 
-    private List<Match> buildMatches(User currentUser, List<User> others) {
-        List<Match> matchList = new ArrayList<>();
+    /**
+     * Splits candidates into two dedicated sections instead of one flat ranked list: people
+     * currently playing the exact same track, and people who share top genres (falling back to
+     * the general artist/track score while a user's genre data hasn't synced yet).
+     */
+    private List<MatchListItem> buildMatches(User currentUser, List<User> others) {
+        List<Match> sameSongMatches = new ArrayList<>();
+        List<Match> genreMatches = new ArrayList<>();
+
         for (User other : others) {
             float score = calculateMatchScoreUseCase.execute(currentUser, other);
 
             boolean sameSong = currentUser.getCurrentlyPlaying() != null
                     && !currentUser.getCurrentlyPlaying().isEmpty()
                     && currentUser.getCurrentlyPlaying().equals(other.getCurrentlyPlaying());
+
             if (sameSong) {
-                score = 1.0f;
+                sameSongMatches.add(new Match(other.getId(), other, 100,
+                        getApplication().getString(R.string.currently_playing_same)));
+                continue;
             }
 
-            if (score > 0) {
-                matchList.add(new Match(
-                        other.getId(),
-                        other,
-                        (int) (score * 100),
-                        getApplication().getString(sameSong ? R.string.currently_playing_same : R.string.last_message)
-                ));
+            String commonGenre = calculateMatchScoreUseCase.findTopCommonGenre(currentUser, other);
+            if (commonGenre != null) {
+                genreMatches.add(new Match(other.getId(), other, (int) (score * 100),
+                        getApplication().getString(R.string.match_reason_similar_genre, commonGenre)));
+            } else if (score > 0) {
+                genreMatches.add(new Match(other.getId(), other, (int) (score * 100),
+                        getApplication().getString(R.string.last_message)));
             }
         }
-        Collections.sort(matchList, (m1, m2) -> Integer.compare(m2.getMatchScorePercentage(), m1.getMatchScorePercentage()));
-        return matchList;
+
+        Collections.sort(sameSongMatches, (m1, m2) -> Integer.compare(m2.getMatchScorePercentage(), m1.getMatchScorePercentage()));
+        Collections.sort(genreMatches, (m1, m2) -> Integer.compare(m2.getMatchScorePercentage(), m1.getMatchScorePercentage()));
+
+        List<MatchListItem> items = new ArrayList<>();
+        if (!sameSongMatches.isEmpty()) {
+            items.add(MatchListItem.header(getApplication().getString(R.string.match_section_same_song)));
+            for (Match match : sameSongMatches) {
+                items.add(MatchListItem.match(match));
+            }
+        }
+        if (!genreMatches.isEmpty()) {
+            items.add(MatchListItem.header(getApplication().getString(R.string.match_section_similar_genre)));
+            for (Match match : genreMatches) {
+                items.add(MatchListItem.match(match));
+            }
+        }
+        return items;
     }
 
     private static User mapUser(DocumentSnapshot doc) {
@@ -106,10 +132,13 @@ public class MatchViewModel extends AndroidViewModel {
         List<String> topArtists = (List<String>) doc.get("topArtists");
         @SuppressWarnings("unchecked")
         List<String> topTracks = (List<String>) doc.get("topTracks");
+        @SuppressWarnings("unchecked")
+        List<String> topGenres = (List<String>) doc.get("topGenres");
         String currentlyPlaying = doc.getString("currentlyPlaying");
 
         User user = new User(doc.getId(), name, photoUrl, role, instrument, topArtists, topTracks);
         user.setCurrentlyPlaying(currentlyPlaying != null ? currentlyPlaying : "");
+        user.setTopGenres(topGenres);
         return user;
     }
 }

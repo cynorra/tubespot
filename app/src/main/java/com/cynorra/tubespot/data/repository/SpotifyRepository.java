@@ -15,6 +15,9 @@ import retrofit2.Response;
 
 public class SpotifyRepository {
 
+    /** Caps how many of the user's most-frequent artist genres we keep for matching. */
+    private static final int MAX_TOP_GENRES = 8;
+
     public interface SyncCallback {
         void onSuccess();
         void onError(String message);
@@ -63,14 +66,24 @@ public class SpotifyRepository {
             @Override
             public void onResponse(Call<JsonObject> call, Response<JsonObject> response) {
                 List<String> topArtists = new ArrayList<>();
+                Map<String, Integer> genreFrequency = new HashMap<>();
                 if (response.isSuccessful() && response.body() != null) {
                     JsonArray items = response.body().getAsJsonArray("items");
                     for (int i = 0; i < items.size(); i++) {
-                        topArtists.add(items.get(i).getAsJsonObject().get("name").getAsString());
+                        JsonObject artist = items.get(i).getAsJsonObject();
+                        topArtists.add(artist.get("name").getAsString());
+                        if (artist.has("genres")) {
+                            JsonArray genres = artist.getAsJsonArray("genres");
+                            for (int g = 0; g < genres.size(); g++) {
+                                String genre = genres.get(g).getAsString();
+                                genreFrequency.merge(genre, 1, Integer::sum);
+                            }
+                        }
                     }
                 }
                 userData.put("topArtists", topArtists);
-                
+                userData.put("topGenres", rankTopGenres(genreFrequency));
+
                 // Fetch Top Tracks
                 fetchTopTracks(authHeader, firebaseUserId, userData, callback);
             }
@@ -78,9 +91,17 @@ public class SpotifyRepository {
             @Override
             public void onFailure(Call<JsonObject> call, Throwable t) {
                 userData.put("topArtists", new ArrayList<>());
+                userData.put("topGenres", new ArrayList<>());
                 fetchTopTracks(authHeader, firebaseUserId, userData, callback);
             }
         });
+    }
+
+    /** Most-frequent genres first, so the strongest genre signal survives the {@link #MAX_TOP_GENRES} cap. */
+    private static List<String> rankTopGenres(Map<String, Integer> genreFrequency) {
+        List<String> genres = new ArrayList<>(genreFrequency.keySet());
+        genres.sort((a, b) -> genreFrequency.get(b) - genreFrequency.get(a));
+        return genres.size() > MAX_TOP_GENRES ? genres.subList(0, MAX_TOP_GENRES) : genres;
     }
 
     private void fetchTopTracks(String authHeader, String firebaseUserId, Map<String, Object> userData, SyncCallback callback) {

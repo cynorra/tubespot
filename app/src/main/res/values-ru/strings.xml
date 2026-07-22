@@ -5,6 +5,7 @@
     <string name="currently_playing">Сейчас слушает: %s</string>
     <string name="currently_playing_same">Вы слушаете одну и ту же песню!</string>
     <string name="last_message">Последнее сообщение...</string>
+    <string name="match_reason_similar_genre">Вы оба слушаете %s</string>
     <string name="btn_connect">Подключиться</string>
     <string name="role_listener">Слушатель</string>
     <string name="role_musician">Музыкант</string>
@@ -34,6 +35,8 @@
     <string name="notification_channel_messages">Сообщения</string>
     <string name="empty_feed_message">Пока некого открывать. Потяните вниз, чтобы обновить.</string>
     <string name="empty_match_message">Пока нет совпадений. Загляните позже, когда присоединится больше людей!</string>
+    <string name="match_section_same_song">Слушают ту же песню</string>
+    <string name="match_section_similar_genre">Слушатели похожего жанра</string>
     <string name="empty_concert_message">Концерты пока не анонсированы.</string>
     <string name="empty_collab_message">Пока нет музыкантов для связи.</string>
     <string name="error_spotify_login_incomplete">Вход через Spotify не завершён.</string>

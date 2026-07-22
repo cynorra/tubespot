@@ -10,6 +10,7 @@ public class User {
     private String instrument;
     private List<String> topArtists;
     private List<String> topTracks;
+    private List<String> topGenres;
     private String currentlyPlaying;
 
     public User(String id, String name, String photoUrl, String role, String instrument, List<String> topArtists, List<String> topTracks) {
@@ -26,9 +27,17 @@ public class User {
     public void setCurrentlyPlaying(String currentlyPlaying) {
         this.currentlyPlaying = currentlyPlaying;
     }
-    
+
     public String getCurrentlyPlaying() {
         return currentlyPlaying;
+    }
+
+    public void setTopGenres(List<String> topGenres) {
+        this.topGenres = topGenres;
+    }
+
+    public List<String> getTopGenres() {
+        return topGenres;
     }
 
     public String getId() { return id; }

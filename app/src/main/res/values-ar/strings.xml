@@ -5,6 +5,7 @@
     <string name="currently_playing">يستمع الآن: %s</string>
     <string name="currently_playing_same">أنتم تستمعون لنفس الأغنية!</string>
     <string name="last_message">آخر رسالة...</string>
+    <string name="match_reason_similar_genre">كلاكما يستمع إلى %s</string>
     <string name="btn_connect">تواصل</string>
     <string name="role_listener">مستمع</string>
     <string name="role_musician">موسيقي</string>
@@ -34,6 +35,8 @@
     <string name="notification_channel_messages">الرسائل</string>
     <string name="empty_feed_message">لا يوجد أحد لاكتشافه بعد. اسحب للأسفل للتحديث.</string>
     <string name="empty_match_message">لا توجد تطابقات بعد. عد لاحقًا بعد انضمام المزيد من الأشخاص!</string>
+    <string name="match_section_same_song">يستمعون لنفس الأغنية</string>
+    <string name="match_section_similar_genre">مستمعون لنوع موسيقي مشابه</string>
     <string name="empty_concert_message">لم يُعلن عن أي حفلات بعد.</string>
     <string name="empty_collab_message">لا يوجد موسيقيون للتواصل معهم بعد.</string>
     <string name="error_spotify_login_incomplete">لم يكتمل تسجيل الدخول إلى Spotify.</string>

@@ -5,6 +5,7 @@
     <string name="currently_playing">Şu an dinliyor: %s</string>
     <string name="currently_playing_same">Şu an aynı şarkıyı dinliyorsunuz!</string>
     <string name="last_message">Son mesaj...</string>
+    <string name="match_reason_similar_genre">İkiniz de %s dinliyorsunuz</string>
     <string name="btn_connect">Bağlantı Kur</string>
     <string name="role_listener">Dinleyici</string>
     <string name="role_musician">Müzisyen</string>
@@ -36,6 +37,8 @@
     <string name="notification_channel_messages">Mesajlar</string>
     <string name="empty_feed_message">Henüz keşfedilecek kimse yok. Yenilemek için aşağı çekin.</string>
     <string name="empty_match_message">Henüz eşleşme yok. Daha fazla kişi katıldıkça tekrar bak!</string>
+    <string name="match_section_same_song">Aynı Şarkıyı Dinleyenler</string>
+    <string name="match_section_similar_genre">Benzer Türde Dinleyenler</string>
     <string name="empty_concert_message">Henüz duyurulmuş bir konser yok.</string>
     <string name="empty_collab_message">Henüz bağlantı kurulacak müzisyen yok.</string>
     <string name="error_spotify_login_incomplete">Spotify girişi tamamlanmadı.</string>

@@ -15,8 +15,12 @@ import com.google.android.material.imageview.ShapeableImageView;
 import java.util.ArrayList;
 import java.util.List;
 
-public class MatchAdapter extends RecyclerView.Adapter<MatchAdapter.MatchViewHolder> {
-    private List<Match> matches = new ArrayList<>();
+public class MatchAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
+
+    private static final int VIEW_TYPE_HEADER = 0;
+    private static final int VIEW_TYPE_MATCH = 1;
+
+    private List<MatchListItem> items = new ArrayList<>();
     private OnMatchClickListener listener;
 
     public interface OnMatchClickListener {
@@ -27,34 +31,49 @@ public class MatchAdapter extends RecyclerView.Adapter<MatchAdapter.MatchViewHol
         this.listener = listener;
     }
 
-    public void setMatches(List<Match> matches) {
-        this.matches = matches;
+    public void setMatches(List<MatchListItem> items) {
+        this.items = items != null ? items : new ArrayList<>();
         notifyDataSetChanged();
+    }
+
+    @Override
+    public int getItemViewType(int position) {
+        return items.get(position).getType() == MatchListItem.Type.HEADER ? VIEW_TYPE_HEADER : VIEW_TYPE_MATCH;
     }
 
     @NonNull
     @Override
-    public MatchViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_match, parent, false);
-        return new MatchViewHolder(view);
+    public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        LayoutInflater inflater = LayoutInflater.from(parent.getContext());
+        if (viewType == VIEW_TYPE_HEADER) {
+            return new HeaderViewHolder(inflater.inflate(R.layout.item_match_section_header, parent, false));
+        }
+        return new MatchViewHolder(inflater.inflate(R.layout.item_match, parent, false));
     }
 
     @Override
-    public void onBindViewHolder(@NonNull MatchViewHolder holder, int position) {
-        Match match = matches.get(position);
-        User otherUser = match.getOtherUser();
-        holder.tvMatchName.setText(otherUser != null ? otherUser.getName() : "");
-        holder.tvLastMessage.setText(match.getLastMessage());
-        MotionUtils.countUpPercentage(holder.tvMatchScore, match.getMatchScorePercentage(), R.string.match_score);
-
-        if (otherUser != null && otherUser.getPhotoUrl() != null && !otherUser.getPhotoUrl().isEmpty()) {
-            Glide.with(holder.itemView.getContext())
-                    .load(otherUser.getPhotoUrl())
-                    .placeholder(R.drawable.ic_avatar_placeholder)
-                    .into(holder.ivMatchProfile);
+    public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
+        MatchListItem item = items.get(position);
+        if (holder instanceof HeaderViewHolder) {
+            ((HeaderViewHolder) holder).tvSectionHeader.setText(item.getHeaderTitle());
+            return;
         }
 
-        holder.itemView.setOnClickListener(v -> {
+        MatchViewHolder matchHolder = (MatchViewHolder) holder;
+        Match match = item.getMatch();
+        User otherUser = match.getOtherUser();
+        matchHolder.tvMatchName.setText(otherUser != null ? otherUser.getName() : "");
+        matchHolder.tvLastMessage.setText(match.getLastMessage());
+        MotionUtils.countUpPercentage(matchHolder.tvMatchScore, match.getMatchScorePercentage(), R.string.match_score);
+
+        if (otherUser != null && otherUser.getPhotoUrl() != null && !otherUser.getPhotoUrl().isEmpty()) {
+            Glide.with(matchHolder.itemView.getContext())
+                    .load(otherUser.getPhotoUrl())
+                    .placeholder(R.drawable.ic_avatar_placeholder)
+                    .into(matchHolder.ivMatchProfile);
+        }
+
+        matchHolder.itemView.setOnClickListener(v -> {
             if (listener != null) {
                 listener.onMatchClick(match);
             }
@@ -63,7 +82,16 @@ public class MatchAdapter extends RecyclerView.Adapter<MatchAdapter.MatchViewHol
 
     @Override
     public int getItemCount() {
-        return matches.size();
+        return items.size();
+    }
+
+    static class HeaderViewHolder extends RecyclerView.ViewHolder {
+        TextView tvSectionHeader;
+
+        HeaderViewHolder(@NonNull View itemView) {
+            super(itemView);
+            tvSectionHeader = itemView.findViewById(R.id.tvSectionHeader);
+        }
     }
 
     static class MatchViewHolder extends RecyclerView.ViewHolder {

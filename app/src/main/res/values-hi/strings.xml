@@ -5,6 +5,7 @@
     <string name="currently_playing">अभी सुन रहे हैं: %s</string>
     <string name="currently_playing_same">आप एक ही गाना सुन रहे हैं!</string>
     <string name="last_message">अंतिम संदेश...</string>
+    <string name="match_reason_similar_genre">आप दोनों %s सुनते हैं</string>
     <string name="btn_connect">जुड़ें</string>
     <string name="role_listener">श्रोता</string>
     <string name="role_musician">संगीतकार</string>
@@ -34,6 +35,8 @@
     <string name="notification_channel_messages">संदेश</string>
     <string name="empty_feed_message">अभी खोजने के लिए कोई नहीं है। रीफ़्रेश करने के लिए नीचे खींचें।</string>
     <string name="empty_match_message">अभी कोई मैच नहीं है। और लोगों के जुड़ने के बाद फिर देखें!</string>
+    <string name="match_section_same_song">वही गाना सुन रहे लोग</string>
+    <string name="match_section_similar_genre">मिलती-जुलती शैली सुनने वाले</string>
     <string name="empty_concert_message">अभी तक कोई कॉन्सर्ट घोषित नहीं हुआ है।</string>
     <string name="empty_collab_message">अभी जुड़ने के लिए कोई संगीतकार नहीं है।</string>
     <string name="error_spotify_login_incomplete">Spotify लॉगिन पूरा नहीं हुआ।</string>

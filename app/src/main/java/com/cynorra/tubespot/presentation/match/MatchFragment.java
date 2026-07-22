@@ -1,5 +1,7 @@
 package com.cynorra.tubespot.presentation.match;
 
+import static nl.dionsegijn.konfetti.core.Position.Relative;
+
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -26,6 +28,16 @@ import com.cynorra.tubespot.domain.model.Match;
 import com.cynorra.tubespot.presentation.chat.ChatFragment;
 import com.cynorra.tubespot.util.MotionUtils;
 
+import java.util.Arrays;
+import java.util.List;
+import java.util.concurrent.TimeUnit;
+
+import nl.dionsegijn.konfetti.core.PartyFactory;
+import nl.dionsegijn.konfetti.core.emitter.Emitter;
+import nl.dionsegijn.konfetti.core.emitter.EmitterConfig;
+import nl.dionsegijn.konfetti.core.models.Shape;
+import nl.dionsegijn.konfetti.xml.KonfettiView;
+
 public class MatchFragment extends Fragment {
     private MatchViewModel viewModel;
     private MatchAdapter adapter;
@@ -33,6 +45,8 @@ public class MatchFragment extends Fragment {
     private InterstitialAd mInterstitialAd;
     private Match pendingMatch;
     private View emptyState;
+    private KonfettiView konfettiView;
+    private boolean sameSongCelebrated = false;
 
     @Nullable
     @Override
@@ -53,6 +67,8 @@ public class MatchFragment extends Fragment {
             rvMatch.setAdapter(adapter);
         }
 
+        konfettiView = view.findViewById(R.id.konfettiView);
+
         emptyState = view.findViewById(R.id.emptyState);
         TextView tvEmptyStateMessage = view.findViewById(R.id.tvEmptyStateMessage);
         if (tvEmptyStateMessage != null) {
@@ -66,13 +82,17 @@ public class MatchFragment extends Fragment {
         viewModel.getMatchesLiveData().observe(getViewLifecycleOwner(), matches -> {
             adapter.setMatches(matches);
             if (emptyState != null) {
-                boolean isEmpty = matches != null && matches.isEmpty();
+                boolean isEmpty = matches == null || matches.isEmpty();
                 if (isEmpty && emptyState.getVisibility() != View.VISIBLE) {
                     emptyState.setVisibility(View.VISIBLE);
                     MotionUtils.revealIn(emptyState);
                 } else if (!isEmpty) {
                     emptyState.setVisibility(View.GONE);
                 }
+            }
+            if (!sameSongCelebrated && hasSameSongMatch(matches)) {
+                sameSongCelebrated = true;
+                celebrateSameSongMatch();
             }
         });
 
@@ -93,6 +113,36 @@ public class MatchFragment extends Fragment {
 
         viewModel.loadMatches();
         loadInterstitialAd();
+    }
+
+    private boolean hasSameSongMatch(List<MatchListItem> matches) {
+        if (matches == null) {
+            return false;
+        }
+        String sameSongHeader = getString(R.string.match_section_same_song);
+        for (MatchListItem item : matches) {
+            if (item.getType() == MatchListItem.Type.HEADER && sameSongHeader.equals(item.getHeaderTitle())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** One-shot confetti burst to celebrate finding someone listening to the exact same track right now. */
+    private void celebrateSameSongMatch() {
+        if (konfettiView == null) {
+            return;
+        }
+        List<Integer> brandColors = Arrays.asList(0x1DB954, 0x1AA34A, 0xFFFFFF, 0xB3B3B3);
+        EmitterConfig emitterConfig = new Emitter(150L, TimeUnit.MILLISECONDS).max(120);
+        konfettiView.start(
+                new PartyFactory(emitterConfig)
+                        .spread(360)
+                        .shapes(Arrays.asList(Shape.Square.INSTANCE, Shape.Circle.INSTANCE))
+                        .colors(brandColors)
+                        .setSpeedBetween(0f, 30f)
+                        .position(new Relative(0.5, 0.25))
+                        .build());
     }
 
     private void openChat(Match match) {

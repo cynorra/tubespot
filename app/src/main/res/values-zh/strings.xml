@@ -5,6 +5,7 @@
     <string name="currently_playing">正在播放: %s</string>
     <string name="currently_playing_same">你们在听同一首歌！</string>
     <string name="last_message">最新消息...</string>
+    <string name="match_reason_similar_genre">你们都在听%s</string>
     <string name="btn_connect">连接</string>
     <string name="role_listener">听众</string>
     <string name="role_musician">音乐家</string>
@@ -34,6 +35,8 @@
     <string name="notification_channel_messages">消息</string>
     <string name="empty_feed_message">暂时没有可发现的人。下拉刷新。</string>
     <string name="empty_match_message">暂无匹配。等更多人加入后再来看看！</string>
+    <string name="match_section_same_song">正在听同一首歌的人</string>
+    <string name="match_section_similar_genre">听相似曲风的人</string>
     <string name="empty_concert_message">暂无演唱会公告。</string>
     <string name="empty_collab_message">暂无可联系的音乐人。</string>
     <string name="error_spotify_login_incomplete">Spotify 登录未完成。</string>

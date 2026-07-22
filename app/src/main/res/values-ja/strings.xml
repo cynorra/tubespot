@@ -5,6 +5,7 @@
     <string name="currently_playing">再生中: %s</string>
     <string name="currently_playing_same">同じ曲を聴いています！</string>
     <string name="last_message">最後のメッセージ...</string>
+    <string name="match_reason_similar_genre">二人とも%sを聴いています</string>
     <string name="btn_connect">接続</string>
     <string name="role_listener">リスナー</string>
     <string name="role_musician">ミュージシャン</string>
@@ -34,6 +35,8 @@
     <string name="notification_channel_messages">メッセージ</string>
     <string name="empty_feed_message">まだ発見できる人がいません。下に引っ張って更新してください。</string>
     <string name="empty_match_message">まだマッチがありません。もっと人が参加したらまた確認してください！</string>
+    <string name="match_section_same_song">同じ曲を聴いている人</string>
+    <string name="match_section_similar_genre">似たジャンルを聴いている人</string>
     <string name="empty_concert_message">まだコンサートの発表がありません。</string>
     <string name="empty_collab_message">まだつながれるミュージシャンがいません。</string>
     <string name="error_spotify_login_incomplete">Spotifyログインが完了しませんでした。</string>

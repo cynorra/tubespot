@@ -42,8 +42,11 @@ public class FeedViewModel extends ViewModel {
                             String instrument = doc.getString("instrument");
                             List<String> topArtists = (List<String>) doc.get("topArtists");
                             List<String> topTracks = (List<String>) doc.get("topTracks");
+                            String currentlyPlaying = doc.getString("currentlyPlaying");
 
-                            userList.add(new User(doc.getId(), name, photoUrl, role, instrument, topArtists, topTracks));
+                            User user = new User(doc.getId(), name, photoUrl, role, instrument, topArtists, topTracks);
+                            user.setCurrentlyPlaying(currentlyPlaying != null ? currentlyPlaying : "");
+                            userList.add(user);
                         }
                     }
                     loadingLiveData.setValue(false);
