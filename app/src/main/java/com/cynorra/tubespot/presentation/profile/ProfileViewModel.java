@@ -1,9 +1,13 @@
 package com.cynorra.tubespot.presentation.profile;
 
+import android.app.Application;
+
+import androidx.annotation.NonNull;
+import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
-import androidx.lifecycle.ViewModel;
 
+import com.cynorra.tubespot.R;
 import com.cynorra.tubespot.data.remote.FirebaseManager;
 import com.cynorra.tubespot.data.repository.SpotifyRepository;
 import com.cynorra.tubespot.domain.model.User;
@@ -11,13 +15,17 @@ import com.google.firebase.firestore.DocumentSnapshot;
 
 import java.util.List;
 
-public class ProfileViewModel extends ViewModel {
+public class ProfileViewModel extends AndroidViewModel {
     private final MutableLiveData<User> userLiveData = new MutableLiveData<>();
     private final MutableLiveData<Boolean> loadingLiveData = new MutableLiveData<>();
     private final MutableLiveData<String> errorLiveData = new MutableLiveData<>();
 
     private final FirebaseManager firebaseManager = FirebaseManager.getInstance();
     private final SpotifyRepository spotifyRepository = new SpotifyRepository();
+
+    public ProfileViewModel(@NonNull Application application) {
+        super(application);
+    }
 
     public LiveData<User> getUserLiveData() {
         return userLiveData;
@@ -45,7 +53,7 @@ public class ProfileViewModel extends ViewModel {
     private void onProfileLoaded(DocumentSnapshot documentSnapshot) {
         loadingLiveData.setValue(false);
         if (!documentSnapshot.exists()) {
-            errorLiveData.setValue("Profil bulunamadı.");
+            errorLiveData.setValue(getApplication().getString(R.string.error_profile_not_found));
             return;
         }
         String name = documentSnapshot.getString("name");

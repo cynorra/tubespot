@@ -36,4 +36,16 @@
     <string name="empty_match_message">まだマッチがありません。もっと人が参加したらまた確認してください！</string>
     <string name="empty_concert_message">まだコンサートの発表がありません。</string>
     <string name="empty_collab_message">まだつながれるミュージシャンがいません。</string>
+    <string name="error_spotify_login_incomplete">Spotifyログインが完了しませんでした。</string>
+    <string name="error_security_verification_failed">セキュリティ検証に失敗しました。もう一度お試しください。</string>
+    <string name="error_spotify_token_failed">Spotifyトークンを取得できませんでした: %s</string>
+    <string name="error_sync_failed">同期エラー: %s</string>
+    <string name="error_firebase_login_failed">Firebaseログインエラー！</string>
+    <string name="error_session_not_found">セッションが見つかりません。</string>
+    <string name="error_user_profile_not_found">ユーザープロフィールが見つかりません。</string>
+    <string name="error_profile_not_found">プロフィールが見つかりません。</string>
+    <string name="error_refresh_token_missing">リフレッシュトークンが見つかりません。</string>
+    <string name="error_session_expired">セッションの有効期限が切れました。再度ログインしてください。</string>
+    <string name="error_spotify_token_request_failed">Spotifyトークンリクエストが失敗しました（HTTP %d）。</string>
+    <string name="error_spotify_no_access_token">Spotifyの応答にアクセストークンが含まれていませんでした。</string>
 </resources>

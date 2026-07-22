@@ -25,6 +25,7 @@ import com.google.android.gms.ads.AdView;
 
 import com.cynorra.tubespot.R;
 import com.cynorra.tubespot.presentation.chat.ChatFragment;
+import com.cynorra.tubespot.util.MotionUtils;
 
 public class FeedFragment extends Fragment {
     private FeedViewModel viewModel;
@@ -68,7 +69,13 @@ public class FeedFragment extends Fragment {
 
         viewModel.getUsersLiveData().observe(getViewLifecycleOwner(), users -> {
             adapter.setUsers(users);
-            emptyState.setVisibility(users != null && users.isEmpty() ? View.VISIBLE : View.GONE);
+            boolean isEmpty = users != null && users.isEmpty();
+            if (isEmpty && emptyState.getVisibility() != View.VISIBLE) {
+                emptyState.setVisibility(View.VISIBLE);
+                MotionUtils.revealIn(emptyState);
+            } else if (!isEmpty) {
+                emptyState.setVisibility(View.GONE);
+            }
         });
 
         adapter.setOnConnectClickListener(user -> {

@@ -1,9 +1,13 @@
 package com.cynorra.tubespot.presentation.chat;
 
+import android.app.Application;
+
+import androidx.annotation.NonNull;
+import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
-import androidx.lifecycle.ViewModel;
 
+import com.cynorra.tubespot.R;
 import com.cynorra.tubespot.data.remote.FirebaseManager;
 import com.cynorra.tubespot.data.repository.FirebaseRepository;
 import com.cynorra.tubespot.domain.model.Message;
@@ -12,7 +16,7 @@ import com.google.firebase.firestore.ListenerRegistration;
 
 import java.util.List;
 
-public class ChatViewModel extends ViewModel {
+public class ChatViewModel extends AndroidViewModel {
 
     private final FirebaseRepository firebaseRepository = new FirebaseRepository();
     private final MutableLiveData<List<Message>> messagesLiveData = new MutableLiveData<>();
@@ -21,6 +25,10 @@ public class ChatViewModel extends ViewModel {
     private ListenerRegistration listenerRegistration;
     private String chatId;
     private String otherUserId;
+
+    public ChatViewModel(@NonNull Application application) {
+        super(application);
+    }
 
     public LiveData<List<Message>> getMessagesLiveData() {
         return messagesLiveData;
@@ -41,7 +49,7 @@ public class ChatViewModel extends ViewModel {
         }
         String currentUserId = getCurrentUserId();
         if (currentUserId == null) {
-            errorLiveData.setValue("Oturum bulunamadı.");
+            errorLiveData.setValue(getApplication().getString(R.string.error_session_not_found));
             return;
         }
         this.otherUserId = otherUserId;

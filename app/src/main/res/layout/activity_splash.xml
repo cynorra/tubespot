@@ -7,6 +7,7 @@
     android:background="@color/colorBackground">
 
     <TextView
+        android:id="@+id/tvSplashBrand"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/splash_brand_name"

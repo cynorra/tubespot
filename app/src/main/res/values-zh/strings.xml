@@ -36,4 +36,16 @@
     <string name="empty_match_message">暂无匹配。等更多人加入后再来看看！</string>
     <string name="empty_concert_message">暂无演唱会公告。</string>
     <string name="empty_collab_message">暂无可联系的音乐人。</string>
+    <string name="error_spotify_login_incomplete">Spotify 登录未完成。</string>
+    <string name="error_security_verification_failed">安全验证失败，请重试。</string>
+    <string name="error_spotify_token_failed">无法获取 Spotify 令牌：%s</string>
+    <string name="error_sync_failed">同步错误：%s</string>
+    <string name="error_firebase_login_failed">Firebase 登录错误！</string>
+    <string name="error_session_not_found">未找到会话。</string>
+    <string name="error_user_profile_not_found">未找到用户资料。</string>
+    <string name="error_profile_not_found">未找到个人资料。</string>
+    <string name="error_refresh_token_missing">未找到刷新令牌。</string>
+    <string name="error_session_expired">会话已过期，请重新登录。</string>
+    <string name="error_spotify_token_request_failed">Spotify 令牌请求失败（HTTP %d）。</string>
+    <string name="error_spotify_no_access_token">Spotify 响应中未包含访问令牌。</string>
 </resources>

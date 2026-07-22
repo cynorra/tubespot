@@ -17,6 +17,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import com.cynorra.tubespot.R;
+import com.cynorra.tubespot.util.MotionUtils;
 import com.facebook.shimmer.ShimmerFrameLayout;
 
 public class CollabFragment extends Fragment {
@@ -67,7 +68,13 @@ public class CollabFragment extends Fragment {
         viewModel.getCollabsLiveData().observe(getViewLifecycleOwner(), collabs -> {
             adapter.setCollabs(collabs);
             if (emptyState != null) {
-                emptyState.setVisibility(collabs != null && collabs.isEmpty() ? View.VISIBLE : View.GONE);
+                boolean isEmpty = collabs != null && collabs.isEmpty();
+                if (isEmpty && emptyState.getVisibility() != View.VISIBLE) {
+                    emptyState.setVisibility(View.VISIBLE);
+                    MotionUtils.revealIn(emptyState);
+                } else if (!isEmpty) {
+                    emptyState.setVisibility(View.GONE);
+                }
             }
         });
 

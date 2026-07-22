@@ -36,4 +36,16 @@
     <string name="empty_match_message">Пока нет совпадений. Загляните позже, когда присоединится больше людей!</string>
     <string name="empty_concert_message">Концерты пока не анонсированы.</string>
     <string name="empty_collab_message">Пока нет музыкантов для связи.</string>
+    <string name="error_spotify_login_incomplete">Вход через Spotify не завершён.</string>
+    <string name="error_security_verification_failed">Проверка безопасности не пройдена, попробуйте снова.</string>
+    <string name="error_spotify_token_failed">Не удалось получить токен Spotify: %s</string>
+    <string name="error_sync_failed">Ошибка синхронизации: %s</string>
+    <string name="error_firebase_login_failed">Ошибка входа через Firebase!</string>
+    <string name="error_session_not_found">Сессия не найдена.</string>
+    <string name="error_user_profile_not_found">Профиль пользователя не найден.</string>
+    <string name="error_profile_not_found">Профиль не найден.</string>
+    <string name="error_refresh_token_missing">Токен обновления не найден.</string>
+    <string name="error_session_expired">Сессия истекла, войдите снова.</string>
+    <string name="error_spotify_token_request_failed">Запрос токена Spotify не выполнен (HTTP %d).</string>
+    <string name="error_spotify_no_access_token">В ответе Spotify отсутствует токен доступа.</string>
 </resources>

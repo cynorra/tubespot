@@ -2,6 +2,7 @@ package com.cynorra.tubespot.data.repository;
 
 import android.content.Context;
 
+import com.cynorra.tubespot.R;
 import com.cynorra.tubespot.data.local.TokenStore;
 import com.cynorra.tubespot.data.remote.RetrofitClient;
 import com.google.gson.JsonObject;
@@ -43,7 +44,7 @@ public class SpotifyAuthRepository {
     public void refreshAccessToken(Context context, String clientId, TokenCallback callback) {
         String refreshToken = TokenStore.getInstance(context).getRefreshToken();
         if (refreshToken == null) {
-            callback.onError("Yenileme jetonu (refresh token) bulunamadı.");
+            callback.onError(context.getString(R.string.error_refresh_token_missing));
             return;
         }
         RetrofitClient.getSpotifyAuthApi()
@@ -69,7 +70,7 @@ public class SpotifyAuthRepository {
             return;
         }
         if (!store.hasRefreshToken()) {
-            callback.onError("Oturum süresi doldu, lütfen tekrar giriş yapın.");
+            callback.onError(context.getString(R.string.error_session_expired));
             return;
         }
         refreshAccessToken(context, clientId, callback);
@@ -77,12 +78,12 @@ public class SpotifyAuthRepository {
 
     private void handleTokenResponse(Context context, Response<JsonObject> response, TokenCallback callback) {
         if (!response.isSuccessful() || response.body() == null) {
-            callback.onError("Spotify token isteği başarısız oldu (HTTP " + response.code() + ").");
+            callback.onError(context.getString(R.string.error_spotify_token_request_failed, response.code()));
             return;
         }
         JsonObject body = response.body();
         if (!body.has("access_token") || body.get("access_token").isJsonNull()) {
-            callback.onError("Spotify yanıtında access_token yok.");
+            callback.onError(context.getString(R.string.error_spotify_no_access_token));
             return;
         }
         String accessToken = body.get("access_token").getAsString();

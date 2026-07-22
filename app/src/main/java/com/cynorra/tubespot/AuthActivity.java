@@ -83,7 +83,7 @@ public class AuthActivity extends AppCompatActivity {
 
         String authError = redirectUri.getQueryParameter("error");
         if (authError != null) {
-            Toast.makeText(this, "Spotify girişi tamamlanmadı.", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, getString(R.string.error_spotify_login_incomplete), Toast.LENGTH_LONG).show();
             finish();
             return;
         }
@@ -94,7 +94,7 @@ public class AuthActivity extends AppCompatActivity {
         String codeVerifier = tokenStore.consumePendingCodeVerifier();
 
         if (code == null || codeVerifier == null || pendingState == null || !pendingState.equals(returnedState)) {
-            Toast.makeText(this, "Güvenlik doğrulaması başarısız oldu, lütfen tekrar deneyin.", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, getString(R.string.error_security_verification_failed), Toast.LENGTH_LONG).show();
             finish();
             return;
         }
@@ -110,7 +110,7 @@ public class AuthActivity extends AppCompatActivity {
                     @Override
                     public void onError(String message) {
                         exchangeInFlight = false;
-                        Toast.makeText(AuthActivity.this, "Spotify token alınamadı: " + message, Toast.LENGTH_LONG).show();
+                        Toast.makeText(AuthActivity.this, getString(R.string.error_spotify_token_failed, message), Toast.LENGTH_LONG).show();
                     }
                 });
     }
@@ -130,13 +130,13 @@ public class AuthActivity extends AppCompatActivity {
                                     @Override
                                     public void onError(String message) {
                                         Toast.makeText(AuthActivity.this,
-                                                "Senkronizasyon Hatası: " + message, Toast.LENGTH_LONG).show();
+                                                getString(R.string.error_sync_failed, message), Toast.LENGTH_LONG).show();
                                         goToMain();
                                     }
                                 });
                     } else {
                         exchangeInFlight = false;
-                        Toast.makeText(AuthActivity.this, "Firebase Giriş Hatası!", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(AuthActivity.this, getString(R.string.error_firebase_login_failed), Toast.LENGTH_SHORT).show();
                     }
                 });
     }

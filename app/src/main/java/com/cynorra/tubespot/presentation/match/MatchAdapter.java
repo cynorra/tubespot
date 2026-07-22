@@ -10,6 +10,7 @@ import com.bumptech.glide.Glide;
 import com.cynorra.tubespot.R;
 import com.cynorra.tubespot.domain.model.Match;
 import com.cynorra.tubespot.domain.model.User;
+import com.cynorra.tubespot.util.MotionUtils;
 import com.google.android.material.imageview.ShapeableImageView;
 import java.util.ArrayList;
 import java.util.List;
@@ -44,8 +45,7 @@ public class MatchAdapter extends RecyclerView.Adapter<MatchAdapter.MatchViewHol
         User otherUser = match.getOtherUser();
         holder.tvMatchName.setText(otherUser != null ? otherUser.getName() : "");
         holder.tvLastMessage.setText(match.getLastMessage());
-        holder.tvMatchScore.setText(holder.itemView.getContext()
-                .getString(R.string.match_score, match.getMatchScorePercentage()));
+        MotionUtils.countUpPercentage(holder.tvMatchScore, match.getMatchScorePercentage(), R.string.match_score);
 
         if (otherUser != null && otherUser.getPhotoUrl() != null && !otherUser.getPhotoUrl().isEmpty()) {
             Glide.with(holder.itemView.getContext())
@@ -78,6 +78,7 @@ public class MatchAdapter extends RecyclerView.Adapter<MatchAdapter.MatchViewHol
             tvMatchName = itemView.findViewById(R.id.tvMatchName);
             tvLastMessage = itemView.findViewById(R.id.tvLastMessage);
             tvMatchScore = itemView.findViewById(R.id.tvMatchScore);
+            MotionUtils.attachPressScale(itemView);
         }
     }
 }

@@ -35,6 +35,11 @@
         <item name="itemIconTint">@color/nav_item_color_state</item>
         <item name="itemTextColor">@color/nav_item_color_state</item>
         <item name="itemRippleColor">@color/glassBackground</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.TubeSpot.BottomNavigationView.ActiveIndicator</item>
+    </style>
+
+    <style name="Widget.TubeSpot.BottomNavigationView.ActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/colorPrimarySoft</item>
     </style>
     
     <style name="CircleImageView" parent="">

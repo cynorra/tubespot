@@ -20,6 +20,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.cynorra.tubespot.R;
+import com.cynorra.tubespot.util.MotionUtils;
 import com.google.android.material.imageview.ShapeableImageView;
 
 public class ChatFragment extends Fragment {
@@ -71,6 +72,9 @@ public class ChatFragment extends Fragment {
         layoutManager.setStackFromEnd(true);
         rvMessages.setLayoutManager(layoutManager);
         rvMessages.setAdapter(adapter);
+
+        MotionUtils.attachPressScale(btnChatBack);
+        MotionUtils.attachPressScale(btnSendMessage);
 
         btnChatBack.setOnClickListener(v -> NavHostFragment.findNavController(this).popBackStack());
 

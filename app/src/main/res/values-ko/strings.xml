@@ -36,4 +36,16 @@
     <string name="empty_match_message">아직 매치가 없습니다. 더 많은 사람이 참여하면 다시 확인해 보세요!</string>
     <string name="empty_concert_message">아직 발표된 콘서트가 없습니다.</string>
     <string name="empty_collab_message">아직 연결할 뮤지션이 없습니다.</string>
+    <string name="error_spotify_login_incomplete">Spotify 로그인이 완료되지 않았습니다.</string>
+    <string name="error_security_verification_failed">보안 확인에 실패했습니다. 다시 시도해 주세요.</string>
+    <string name="error_spotify_token_failed">Spotify 토큰을 가져올 수 없습니다: %s</string>
+    <string name="error_sync_failed">동기화 오류: %s</string>
+    <string name="error_firebase_login_failed">Firebase 로그인 오류!</string>
+    <string name="error_session_not_found">세션을 찾을 수 없습니다.</string>
+    <string name="error_user_profile_not_found">사용자 프로필을 찾을 수 없습니다.</string>
+    <string name="error_profile_not_found">프로필을 찾을 수 없습니다.</string>
+    <string name="error_refresh_token_missing">리프레시 토큰을 찾을 수 없습니다.</string>
+    <string name="error_session_expired">세션이 만료되었습니다. 다시 로그인해 주세요.</string>
+    <string name="error_spotify_token_request_failed">Spotify 토큰 요청이 실패했습니다 (HTTP %d).</string>
+    <string name="error_spotify_no_access_token">Spotify 응답에 액세스 토큰이 포함되어 있지 않습니다.</string>
 </resources>

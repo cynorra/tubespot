@@ -36,4 +36,16 @@
     <string name="empty_match_message">अभी कोई मैच नहीं है। और लोगों के जुड़ने के बाद फिर देखें!</string>
     <string name="empty_concert_message">अभी तक कोई कॉन्सर्ट घोषित नहीं हुआ है।</string>
     <string name="empty_collab_message">अभी जुड़ने के लिए कोई संगीतकार नहीं है।</string>
+    <string name="error_spotify_login_incomplete">Spotify लॉगिन पूरा नहीं हुआ।</string>
+    <string name="error_security_verification_failed">सुरक्षा सत्यापन विफल रहा, कृपया फिर से प्रयास करें।</string>
+    <string name="error_spotify_token_failed">Spotify टोकन प्राप्त नहीं हो सका: %s</string>
+    <string name="error_sync_failed">सिंक त्रुटि: %s</string>
+    <string name="error_firebase_login_failed">Firebase लॉगिन त्रुटि!</string>
+    <string name="error_session_not_found">सत्र नहीं मिला।</string>
+    <string name="error_user_profile_not_found">उपयोगकर्ता प्रोफ़ाइल नहीं मिली।</string>
+    <string name="error_profile_not_found">प्रोफ़ाइल नहीं मिली।</string>
+    <string name="error_refresh_token_missing">रिफ्रेश टोकन नहीं मिला।</string>
+    <string name="error_session_expired">सत्र समाप्त हो गया, कृपया फिर से लॉगिन करें।</string>
+    <string name="error_spotify_token_request_failed">Spotify टोकन अनुरोध विफल रहा (HTTP %d)।</string>
+    <string name="error_spotify_no_access_token">Spotify प्रतिक्रिया में एक्सेस टोकन शामिल नहीं था।</string>
 </resources>

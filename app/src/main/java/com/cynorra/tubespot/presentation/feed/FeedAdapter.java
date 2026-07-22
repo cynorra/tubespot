@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.cynorra.tubespot.R;
 import com.cynorra.tubespot.domain.model.User;
+import com.cynorra.tubespot.util.MotionUtils;
 import com.google.android.material.imageview.ShapeableImageView;
 import java.util.ArrayList;
 import java.util.List;
@@ -50,7 +51,9 @@ public class FeedAdapter extends RecyclerView.Adapter<FeedAdapter.UserViewHolder
             tvCurrentlyPlaying.setText(user.getCurrentlyPlaying());
             tvCurrentlyPlaying.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_music_note, 0, 0, 0);
             tvCurrentlyPlaying.setCompoundDrawablePadding(6);
+            MotionUtils.startPulse(tvCurrentlyPlaying);
         } else {
+            MotionUtils.stopPulse(tvCurrentlyPlaying);
             tvCurrentlyPlaying.setVisibility(View.GONE);
         }
 
@@ -91,6 +94,8 @@ public class FeedAdapter extends RecyclerView.Adapter<FeedAdapter.UserViewHolder
             tvRole = itemView.findViewById(R.id.tvRole);
             tvTopArtists = itemView.findViewById(R.id.tvTopArtists);
             btnConnect = itemView.findViewById(R.id.btnConnect);
+            MotionUtils.attachPressScale(itemView);
+            MotionUtils.attachPressScale(btnConnect);
         }
     }
 }

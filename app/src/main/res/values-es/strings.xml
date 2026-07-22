@@ -36,4 +36,16 @@
     <string name="empty_match_message">Aún no hay coincidencias. ¡Vuelve cuando se unan más personas!</string>
     <string name="empty_concert_message">Aún no se han anunciado conciertos.</string>
     <string name="empty_collab_message">Aún no hay músicos con quién conectar.</string>
+    <string name="error_spotify_login_incomplete">El inicio de sesión de Spotify no se completó.</string>
+    <string name="error_security_verification_failed">La verificación de seguridad falló, inténtalo de nuevo.</string>
+    <string name="error_spotify_token_failed">No se pudo obtener el token de Spotify: %s</string>
+    <string name="error_sync_failed">Error de sincronización: %s</string>
+    <string name="error_firebase_login_failed">¡Error de inicio de sesión de Firebase!</string>
+    <string name="error_session_not_found">Sesión no encontrada.</string>
+    <string name="error_user_profile_not_found">No se encontró el perfil del usuario.</string>
+    <string name="error_profile_not_found">Perfil no encontrado.</string>
+    <string name="error_refresh_token_missing">No se encontró el token de actualización.</string>
+    <string name="error_session_expired">La sesión ha expirado, vuelve a iniciar sesión.</string>
+    <string name="error_spotify_token_request_failed">Error en la solicitud de token de Spotify (HTTP %d).</string>
+    <string name="error_spotify_no_access_token">La respuesta de Spotify no incluyó un token de acceso.</string>
 </resources>

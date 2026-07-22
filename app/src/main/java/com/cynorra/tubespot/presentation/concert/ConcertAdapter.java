@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.cynorra.tubespot.R;
 import com.cynorra.tubespot.domain.model.Concert;
+import com.cynorra.tubespot.util.MotionUtils;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -59,6 +60,8 @@ public class ConcertAdapter extends RecyclerView.Adapter<ConcertAdapter.ConcertV
             tvConcertName = itemView.findViewById(R.id.tvConcertName);
             tvConcertDetails = itemView.findViewById(R.id.tvConcertDetails);
             btnCheckIn = itemView.findViewById(R.id.btnCheckIn);
+            MotionUtils.attachPressScale(itemView);
+            MotionUtils.attachPressScale(btnCheckIn);
         }
     }
 }

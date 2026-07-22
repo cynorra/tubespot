@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.cynorra.tubespot.R;
 import com.cynorra.tubespot.domain.model.User;
+import com.cynorra.tubespot.util.MotionUtils;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.imageview.ShapeableImageView;
 import java.util.ArrayList;
@@ -67,6 +68,8 @@ public class CollabAdapter extends RecyclerView.Adapter<CollabAdapter.CollabView
             chipRole = itemView.findViewById(R.id.chipRole);
             tvCollabTopArtists = itemView.findViewById(R.id.tvCollabTopArtists);
             btnCollab = itemView.findViewById(R.id.btnCollab);
+            MotionUtils.attachPressScale(itemView);
+            MotionUtils.attachPressScale(btnCollab);
         }
     }
 }

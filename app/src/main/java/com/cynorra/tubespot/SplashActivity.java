@@ -4,6 +4,8 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.view.animation.DecelerateInterpolator;
+import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -25,9 +27,24 @@ public class SplashActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_splash);
 
+        animateBrandEntrance();
         initializeConsentAndAds();
 
         new Handler(Looper.getMainLooper()).postDelayed(this::resolveStartDestination, MIN_SPLASH_DELAY_MS);
+    }
+
+    private void animateBrandEntrance() {
+        TextView brand = findViewById(R.id.tvSplashBrand);
+        brand.setAlpha(0f);
+        brand.setScaleX(0.8f);
+        brand.setScaleY(0.8f);
+        brand.setTranslationY(24f);
+        brand.animate()
+                .alpha(1f).scaleX(1f).scaleY(1f).translationY(0f)
+                .setDuration(500L)
+                .setInterpolator(new DecelerateInterpolator())
+                .setListener(null)
+                .start();
     }
 
     /**

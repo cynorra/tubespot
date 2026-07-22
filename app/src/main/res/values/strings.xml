@@ -41,4 +41,16 @@
     <string name="empty_match_message">No matches yet. Check back after more people join!</string>
     <string name="empty_concert_message">No concerts announced yet.</string>
     <string name="empty_collab_message">No musicians to connect with yet.</string>
+    <string name="error_spotify_login_incomplete">Spotify login did not complete.</string>
+    <string name="error_security_verification_failed">Security verification failed, please try again.</string>
+    <string name="error_spotify_token_failed">Could not get Spotify token: %s</string>
+    <string name="error_sync_failed">Sync error: %s</string>
+    <string name="error_firebase_login_failed">Firebase login error!</string>
+    <string name="error_session_not_found">Session not found.</string>
+    <string name="error_user_profile_not_found">User profile not found.</string>
+    <string name="error_profile_not_found">Profile not found.</string>
+    <string name="error_refresh_token_missing">Refresh token not found.</string>
+    <string name="error_session_expired">Session expired, please sign in again.</string>
+    <string name="error_spotify_token_request_failed">Spotify token request failed (HTTP %d).</string>
+    <string name="error_spotify_no_access_token">Spotify response did not include an access token.</string>
 </resources>

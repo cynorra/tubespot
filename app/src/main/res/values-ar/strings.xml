@@ -36,4 +36,16 @@
     <string name="empty_match_message">لا توجد تطابقات بعد. عد لاحقًا بعد انضمام المزيد من الأشخاص!</string>
     <string name="empty_concert_message">لم يُعلن عن أي حفلات بعد.</string>
     <string name="empty_collab_message">لا يوجد موسيقيون للتواصل معهم بعد.</string>
+    <string name="error_spotify_login_incomplete">لم يكتمل تسجيل الدخول إلى Spotify.</string>
+    <string name="error_security_verification_failed">فشل التحقق الأمني، يرجى المحاولة مرة أخرى.</string>
+    <string name="error_spotify_token_failed">تعذّر الحصول على رمز Spotify: %s</string>
+    <string name="error_sync_failed">خطأ في المزامنة: %s</string>
+    <string name="error_firebase_login_failed">خطأ في تسجيل الدخول عبر Firebase!</string>
+    <string name="error_session_not_found">لم يتم العثور على الجلسة.</string>
+    <string name="error_user_profile_not_found">لم يتم العثور على ملف المستخدم.</string>
+    <string name="error_profile_not_found">لم يتم العثور على الملف الشخصي.</string>
+    <string name="error_refresh_token_missing">لم يتم العثور على رمز التحديث.</string>
+    <string name="error_session_expired">انتهت صلاحية الجلسة، يرجى تسجيل الدخول مرة أخرى.</string>
+    <string name="error_spotify_token_request_failed">فشل طلب رمز Spotify (HTTP %d).</string>
+    <string name="error_spotify_no_access_token">لم يتضمن رد Spotify رمز وصول.</string>
 </resources>

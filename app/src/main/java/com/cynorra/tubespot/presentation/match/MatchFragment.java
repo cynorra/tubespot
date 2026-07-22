@@ -24,6 +24,7 @@ import com.google.android.gms.ads.AdError;
 import com.cynorra.tubespot.R;
 import com.cynorra.tubespot.domain.model.Match;
 import com.cynorra.tubespot.presentation.chat.ChatFragment;
+import com.cynorra.tubespot.util.MotionUtils;
 
 public class MatchFragment extends Fragment {
     private MatchViewModel viewModel;
@@ -65,7 +66,13 @@ public class MatchFragment extends Fragment {
         viewModel.getMatchesLiveData().observe(getViewLifecycleOwner(), matches -> {
             adapter.setMatches(matches);
             if (emptyState != null) {
-                emptyState.setVisibility(matches != null && matches.isEmpty() ? View.VISIBLE : View.GONE);
+                boolean isEmpty = matches != null && matches.isEmpty();
+                if (isEmpty && emptyState.getVisibility() != View.VISIBLE) {
+                    emptyState.setVisibility(View.VISIBLE);
+                    MotionUtils.revealIn(emptyState);
+                } else if (!isEmpty) {
+                    emptyState.setVisibility(View.GONE);
+                }
             }
         });
 

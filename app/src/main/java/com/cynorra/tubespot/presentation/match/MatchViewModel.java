@@ -1,9 +1,13 @@
 package com.cynorra.tubespot.presentation.match;
 
+import android.app.Application;
+
+import androidx.annotation.NonNull;
+import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
-import androidx.lifecycle.ViewModel;
 
+import com.cynorra.tubespot.R;
 import com.cynorra.tubespot.data.remote.FirebaseManager;
 import com.cynorra.tubespot.domain.model.Match;
 import com.cynorra.tubespot.domain.model.User;
@@ -15,7 +19,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class MatchViewModel extends ViewModel {
+public class MatchViewModel extends AndroidViewModel {
 
     /** Candidate pool size for a single matching pass; keeps the read bounded and cheap. */
     private static final long MAX_CANDIDATES = 100;
@@ -23,6 +27,10 @@ public class MatchViewModel extends ViewModel {
     private final MutableLiveData<List<Match>> matchesLiveData = new MutableLiveData<>();
     private final MutableLiveData<String> errorLiveData = new MutableLiveData<>();
     private final CalculateMatchScoreUseCase calculateMatchScoreUseCase = new CalculateMatchScoreUseCase();
+
+    public MatchViewModel(@NonNull Application application) {
+        super(application);
+    }
 
     public LiveData<List<Match>> getMatchesLiveData() {
         return matchesLiveData;
@@ -35,7 +43,7 @@ public class MatchViewModel extends ViewModel {
     public void loadMatches() {
         com.google.firebase.auth.FirebaseUser firebaseUser = FirebaseManager.getInstance().getAuth().getCurrentUser();
         if (firebaseUser == null) {
-            errorLiveData.setValue("Oturum bulunamadı.");
+            errorLiveData.setValue(getApplication().getString(R.string.error_session_not_found));
             return;
         }
         String currentUserId = firebaseUser.getUid();
@@ -44,7 +52,7 @@ public class MatchViewModel extends ViewModel {
         db.collection("users").document(currentUserId).get()
                 .addOnSuccessListener(currentDoc -> {
                     if (!currentDoc.exists()) {
-                        errorLiveData.setValue("Kullanıcı profili bulunamadı.");
+                        errorLiveData.setValue(getApplication().getString(R.string.error_user_profile_not_found));
                         return;
                     }
                     User currentUser = mapUser(currentDoc);
@@ -81,7 +89,7 @@ public class MatchViewModel extends ViewModel {
                         other.getId(),
                         other,
                         (int) (score * 100),
-                        sameSong ? "Şu an aynı şarkıyı dinliyorsunuz!" : "Son mesaj..."
+                        getApplication().getString(sameSong ? R.string.currently_playing_same : R.string.last_message)
                 ));
             }
         }

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- View tags used by MotionUtils to guard/track running animations. -->
+    <item name="tag_motion_last_percentage" type="id" />
+    <item name="tag_motion_pulsing" type="id" />
+</resources>

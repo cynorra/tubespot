@@ -38,4 +38,16 @@
     <string name="empty_match_message">Henüz eşleşme yok. Daha fazla kişi katıldıkça tekrar bak!</string>
     <string name="empty_concert_message">Henüz duyurulmuş bir konser yok.</string>
     <string name="empty_collab_message">Henüz bağlantı kurulacak müzisyen yok.</string>
+    <string name="error_spotify_login_incomplete">Spotify girişi tamamlanmadı.</string>
+    <string name="error_security_verification_failed">Güvenlik doğrulaması başarısız oldu, lütfen tekrar deneyin.</string>
+    <string name="error_spotify_token_failed">Spotify token alınamadı: %s</string>
+    <string name="error_sync_failed">Senkronizasyon Hatası: %s</string>
+    <string name="error_firebase_login_failed">Firebase Giriş Hatası!</string>
+    <string name="error_session_not_found">Oturum bulunamadı.</string>
+    <string name="error_user_profile_not_found">Kullanıcı profili bulunamadı.</string>
+    <string name="error_profile_not_found">Profil bulunamadı.</string>
+    <string name="error_refresh_token_missing">Yenileme jetonu (refresh token) bulunamadı.</string>
+    <string name="error_session_expired">Oturum süresi doldu, lütfen tekrar giriş yapın.</string>
+    <string name="error_spotify_token_request_failed">Spotify token isteği başarısız oldu (HTTP %d).</string>
+    <string name="error_spotify_no_access_token">Spotify yanıtında access_token yok.</string>
 </resources>
