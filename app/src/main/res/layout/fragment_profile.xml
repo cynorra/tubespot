@@ -15,25 +15,25 @@
         <View
             android:id="@+id/headerBackground"
             android:layout_width="match_parent"
-            android:layout_height="160dp"
-            android:background="@drawable/bg_profile_header_gradient"
+            android:layout_height="220dp"
+            android:background="@drawable/bg_premium_gradient"
             app:layout_constraintTop_toTopOf="parent" />
 
         <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/ivProfilePicture"
-            android:layout_width="120dp"
-            android:layout_height="120dp"
-            android:layout_marginTop="100dp"
+            android:layout_width="140dp"
+            android:layout_height="140dp"
+            android:layout_marginTop="120dp"
             android:background="@color/colorSurfaceElevated"
-            android:elevation="8dp"
+            android:elevation="12dp"
             android:scaleType="centerCrop"
             android:src="@drawable/ic_avatar_placeholder"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:shapeAppearanceOverlay="@style/CircleImageView"
-            app:strokeColor="@color/colorBackground"
-            app:strokeWidth="4dp"
+            app:strokeColor="#1AFFFFFF"
+            app:strokeWidth="6dp"
             tools:srcCompat="@tools:sample/avatars" />
 
         <TextView
@@ -53,15 +53,52 @@
             android:id="@+id/tvRoleTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="10dp"
             android:background="@drawable/bg_glass_card"
-            android:paddingHorizontal="12dp"
-            android:paddingVertical="4dp"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="6dp"
             android:textColor="@color/colorPrimary"
+            android:textSize="14sp"
+            android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/tvProfileName"
             tools:text="Musician" />
+
+        <LinearLayout
+            android:id="@+id/llCurrentlyPlaying"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_spotify_premium_chip"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="8dp"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvRoleTitle"
+            tools:visibility="visible">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_music_note"
+                app:tint="#1DB954" />
+
+            <TextView
+                android:id="@+id/tvCurrentlyPlaying"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:textColor="#1DB954"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:ellipsize="marquee"
+                android:singleLine="true"
+                tools:text="Şu an dinliyor: The Weeknd - Starboy" />
+        </LinearLayout>
 
         <!-- Top Artists Section -->
         <TextView
@@ -75,7 +112,7 @@
             android:textSize="18sp"
             android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvRoleTitle" />
+            app:layout_constraintTop_toBottomOf="@+id/llCurrentlyPlaying" />
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvTopArtists"

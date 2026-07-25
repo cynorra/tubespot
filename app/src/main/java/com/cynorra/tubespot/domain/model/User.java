@@ -12,6 +12,7 @@ public class User {
     private List<String> topTracks;
     private List<String> topGenres;
     private String currentlyPlaying;
+    private String currentlyPlayingUrl;
 
     public User(String id, String name, String photoUrl, String role, String instrument, List<String> topArtists, List<String> topTracks) {
         this.id = id;
@@ -22,6 +23,7 @@ public class User {
         this.topArtists = topArtists;
         this.topTracks = topTracks;
         this.currentlyPlaying = "";
+        this.currentlyPlayingUrl = "";
     }
 
     public void setCurrentlyPlaying(String currentlyPlaying) {
@@ -30,6 +32,14 @@ public class User {
 
     public String getCurrentlyPlaying() {
         return currentlyPlaying;
+    }
+
+    public void setCurrentlyPlayingUrl(String currentlyPlayingUrl) {
+        this.currentlyPlayingUrl = currentlyPlayingUrl;
+    }
+
+    public String getCurrentlyPlayingUrl() {
+        return currentlyPlayingUrl;
     }
 
     public void setTopGenres(List<String> topGenres) {

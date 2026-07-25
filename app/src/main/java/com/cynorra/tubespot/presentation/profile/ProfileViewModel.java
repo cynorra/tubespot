@@ -64,8 +64,13 @@ public class ProfileViewModel extends AndroidViewModel {
         List<String> topArtists = (List<String>) documentSnapshot.get("topArtists");
         @SuppressWarnings("unchecked")
         List<String> topTracks = (List<String>) documentSnapshot.get("topTracks");
+        String currentlyPlaying = documentSnapshot.getString("currentlyPlaying");
+        String currentlyPlayingUrl = documentSnapshot.getString("currentlyPlayingUrl");
 
-        userLiveData.setValue(new User(documentSnapshot.getId(), name, photoUrl, role, instrument, topArtists, topTracks));
+        User user = new User(documentSnapshot.getId(), name, photoUrl, role, instrument, topArtists, topTracks);
+        user.setCurrentlyPlaying(currentlyPlaying != null ? currentlyPlaying : "");
+        user.setCurrentlyPlayingUrl(currentlyPlayingUrl != null ? currentlyPlayingUrl : "");
+        userLiveData.setValue(user);
     }
 
     public void syncSpotifyData(String accessToken, String userId) {

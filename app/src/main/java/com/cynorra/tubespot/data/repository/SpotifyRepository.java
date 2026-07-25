@@ -141,6 +141,7 @@ public class SpotifyRepository {
             @Override
             public void onResponse(Call<JsonObject> call, Response<JsonObject> response) {
                 String playingNow = "";
+                String playingUrl = "";
                 if (response.isSuccessful() && response.body() != null) {
                     JsonObject body = response.body();
                     if (body.has("item") && !body.get("item").isJsonNull()) {
@@ -150,11 +151,18 @@ public class SpotifyRepository {
                             String artist = item.getAsJsonArray("artists").get(0).getAsJsonObject().get("name").getAsString();
                             playingNow = artist + " - " + playingNow;
                         }
+                        if (item.has("external_urls")) {
+                            JsonObject externalUrls = item.getAsJsonObject("external_urls");
+                            if (externalUrls.has("spotify")) {
+                                playingUrl = externalUrls.get("spotify").getAsString();
+                            }
+                        }
                     }
                 }
                 // Save to Firestore
                 Map<String, Object> update = new HashMap<>();
                 update.put("currentlyPlaying", playingNow);
+                update.put("currentlyPlayingUrl", playingUrl);
                 FirebaseManager.getInstance().getDb().collection("users").document(firebaseUserId)
                         .set(update, com.google.firebase.firestore.SetOptions.merge());
             }

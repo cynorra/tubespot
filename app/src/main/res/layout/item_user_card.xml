@@ -60,22 +60,42 @@
         app:layout_constraintTop_toBottomOf="@+id/tvRole"
         tools:text="%85 Uyumlu" />
 
-    <TextView
-        android:id="@+id/tvCurrentlyPlaying"
+    <LinearLayout
+        android:id="@+id/llCurrentlyPlaying"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:layout_marginEnd="16dp"
-        android:background="#221DB954"
-        android:paddingHorizontal="8dp"
-        android:paddingVertical="4dp"
-        android:textColor="#1DB954"
-        android:textSize="12sp"
-        android:textStyle="bold"
+        android:background="@drawable/bg_spotify_premium_chip"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="10dp"
+        android:paddingVertical="6dp"
+        android:visibility="gone"
         app:layout_constraintStart_toStartOf="@+id/tvMatchScore"
         app:layout_constraintTop_toBottomOf="@+id/tvMatchScore"
         app:layout_constraintEnd_toEndOf="parent"
-        tools:text="Şu an dinliyor: The Weeknd - Starboy" />
+        tools:visibility="visible">
+
+        <ImageView
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:src="@drawable/ic_music_note"
+            app:tint="#1DB954" />
+
+        <TextView
+            android:id="@+id/tvCurrentlyPlaying"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:textColor="#1DB954"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:ellipsize="marquee"
+            android:singleLine="true"
+            tools:text="Şu an dinliyor: The Weeknd - Starboy" />
+    </LinearLayout>
 
     <TextView
         android:id="@+id/tvTopArtists"
@@ -88,7 +108,7 @@
         android:ellipsize="end"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="@+id/ivProfile"
-        app:layout_constraintTop_toBottomOf="@+id/tvCurrentlyPlaying"
+        app:layout_constraintTop_toBottomOf="@+id/llCurrentlyPlaying"
         tools:text="Ortak: The Weeknd, Daft Punk, Tame Impala" />
 
     <Button

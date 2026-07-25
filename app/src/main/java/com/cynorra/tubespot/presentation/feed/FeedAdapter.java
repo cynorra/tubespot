@@ -4,13 +4,17 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.content.Intent;
+import android.net.Uri;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.cynorra.tubespot.R;
 import com.cynorra.tubespot.domain.model.User;
 import com.cynorra.tubespot.util.MotionUtils;
+import com.cynorra.tubespot.util.RoleUtils;
 import com.google.android.material.imageview.ShapeableImageView;
 import java.util.ArrayList;
 import java.util.List;
@@ -43,18 +47,29 @@ public class FeedAdapter extends RecyclerView.Adapter<FeedAdapter.UserViewHolder
     public void onBindViewHolder(@NonNull UserViewHolder holder, int position) {
         User user = users.get(position);
         holder.tvName.setText(user.getName());
-        holder.tvRole.setText(user.getRole() + " • " + user.getInstrument());
+        String role = RoleUtils.getLocalizedRole(holder.itemView.getContext(), user.getRole());
+        String instrument = RoleUtils.getLocalizedInstrument(holder.itemView.getContext(), user.getInstrument());
+        holder.tvRole.setText(role + " • " + instrument);
         
+        LinearLayout llCurrentlyPlaying = holder.itemView.findViewById(R.id.llCurrentlyPlaying);
         TextView tvCurrentlyPlaying = holder.itemView.findViewById(R.id.tvCurrentlyPlaying);
         if (user.getCurrentlyPlaying() != null && !user.getCurrentlyPlaying().isEmpty()) {
-            tvCurrentlyPlaying.setVisibility(View.VISIBLE);
+            llCurrentlyPlaying.setVisibility(View.VISIBLE);
             tvCurrentlyPlaying.setText(user.getCurrentlyPlaying());
-            tvCurrentlyPlaying.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_music_note, 0, 0, 0);
-            tvCurrentlyPlaying.setCompoundDrawablePadding(6);
-            MotionUtils.startPulse(tvCurrentlyPlaying);
+            MotionUtils.startPulse(llCurrentlyPlaying);
+
+            if (user.getCurrentlyPlayingUrl() != null && !user.getCurrentlyPlayingUrl().isEmpty()) {
+                MotionUtils.attachPressScale(llCurrentlyPlaying);
+                llCurrentlyPlaying.setOnClickListener(v -> {
+                    Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(user.getCurrentlyPlayingUrl()));
+                    holder.itemView.getContext().startActivity(intent);
+                });
+            } else {
+                llCurrentlyPlaying.setOnClickListener(null);
+            }
         } else {
-            MotionUtils.stopPulse(tvCurrentlyPlaying);
-            tvCurrentlyPlaying.setVisibility(View.GONE);
+            MotionUtils.stopPulse(llCurrentlyPlaying);
+            llCurrentlyPlaying.setVisibility(View.GONE);
         }
 
         String commonArtists = user.getTopArtists() != null && !user.getTopArtists().isEmpty()

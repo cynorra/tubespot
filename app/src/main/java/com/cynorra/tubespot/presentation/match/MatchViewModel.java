@@ -135,9 +135,11 @@ public class MatchViewModel extends AndroidViewModel {
         @SuppressWarnings("unchecked")
         List<String> topGenres = (List<String>) doc.get("topGenres");
         String currentlyPlaying = doc.getString("currentlyPlaying");
+        String currentlyPlayingUrl = doc.getString("currentlyPlayingUrl");
 
         User user = new User(doc.getId(), name, photoUrl, role, instrument, topArtists, topTracks);
         user.setCurrentlyPlaying(currentlyPlaying != null ? currentlyPlaying : "");
+        user.setCurrentlyPlayingUrl(currentlyPlayingUrl != null ? currentlyPlayingUrl : "");
         user.setTopGenres(topGenres);
         return user;
     }

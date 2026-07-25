@@ -6,8 +6,10 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.net.Uri;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -22,6 +24,8 @@ import com.cynorra.tubespot.PrivacyPolicyActivity;
 import com.cynorra.tubespot.R;
 import com.cynorra.tubespot.data.local.TokenStore;
 import com.cynorra.tubespot.data.remote.FirebaseManager;
+import com.cynorra.tubespot.util.MotionUtils;
+import com.cynorra.tubespot.util.RoleUtils;
 import com.google.android.material.imageview.ShapeableImageView;
 import com.google.firebase.auth.FirebaseUser;
 
@@ -45,6 +49,8 @@ public class ProfileFragment extends Fragment {
         ShapeableImageView ivProfilePicture = view.findViewById(R.id.ivProfilePicture);
         TextView tvProfileName = view.findViewById(R.id.tvProfileName);
         TextView tvRoleTitle = view.findViewById(R.id.tvRoleTitle);
+        LinearLayout llCurrentlyPlaying = view.findViewById(R.id.llCurrentlyPlaying);
+        TextView tvCurrentlyPlaying = view.findViewById(R.id.tvCurrentlyPlaying);
         RecyclerView rvTopArtists = view.findViewById(R.id.rvTopArtists);
         Button btnLogout = view.findViewById(R.id.btnLogout);
         Button btnPrivacyPolicy = view.findViewById(R.id.btnPrivacyPolicy);
@@ -57,8 +63,8 @@ public class ProfileFragment extends Fragment {
                 return;
             }
             tvProfileName.setText(user.getName() != null ? user.getName() : getString(R.string.default_user_name));
-            String role = user.getRole() != null ? user.getRole() : getString(R.string.role_listener);
-            String instrument = user.getInstrument() != null ? user.getInstrument() : getString(R.string.no_instrument);
+            String role = RoleUtils.getLocalizedRole(requireContext(), user.getRole());
+            String instrument = RoleUtils.getLocalizedInstrument(requireContext(), user.getInstrument());
             tvRoleTitle.setText(role + " • " + instrument);
             topArtistsAdapter.setArtists(user.getTopArtists());
 
@@ -66,6 +72,27 @@ public class ProfileFragment extends Fragment {
                 Glide.with(this).load(user.getPhotoUrl())
                         .placeholder(R.drawable.ic_avatar_placeholder)
                         .into(ivProfilePicture);
+            }
+
+            if (user.getCurrentlyPlaying() != null && !user.getCurrentlyPlaying().isEmpty()) {
+                llCurrentlyPlaying.setVisibility(View.VISIBLE);
+                tvCurrentlyPlaying.setText(user.getCurrentlyPlaying());
+                MotionUtils.startPulse(llCurrentlyPlaying);
+
+                if (user.getCurrentlyPlayingUrl() != null && !user.getCurrentlyPlayingUrl().isEmpty()) {
+                    MotionUtils.attachPressScale(llCurrentlyPlaying);
+                    llCurrentlyPlaying.setOnClickListener(v -> {
+                        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(user.getCurrentlyPlayingUrl()));
+                        if (getContext() != null) {
+                            getContext().startActivity(intent);
+                        }
+                    });
+                } else {
+                    llCurrentlyPlaying.setOnClickListener(null);
+                }
+            } else {
+                MotionUtils.stopPulse(llCurrentlyPlaying);
+                llCurrentlyPlaying.setVisibility(View.GONE);
             }
         });
 
