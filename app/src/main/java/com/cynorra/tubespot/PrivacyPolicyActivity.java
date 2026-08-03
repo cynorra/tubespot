@@ -6,9 +6,8 @@ import android.webkit.WebView;
 import androidx.appcompat.app.AppCompatActivity;
 
 /**
- * Renders the bundled privacy policy draft (assets/privacy_policy.html).
- * Before a Play Store release this content must be published at a public URL
- * and both this screen and the Play Console listing updated to point at it.
+ * Renders the bundled privacy policy (assets/privacy_policy.html), which is kept in
+ * sync with the public copy at docs/privacy-policy.html — the URL entered in Play Console.
  */
 public class PrivacyPolicyActivity extends AppCompatActivity {
 

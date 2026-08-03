@@ -18,3 +18,10 @@ local.properties
 /keystore/*.jks
 /keystore/*.keystore
 keystore.properties
+
+# JVM/IDE crash dumps — accidentally committed once (~200MB), never again.
+crash_dump.txt
+crash_full.log
+hs_err_pid*.log
+replay_pid*.log
+recent_log.txt
