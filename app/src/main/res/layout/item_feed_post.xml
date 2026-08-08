@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -7,8 +7,8 @@
     android:layout_marginHorizontal="16dp"
     android:layout_marginVertical="8dp"
     app:cardBackgroundColor="@color/colorSurface"
-    app:cardCornerRadius="16dp"
-    app:cardElevation="0dp">
+    app:cardCornerRadius="20dp"
+    app:cardElevation="6dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
@@ -16,15 +16,25 @@
         android:background="@drawable/bg_glass_card"
         android:padding="16dp">
 
-        <com.google.android.material.imageview.ShapeableImageView
-            android:id="@+id/ivPostAuthorPhoto"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:scaleType="centerCrop"
+        <FrameLayout
+            android:id="@+id/flAvatarRing"
+            android:layout_width="54dp"
+            android:layout_height="54dp"
+            android:background="@drawable/bg_instagram_gradient"
+            android:padding="2dp"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:shapeAppearanceOverlay="@style/CircleImageView"
-            tools:src="@tools:sample/avatars" />
+            app:layout_constraintTop_toTopOf="parent">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/ivPostAuthorPhoto"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:background="@color/colorSurface"
+                android:padding="2dp"
+                app:shapeAppearanceOverlay="@style/CircleImageView"
+                tools:src="@tools:sample/avatars" />
+        </FrameLayout>
 
         <TextView
             android:id="@+id/tvPostAuthorName"
@@ -36,8 +46,8 @@
             android:textStyle="bold"
             app:layout_constraintBottom_toTopOf="@+id/tvPostLocation"
             app:layout_constraintEnd_toStartOf="@+id/ivAdminBadge"
-            app:layout_constraintStart_toEndOf="@+id/ivPostAuthorPhoto"
-            app:layout_constraintTop_toTopOf="@+id/ivPostAuthorPhoto"
+            app:layout_constraintStart_toEndOf="@+id/flAvatarRing"
+            app:layout_constraintTop_toTopOf="@+id/flAvatarRing"
             app:layout_constraintVertical_chainStyle="packed"
             tools:text="Oğuzhan" />
 
@@ -61,9 +71,9 @@
             android:layout_marginStart="12dp"
             android:textColor="@color/colorTextSecondary"
             android:textSize="12sp"
-            app:layout_constraintBottom_toBottomOf="@+id/ivPostAuthorPhoto"
+            app:layout_constraintBottom_toBottomOf="@+id/flAvatarRing"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@+id/ivPostAuthorPhoto"
+            app:layout_constraintStart_toEndOf="@+id/flAvatarRing"
             app:layout_constraintTop_toBottomOf="@+id/tvPostAuthorName"
             tools:text="TR • 2 saat önce" />
 
@@ -76,8 +86,8 @@
             android:textSize="15sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/ivPostAuthorPhoto"
+            app:layout_constraintTop_toBottomOf="@+id/flAvatarRing"
             tools:text="Yeni grubum için davulcu arıyorum! Ankara içi ilgilenenler profilime baksın." />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
-</androidx.cardview.widget.CardView>
+</com.google.android.material.card.MaterialCardView>

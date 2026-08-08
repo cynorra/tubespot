@@ -54,6 +54,7 @@ public class FeedAdapter extends RecyclerView.Adapter<FeedAdapter.PostViewHolder
             ivAdminBadge = itemView.findViewById(R.id.ivAdminBadge);
             tvPostLocation = itemView.findViewById(R.id.tvPostLocation);
             tvPostContent = itemView.findViewById(R.id.tvPostContent);
+            com.cynorra.tubespot.util.MotionUtils.attachPressScale(itemView);
         }
 
         void bind(Post post) {

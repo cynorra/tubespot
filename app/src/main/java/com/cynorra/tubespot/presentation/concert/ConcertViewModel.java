@@ -4,12 +4,15 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
+import com.cynorra.tubespot.data.remote.SeatGeekApiService;
 import com.cynorra.tubespot.data.remote.TicketmasterApiService;
 import com.cynorra.tubespot.domain.model.Concert;
 import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import retrofit2.Call;
@@ -23,17 +26,25 @@ public class ConcertViewModel extends ViewModel {
     private final MutableLiveData<Boolean> loadingLiveData = new MutableLiveData<>();
     private final MutableLiveData<String> errorLiveData = new MutableLiveData<>();
 
-    // IMPORTANT: Replace with a real Ticketmaster API Key
-    private static final String API_KEY = "YOUR_API_KEY";
+    // IMPORTANT: Replace with real API Keys
+    private static final String TM_API_KEY = "YOUR_TM_API_KEY";
+    private static final String SG_CLIENT_ID = "YOUR_SG_CLIENT_ID";
     
-    private TicketmasterApiService apiService;
+    private TicketmasterApiService tmApiService;
+    private SeatGeekApiService sgApiService;
 
     public ConcertViewModel() {
-        Retrofit retrofit = new Retrofit.Builder()
+        Retrofit tmRetrofit = new Retrofit.Builder()
                 .baseUrl("https://app.ticketmaster.com/")
                 .addConverterFactory(GsonConverterFactory.create())
                 .build();
-        apiService = retrofit.create(TicketmasterApiService.class);
+        tmApiService = tmRetrofit.create(TicketmasterApiService.class);
+
+        Retrofit sgRetrofit = new Retrofit.Builder()
+                .baseUrl("https://api.seatgeek.com/")
+                .addConverterFactory(GsonConverterFactory.create())
+                .build();
+        sgApiService = sgRetrofit.create(SeatGeekApiService.class);
     }
 
     public LiveData<List<Concert>> getConcertsLiveData() {
@@ -51,36 +62,72 @@ public class ConcertViewModel extends ViewModel {
     public void loadConcerts(boolean isGlobal, String countryCode) {
         loadingLiveData.setValue(true);
         
-        if (API_KEY.equals("YOUR_API_KEY")) {
+        if (TM_API_KEY.equals("YOUR_TM_API_KEY") || SG_CLIENT_ID.equals("YOUR_SG_CLIENT_ID")) {
             loadingLiveData.setValue(false);
-            errorLiveData.setValue("Ticketmaster API Anahtarı Eksik!");
+            errorLiveData.setValue("Ticketmaster ve SeatGeek API Anahtarları Eksik!");
             return;
         }
 
-        String targetCountry = isGlobal ? null : countryCode;
+        String tmCountry = isGlobal ? null : countryCode;
+        String sgCountry = isGlobal ? null : countryCode;
         
-        Call<JsonObject> call = apiService.getEvents(API_KEY, "Music", targetCountry, 20, "date,asc");
-        call.enqueue(new Callback<JsonObject>() {
+        final List<Concert> combinedResults = new ArrayList<>();
+        final int[] completedRequests = {0};
+        final boolean[] hasError = {false};
+        
+        Runnable checkCompletion = () -> {
+            completedRequests[0]++;
+            if (completedRequests[0] == 2) {
+                loadingLiveData.setValue(false);
+                if (!hasError[0] || !combinedResults.isEmpty()) {
+                    Collections.shuffle(combinedResults); // Karışık listeleme
+                    concertsLiveData.setValue(combinedResults);
+                } else {
+                    errorLiveData.setValue("Konserler yüklenirken bir hata oluştu.");
+                }
+            }
+        };
+
+        // 1. Ticketmaster İsteği
+        tmApiService.getEvents(TM_API_KEY, "Music", tmCountry, 20, "date,asc").enqueue(new Callback<JsonObject>() {
             @Override
             public void onResponse(Call<JsonObject> call, Response<JsonObject> response) {
-                loadingLiveData.setValue(false);
                 if (response.isSuccessful() && response.body() != null) {
-                    List<Concert> parsedConcerts = parseEvents(response.body());
-                    concertsLiveData.setValue(parsedConcerts);
+                    combinedResults.addAll(parseTmEvents(response.body()));
                 } else {
-                    errorLiveData.setValue("API Hatası: " + response.code());
+                    hasError[0] = true;
                 }
+                checkCompletion.run();
             }
 
             @Override
             public void onFailure(Call<JsonObject> call, Throwable t) {
-                loadingLiveData.setValue(false);
-                errorLiveData.setValue("Bağlantı hatası: " + t.getMessage());
+                hasError[0] = true;
+                checkCompletion.run();
+            }
+        });
+
+        // 2. SeatGeek İsteği
+        sgApiService.getEvents(SG_CLIENT_ID, "concert", sgCountry, 20, "datetime_utc.asc").enqueue(new Callback<JsonObject>() {
+            @Override
+            public void onResponse(Call<JsonObject> call, Response<JsonObject> response) {
+                if (response.isSuccessful() && response.body() != null) {
+                    combinedResults.addAll(parseSgEvents(response.body()));
+                } else {
+                    hasError[0] = true;
+                }
+                checkCompletion.run();
+            }
+
+            @Override
+            public void onFailure(Call<JsonObject> call, Throwable t) {
+                hasError[0] = true;
+                checkCompletion.run();
             }
         });
     }
 
-    private List<Concert> parseEvents(JsonObject jsonObject) {
+    private List<Concert> parseTmEvents(JsonObject jsonObject) {
         List<Concert> list = new ArrayList<>();
         try {
             if (jsonObject.has("_embedded")) {
@@ -123,6 +170,42 @@ public class ConcertViewModel extends ViewModel {
                         
                         list.add(new Concert(id, name, "", venueName, date, imageUrl));
                     }
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return list;
+    }
+
+    private List<Concert> parseSgEvents(JsonObject jsonObject) {
+        List<Concert> list = new ArrayList<>();
+        try {
+            if (jsonObject.has("events")) {
+                JsonArray events = jsonObject.getAsJsonArray("events");
+                for (int i = 0; i < events.size(); i++) {
+                    JsonObject event = events.get(i).getAsJsonObject();
+                    String id = event.has("id") ? event.get("id").getAsString() : "";
+                    String name = event.has("title") ? event.get("title").getAsString() : "";
+                    String date = event.has("datetime_local") ? event.get("datetime_local").getAsString() : "";
+                    
+                    String venueName = "";
+                    if (event.has("venue")) {
+                        JsonObject venue = event.getAsJsonObject("venue");
+                        venueName = venue.has("name") ? venue.get("name").getAsString() : "";
+                    }
+                    
+                    String imageUrl = "";
+                    if (event.has("performers")) {
+                        JsonArray performers = event.getAsJsonArray("performers");
+                        if (performers.size() > 0) {
+                            JsonObject performer = performers.get(0).getAsJsonObject();
+                            if (performer.has("image") && !performer.get("image").isJsonNull()) {
+                                imageUrl = performer.get("image").getAsString();
+                            }
+                        }
+                    }
+                    list.add(new Concert(id, name, "", venueName, date, imageUrl));
                 }
             }
         } catch (Exception e) {
