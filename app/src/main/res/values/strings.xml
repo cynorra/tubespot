@@ -56,4 +56,14 @@
     <string name="error_session_expired">Session expired, please sign in again.</string>
     <string name="error_spotify_token_request_failed">Spotify token request failed (HTTP %d).</string>
     <string name="error_spotify_no_access_token">Spotify response did not include an access token.</string>
+
+    <string name="btn_instagram">Add Instagram</string>
+    <string name="btn_tiktok">Add TikTok</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_language">Language</string>
+    <string name="theme_light">Light Theme</string>
+    <string name="theme_dark">Dark Theme</string>
+    <string name="theme_system">System Default</string>
+    <string name="btn_local">Local</string>
+    <string name="btn_global">Global</string>
 </resources>

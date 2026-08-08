@@ -11,6 +11,12 @@ import android.widget.TextView;
 import android.widget.Toast;
 import android.net.Uri;
 
+import android.widget.EditText;
+import android.widget.ImageView;
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatDelegate;
+import androidx.core.os.LocaleListCompat;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
@@ -54,6 +60,12 @@ public class ProfileFragment extends Fragment {
         RecyclerView rvTopArtists = view.findViewById(R.id.rvTopArtists);
         Button btnLogout = view.findViewById(R.id.btnLogout);
         Button btnPrivacyPolicy = view.findViewById(R.id.btnPrivacyPolicy);
+        ImageView ivInstagram = view.findViewById(R.id.ivInstagram);
+        Button btnEditInstagram = view.findViewById(R.id.btnEditInstagram);
+        ImageView ivTikTok = view.findViewById(R.id.ivTikTok);
+        Button btnEditTikTok = view.findViewById(R.id.btnEditTikTok);
+        TextView btnThemeSetting = view.findViewById(R.id.btnThemeSetting);
+        TextView btnLanguageSetting = view.findViewById(R.id.btnLanguageSetting);
 
         rvTopArtists.setLayoutManager(new LinearLayoutManager(getContext(), RecyclerView.HORIZONTAL, false));
         rvTopArtists.setAdapter(topArtistsAdapter);
@@ -73,6 +85,80 @@ public class ProfileFragment extends Fragment {
                         .placeholder(R.drawable.ic_avatar_placeholder)
                         .into(ivProfilePicture);
             }
+
+            if (user.getInstagramHandle() != null && !user.getInstagramHandle().isEmpty()) {
+                ivInstagram.setVisibility(View.VISIBLE);
+                btnEditInstagram.setText("IG: @" + user.getInstagramHandle());
+                
+                View.OnClickListener igClickListener = v -> {
+                    String url = "https://instagram.com/" + user.getInstagramHandle();
+                    Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+                    if (getContext() != null) {
+                        getContext().startActivity(intent);
+                    }
+                };
+                ivInstagram.setOnClickListener(igClickListener);
+            } else {
+                ivInstagram.setVisibility(View.GONE);
+                btnEditInstagram.setText("Instagram Ekle");
+                ivInstagram.setOnClickListener(null);
+            }
+
+            btnEditInstagram.setOnClickListener(v -> {
+                if (getContext() != null) {
+                    final EditText input = new EditText(getContext());
+                    input.setHint("Kullanıcı adı (ör: cynorra)");
+                    input.setText(user.getInstagramHandle());
+                    
+                    new AlertDialog.Builder(getContext())
+                        .setTitle("Instagram Kullanıcı Adı")
+                        .setView(input)
+                        .setPositiveButton("Kaydet", (dialog, which) -> {
+                            String handle = input.getText().toString().trim();
+                            if (handle.startsWith("@")) handle = handle.substring(1);
+                            viewModel.updateInstagramHandle(user.getId(), handle);
+                        })
+                        .setNegativeButton("İptal", null)
+                        .show();
+                }
+            });
+
+            if (user.getTiktokHandle() != null && !user.getTiktokHandle().isEmpty()) {
+                ivTikTok.setVisibility(View.VISIBLE);
+                btnEditTikTok.setText("TikTok: @" + user.getTiktokHandle());
+                
+                View.OnClickListener tiktokClickListener = v -> {
+                    String url = "https://tiktok.com/@" + user.getTiktokHandle();
+                    Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+                    if (getContext() != null) {
+                        getContext().startActivity(intent);
+                    }
+                };
+                ivTikTok.setOnClickListener(tiktokClickListener);
+            } else {
+                ivTikTok.setVisibility(View.GONE);
+                btnEditTikTok.setText(getString(R.string.btn_tiktok));
+                ivTikTok.setOnClickListener(null);
+            }
+
+            btnEditTikTok.setOnClickListener(v -> {
+                if (getContext() != null) {
+                    final EditText input = new EditText(getContext());
+                    input.setHint("Kullanıcı adı (ör: cynorra)");
+                    input.setText(user.getTiktokHandle());
+                    
+                    new AlertDialog.Builder(getContext())
+                        .setTitle("TikTok Kullanıcı Adı")
+                        .setView(input)
+                        .setPositiveButton("Kaydet", (dialog, which) -> {
+                            String handle = input.getText().toString().trim();
+                            if (handle.startsWith("@")) handle = handle.substring(1);
+                            viewModel.updateTiktokHandle(user.getId(), handle);
+                        })
+                        .setNegativeButton("İptal", null)
+                        .show();
+                }
+            });
 
             if (user.getCurrentlyPlaying() != null && !user.getCurrentlyPlaying().isEmpty()) {
                 llCurrentlyPlaying.setVisibility(View.VISIBLE);
@@ -102,6 +188,9 @@ public class ProfileFragment extends Fragment {
             }
         });
 
+        btnThemeSetting.setOnClickListener(v -> showThemePicker());
+        btnLanguageSetting.setOnClickListener(v -> showLanguagePicker());
+
         btnLogout.setOnClickListener(v -> logout());
         btnPrivacyPolicy.setOnClickListener(v -> {
             if (getContext() != null) {
@@ -128,5 +217,37 @@ public class ProfileFragment extends Fragment {
         if (getActivity() != null) {
             getActivity().finish();
         }
+    }
+
+    private void showThemePicker() {
+        if (getContext() == null) return;
+        String[] options = {getString(R.string.theme_light), getString(R.string.theme_dark), getString(R.string.theme_system)};
+        new AlertDialog.Builder(getContext())
+            .setTitle(getString(R.string.settings_theme))
+            .setItems(options, (dialog, which) -> {
+                if (which == 0) {
+                    AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
+                } else if (which == 1) {
+                    AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
+                } else {
+                    AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
+                }
+            })
+            .show();
+    }
+
+    private void showLanguagePicker() {
+        if (getContext() == null) return;
+        String[] options = {"English", "Türkçe"};
+        new AlertDialog.Builder(getContext())
+            .setTitle(getString(R.string.settings_language))
+            .setItems(options, (dialog, which) -> {
+                if (which == 0) {
+                    AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("en"));
+                } else if (which == 1) {
+                    AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("tr"));
+                }
+            })
+            .show();
     }
 }

@@ -4,34 +4,32 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-
+import android.widget.EditText;
+import android.widget.TextView;
+import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
-import androidx.navigation.NavOptions;
-import androidx.navigation.fragment.NavHostFragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
-
-import android.widget.ImageView;
-import android.widget.TextView;
-import android.widget.Toast;
-
-import com.facebook.shimmer.ShimmerFrameLayout;
-import com.google.android.gms.ads.AdRequest;
-import com.google.android.gms.ads.AdView;
-
 import com.cynorra.tubespot.R;
-import com.cynorra.tubespot.presentation.chat.ChatFragment;
+import com.cynorra.tubespot.data.remote.FirebaseManager;
+import com.cynorra.tubespot.domain.model.Post;
+import com.cynorra.tubespot.presentation.profile.ProfileViewModel;
 import com.cynorra.tubespot.util.MotionUtils;
+import com.cynorra.tubespot.util.ProfanityFilterUtil;
+import com.facebook.shimmer.ShimmerFrameLayout;
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import java.util.Locale;
 
 public class FeedFragment extends Fragment {
     private FeedViewModel viewModel;
+    private ProfileViewModel profileViewModel; // to get current user details
     private FeedAdapter adapter;
     private SwipeRefreshLayout swipeRefresh;
-    private RecyclerView rvFeed;
     private ShimmerFrameLayout shimmerContainer;
     private View emptyState;
 
@@ -46,86 +44,129 @@ public class FeedFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
 
         viewModel = new ViewModelProvider(this).get(FeedViewModel.class);
+        profileViewModel = new ViewModelProvider(requireActivity()).get(ProfileViewModel.class);
+        
+        // Ensure profile is loaded for current user
+        if (profileViewModel.getUserLiveData().getValue() == null) {
+            String uid = FirebaseManager.getInstance().getAuth().getUid();
+            if (uid != null) {
+                profileViewModel.loadUserProfile(uid);
+            }
+        }
+
         adapter = new FeedAdapter();
 
-        rvFeed = view.findViewById(R.id.rvFeed);
-        rvFeed.setLayoutManager(new LinearLayoutManager(getContext()));
-        rvFeed.setAdapter(adapter);
+        RecyclerView rvFeed = view.findViewById(R.id.rvFeed);
+        if (rvFeed != null) {
+            rvFeed.setLayoutManager(new LinearLayoutManager(getContext()));
+            rvFeed.setAdapter(adapter);
+        }
 
         swipeRefresh = view.findViewById(R.id.swipeRefresh);
-        swipeRefresh.setOnRefreshListener(() -> viewModel.loadUsers());
+        if (swipeRefresh != null) {
+            swipeRefresh.setOnRefreshListener(this::loadFeed);
+        }
 
         shimmerContainer = view.findViewById(R.id.shimmerContainer);
-
         emptyState = view.findViewById(R.id.emptyState);
         TextView tvEmptyStateMessage = view.findViewById(R.id.tvEmptyStateMessage);
-        if (tvEmptyStateMessage != null) {
-            tvEmptyStateMessage.setText(R.string.empty_feed_message);
-        }
-        ImageView ivEmptyStateIcon = view.findViewById(R.id.ivEmptyStateIcon);
-        if (ivEmptyStateIcon != null) {
-            ivEmptyStateIcon.setImageResource(R.drawable.ic_nav_discover);
-        }
+        if (tvEmptyStateMessage != null) tvEmptyStateMessage.setText("Henüz bir gönderi yok.");
 
-        viewModel.getUsersLiveData().observe(getViewLifecycleOwner(), users -> {
-            adapter.setUsers(users);
-            boolean isEmpty = users != null && users.isEmpty();
-            if (isEmpty && emptyState.getVisibility() != View.VISIBLE) {
-                emptyState.setVisibility(View.VISIBLE);
-                MotionUtils.revealIn(emptyState);
-            } else if (!isEmpty) {
-                emptyState.setVisibility(View.GONE);
+        viewModel.getPostsLiveData().observe(getViewLifecycleOwner(), posts -> {
+            adapter.setPosts(posts);
+            if (emptyState != null) {
+                boolean isEmpty = posts == null || posts.isEmpty();
+                if (isEmpty && emptyState.getVisibility() != View.VISIBLE) {
+                    emptyState.setVisibility(View.VISIBLE);
+                    MotionUtils.revealIn(emptyState);
+                } else if (!isEmpty) {
+                    emptyState.setVisibility(View.GONE);
+                }
             }
-        });
-
-        adapter.setOnConnectClickListener(user -> {
-            if (getContext() == null) {
-                return;
-            }
-            Bundle args = new Bundle();
-            args.putString(ChatFragment.ARG_OTHER_USER_ID, user.getId());
-            args.putString(ChatFragment.ARG_OTHER_USER_NAME, user.getName());
-            args.putString(ChatFragment.ARG_OTHER_USER_PHOTO_URL, user.getPhotoUrl());
-            NavHostFragment.findNavController(this).navigate(R.id.nav_chat, args, chatNavOptions());
         });
 
         viewModel.getLoadingLiveData().observe(getViewLifecycleOwner(), isLoading -> {
             boolean isFirstLoad = adapter.getItemCount() == 0;
-            if (isLoading && isFirstLoad) {
-                shimmerContainer.setVisibility(View.VISIBLE);
-                shimmerContainer.startShimmer();
-            } else {
-                shimmerContainer.stopShimmer();
-                shimmerContainer.setVisibility(View.GONE);
+            if (shimmerContainer != null) {
+                if (Boolean.TRUE.equals(isLoading) && isFirstLoad) {
+                    shimmerContainer.setVisibility(View.VISIBLE);
+                    shimmerContainer.startShimmer();
+                } else {
+                    shimmerContainer.stopShimmer();
+                    shimmerContainer.setVisibility(View.GONE);
+                }
             }
-            if (!isLoading) {
+            if (swipeRefresh != null && (isLoading == null || !isLoading)) {
                 swipeRefresh.setRefreshing(false);
             }
         });
 
-        viewModel.getErrorLiveData().observe(getViewLifecycleOwner(), message -> {
-            if (getContext() != null) {
-                Toast.makeText(getContext(), getString(R.string.feed_load_error), Toast.LENGTH_SHORT).show();
+        viewModel.getErrorLiveData().observe(getViewLifecycleOwner(), error -> {
+            if (error != null && getContext() != null) {
+                Toast.makeText(getContext(), error, Toast.LENGTH_SHORT).show();
+            }
+        });
+        
+        viewModel.getPostSuccessLiveData().observe(getViewLifecycleOwner(), success -> {
+            if (Boolean.TRUE.equals(success)) {
+                Toast.makeText(getContext(), "Gönderi paylaşıldı!", Toast.LENGTH_SHORT).show();
+                loadFeed();
             }
         });
 
-        // Initial load
-        viewModel.loadUsers();
-
-        // Load AdMob Banner
-        AdView adViewFeed = view.findViewById(R.id.adViewFeed);
-        if (adViewFeed != null) {
-            AdRequest adRequest = new AdRequest.Builder().build();
-            adViewFeed.loadAd(adRequest);
+        FloatingActionButton fabAddPost = view.findViewById(R.id.fabAddPost);
+        if (fabAddPost != null) {
+            fabAddPost.setOnClickListener(v -> showCreatePostDialog());
         }
-    }
 
-    private static NavOptions chatNavOptions() {
-        return new NavOptions.Builder()
-                .setEnterAnim(R.anim.fade_in_slide_up)
-                .setExitAnim(android.R.anim.fade_out)
-                .setPopEnterAnim(android.R.anim.fade_in)
-                .setPopExitAnim(R.anim.fade_out_slide_down)
-                .build();
+        loadFeed();
+    }
+    
+    private void loadFeed() {
+        String countryCode = Locale.getDefault().getCountry();
+        if (countryCode == null || countryCode.isEmpty()) countryCode = "TR";
+        viewModel.loadPosts(countryCode);
+    }
+    
+    private void showCreatePostDialog() {
+        if (getContext() == null) return;
+        com.cynorra.tubespot.domain.model.User currentUser = profileViewModel.getUserLiveData().getValue();
+        if (currentUser == null) {
+            Toast.makeText(getContext(), "Kullanıcı bilgileri yükleniyor, lütfen bekleyin.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        final EditText input = new EditText(getContext());
+        input.setHint("Ne düşünüyorsun? Yeni bir grup mu arıyorsun?");
+        input.setLines(3);
+
+        new AlertDialog.Builder(getContext())
+            .setTitle("Yeni Gönderi")
+            .setView(input)
+            .setPositiveButton("Paylaş", (dialog, which) -> {
+                String content = input.getText().toString().trim();
+                if (content.isEmpty()) return;
+                
+                if (ProfanityFilterUtil.containsProfanity(content)) {
+                    Toast.makeText(getContext(), "Lütfen argo veya küfürlü kelimeler kullanmayın.", Toast.LENGTH_LONG).show();
+                    return;
+                }
+                
+                String countryCode = Locale.getDefault().getCountry();
+                if (countryCode == null || countryCode.isEmpty()) countryCode = "TR";
+                
+                Post post = new Post(
+                    currentUser.getId(),
+                    currentUser.getName(),
+                    currentUser.getPhotoUrl(),
+                    content,
+                    countryCode,
+                    currentUser.isAdmin()
+                );
+                
+                viewModel.createPost(post);
+            })
+            .setNegativeButton("İptal", null)
+            .show();
     }
 }

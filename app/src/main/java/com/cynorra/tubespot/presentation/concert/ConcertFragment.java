@@ -19,6 +19,9 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 import com.cynorra.tubespot.R;
 import com.cynorra.tubespot.util.MotionUtils;
 import com.facebook.shimmer.ShimmerFrameLayout;
+import com.google.android.material.button.MaterialButtonToggleGroup;
+
+import java.util.Locale;
 
 public class ConcertFragment extends Fragment {
     private ConcertViewModel viewModel;
@@ -27,6 +30,8 @@ public class ConcertFragment extends Fragment {
     private SwipeRefreshLayout swipeRefresh;
     private ShimmerFrameLayout shimmerContainer;
     private View emptyState;
+    
+    private boolean isGlobal = false;
 
     @Nullable
     @Override
@@ -50,25 +55,34 @@ public class ConcertFragment extends Fragment {
 
         swipeRefresh = view.findViewById(R.id.swipeRefreshConcerts);
         if (swipeRefresh != null) {
-            swipeRefresh.setOnRefreshListener(() -> viewModel.loadConcerts());
+            swipeRefresh.setOnRefreshListener(this::fetchConcerts);
         }
 
         shimmerContainer = view.findViewById(R.id.shimmerContainerConcerts);
-
         emptyState = view.findViewById(R.id.emptyState);
         TextView tvEmptyStateMessage = view.findViewById(R.id.tvEmptyStateMessage);
         if (tvEmptyStateMessage != null) {
-            tvEmptyStateMessage.setText(R.string.empty_concert_message);
+            tvEmptyStateMessage.setText("Bu bölgede konser bulunamadı.");
         }
         ImageView ivEmptyStateIcon = view.findViewById(R.id.ivEmptyStateIcon);
         if (ivEmptyStateIcon != null) {
             ivEmptyStateIcon.setImageResource(R.drawable.ic_nav_concert);
         }
+        
+        MaterialButtonToggleGroup toggleGroupLocation = view.findViewById(R.id.toggleGroupLocation);
+        if (toggleGroupLocation != null) {
+            toggleGroupLocation.addOnButtonCheckedListener((group, checkedId, isChecked) -> {
+                if (isChecked) {
+                    isGlobal = (checkedId == R.id.btnGlobal);
+                    fetchConcerts();
+                }
+            });
+        }
 
         viewModel.getConcertsLiveData().observe(getViewLifecycleOwner(), concerts -> {
             adapter.setConcerts(concerts);
             if (emptyState != null) {
-                boolean isEmpty = concerts != null && concerts.isEmpty();
+                boolean isEmpty = concerts == null || concerts.isEmpty();
                 if (isEmpty && emptyState.getVisibility() != View.VISIBLE) {
                     emptyState.setVisibility(View.VISIBLE);
                     MotionUtils.revealIn(emptyState);
@@ -96,10 +110,16 @@ public class ConcertFragment extends Fragment {
 
         viewModel.getErrorLiveData().observe(getViewLifecycleOwner(), error -> {
             if (error != null && getContext() != null) {
-                Toast.makeText(getContext(), getString(R.string.concert_load_error), Toast.LENGTH_SHORT).show();
+                Toast.makeText(getContext(), error, Toast.LENGTH_SHORT).show();
             }
         });
 
-        viewModel.loadConcerts();
+        fetchConcerts();
+    }
+    
+    private void fetchConcerts() {
+        String countryCode = Locale.getDefault().getCountry();
+        if (countryCode == null || countryCode.isEmpty()) countryCode = "TR";
+        viewModel.loadConcerts(isGlobal, countryCode);
     }
 }

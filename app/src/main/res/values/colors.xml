@@ -3,21 +3,21 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     
-    <!-- Premium Dark Theme Colors -->
+    <!-- Premium Light Theme Colors -->
     <color name="colorPrimary">#1DB954</color>
     <color name="colorPrimaryVariant">#1AA34A</color>
     <color name="colorOnPrimary">#FFFFFF</color>
 
-    <color name="colorBackground">#121212</color>
-    <color name="colorSurface">#181818</color>
-    <color name="colorSurfaceElevated">#282828</color>
-    <color name="colorError">#CF6679</color>
+    <color name="colorBackground">#F8F9FA</color>
+    <color name="colorSurface">#FFFFFF</color>
+    <color name="colorSurfaceElevated">#F1F3F5</color>
+    <color name="colorError">#B00020</color>
     <color name="colorPrimarySoft">#1F1DB954</color>
     
-    <color name="colorTextPrimary">#FFFFFF</color>
-    <color name="colorTextSecondary">#B3B3B3</color>
+    <color name="colorTextPrimary">#121212</color>
+    <color name="colorTextSecondary">#666666</color>
     
-    <!-- Glassmorphism Overlays -->
-    <color name="glassBackground">#33FFFFFF</color>
-    <color name="glassStroke">#4DFFFFFF</color>
+    <!-- Glassmorphism Overlays for Light Theme -->
+    <color name="glassBackground">#1A000000</color>
+    <color name="glassStroke">#1A000000</color>
 </resources>

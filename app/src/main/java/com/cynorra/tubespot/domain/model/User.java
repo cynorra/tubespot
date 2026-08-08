@@ -13,6 +13,9 @@ public class User {
     private List<String> topGenres;
     private String currentlyPlaying;
     private String currentlyPlayingUrl;
+    private String instagramHandle;
+    private String tiktokHandle;
+    private boolean isAdmin;
 
     public User(String id, String name, String photoUrl, String role, String instrument, List<String> topArtists, List<String> topTracks) {
         this.id = id;
@@ -24,6 +27,9 @@ public class User {
         this.topTracks = topTracks;
         this.currentlyPlaying = "";
         this.currentlyPlayingUrl = "";
+        this.instagramHandle = "";
+        this.tiktokHandle = "";
+        this.isAdmin = false;
     }
 
     public void setCurrentlyPlaying(String currentlyPlaying) {
@@ -57,4 +63,13 @@ public class User {
     public String getInstrument() { return instrument; }
     public List<String> getTopArtists() { return topArtists; }
     public List<String> getTopTracks() { return topTracks; }
+
+    public void setInstagramHandle(String instagramHandle) { this.instagramHandle = instagramHandle; }
+    public String getInstagramHandle() { return instagramHandle; }
+
+    public void setTiktokHandle(String tiktokHandle) { this.tiktokHandle = tiktokHandle; }
+    public String getTiktokHandle() { return tiktokHandle; }
+
+    public void setAdmin(boolean isAdmin) { this.isAdmin = isAdmin; }
+    public boolean isAdmin() { return isAdmin; }
 }

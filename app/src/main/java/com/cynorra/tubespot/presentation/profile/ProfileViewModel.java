@@ -67,9 +67,16 @@ public class ProfileViewModel extends AndroidViewModel {
         String currentlyPlaying = documentSnapshot.getString("currentlyPlaying");
         String currentlyPlayingUrl = documentSnapshot.getString("currentlyPlayingUrl");
 
+        String instagramHandle = documentSnapshot.getString("instagramHandle");
+        String tiktokHandle = documentSnapshot.getString("tiktokHandle");
+        Boolean isAdmin = documentSnapshot.getBoolean("isAdmin");
+
         User user = new User(documentSnapshot.getId(), name, photoUrl, role, instrument, topArtists, topTracks);
         user.setCurrentlyPlaying(currentlyPlaying != null ? currentlyPlaying : "");
         user.setCurrentlyPlayingUrl(currentlyPlayingUrl != null ? currentlyPlayingUrl : "");
+        user.setInstagramHandle(instagramHandle != null ? instagramHandle : "");
+        user.setTiktokHandle(tiktokHandle != null ? tiktokHandle : "");
+        user.setAdmin(isAdmin != null && isAdmin);
         userLiveData.setValue(user);
     }
 
@@ -85,5 +92,31 @@ public class ProfileViewModel extends AndroidViewModel {
                 errorLiveData.setValue(message);
             }
         });
+    }
+
+    public void updateInstagramHandle(String userId, String handle) {
+        firebaseManager.getDb().collection("users").document(userId)
+                .update("instagramHandle", handle)
+                .addOnSuccessListener(aVoid -> {
+                    User current = userLiveData.getValue();
+                    if (current != null) {
+                        current.setInstagramHandle(handle);
+                        userLiveData.setValue(current);
+                    }
+                })
+                .addOnFailureListener(e -> errorLiveData.setValue(e.getMessage()));
+    }
+
+    public void updateTiktokHandle(String userId, String handle) {
+        firebaseManager.getDb().collection("users").document(userId)
+                .update("tiktokHandle", handle)
+                .addOnSuccessListener(aVoid -> {
+                    User current = userLiveData.getValue();
+                    if (current != null) {
+                        current.setTiktokHandle(handle);
+                        userLiveData.setValue(current);
+                    }
+                })
+                .addOnFailureListener(e -> errorLiveData.setValue(e.getMessage()));
     }
 }

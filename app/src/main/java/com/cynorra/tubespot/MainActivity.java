@@ -30,7 +30,7 @@ public class MainActivity extends AppCompatActivity {
             R.id.nav_feed, R.id.nav_match, R.id.nav_concert, R.id.nav_collab, R.id.nav_profile
     };
 
-    private static final long CURRENTLY_PLAYING_POLL_INTERVAL_MS = 60_000L;
+    private static final long CURRENTLY_PLAYING_POLL_INTERVAL_MS = 5_000L; // 5 saniyede bir (anlık hissi için)
 
     private final ActivityResultLauncher<String> notificationPermissionLauncher =
             registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {

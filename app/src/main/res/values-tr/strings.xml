@@ -1,12 +1,12 @@
 <resources>
     <string name="app_name">TubeSpot</string>
     <string name="common_artists">Ortak: %s</string>
-    <string name="match_score">%d%% Uyumlu</string>
+    <string name="match_score">%d%% Eşleşme</string>
     <string name="currently_playing">Şu an dinliyor: %s</string>
-    <string name="currently_playing_same">Şu an aynı şarkıyı dinliyorsunuz!</string>
+    <string name="currently_playing_same">Aynı şarkıyı dinliyorsunuz!</string>
     <string name="last_message">Son mesaj...</string>
     <string name="match_reason_similar_genre">İkiniz de %s dinliyorsunuz</string>
-    <string name="btn_connect">Bağlantı Kur</string>
+    <string name="btn_connect">Bağlan</string>
     <string name="role_listener">Dinleyici</string>
     <string name="role_musician">Müzisyen</string>
     <string name="no_instrument">Yok</string>
@@ -31,26 +31,39 @@
     <string name="nav_profile">Profil</string>
     <string name="btn_checkin" translatable="false">Check-in</string>
     <string name="btn_collab_offer">Teklif Et</string>
-    <string name="collab_influenced_by">Etkilendikleri: %s</string>
+    <string name="collab_influenced_by">Etkilendiği Sanatçılar: %s</string>
+    <string name="admob_app_id" translatable="false">ca-app-pub-4674211063760769~3975501074</string>
+    <string name="admob_banner_feed_unit_id" translatable="false">ca-app-pub-4674211063760769/5312633473</string>
+    <string name="admob_interstitial_match_unit_id" translatable="false">ca-app-pub-4674211063760769/9294505851</string>
     <string name="concert_load_error">Konserler yüklenemedi. Tekrar denemek için aşağı çekin.</string>
     <string name="collab_load_error">Müzisyenler yüklenemedi. Tekrar denemek için aşağı çekin.</string>
     <string name="notification_channel_messages">Mesajlar</string>
-    <string name="empty_feed_message">Henüz keşfedilecek kimse yok. Yenilemek için aşağı çekin.</string>
-    <string name="empty_match_message">Henüz eşleşme yok. Daha fazla kişi katıldıkça tekrar bak!</string>
+    <string name="empty_feed_message">Henüz keşfedecek kimse yok. Yenilemek için aşağı çekin.</string>
+    <string name="empty_match_message">Henüz eşleşme yok. Daha fazla kişi katıldıktan sonra tekrar kontrol edin!</string>
     <string name="match_section_same_song">Aynı Şarkıyı Dinleyenler</string>
-    <string name="match_section_similar_genre">Benzer Türde Dinleyenler</string>
-    <string name="empty_concert_message">Henüz duyurulmuş bir konser yok.</string>
-    <string name="empty_collab_message">Henüz bağlantı kurulacak müzisyen yok.</string>
-    <string name="error_spotify_login_incomplete">Spotify girişi tamamlanmadı.</string>
+    <string name="match_section_similar_genre">Benzer Tarz Dinleyenler</string>
+    <string name="empty_concert_message">Henüz duyurulan bir konser yok.</string>
+    <string name="empty_collab_message">Bağlantı kurulacak müzisyen yok.</string>
+    <string name="error_spotify_login_incomplete">Spotify girişi tamamlanamadı.</string>
     <string name="error_security_verification_failed">Güvenlik doğrulaması başarısız oldu, lütfen tekrar deneyin.</string>
-    <string name="error_spotify_token_failed">Spotify token alınamadı: %s</string>
-    <string name="error_sync_failed">Senkronizasyon Hatası: %s</string>
-    <string name="error_firebase_login_failed">Firebase Giriş Hatası!</string>
+    <string name="error_spotify_token_failed">Spotify jetonu alınamadı: %s</string>
+    <string name="error_sync_failed">Senkronizasyon hatası: %s</string>
+    <string name="error_firebase_login_failed">Firebase giriş hatası!</string>
     <string name="error_session_not_found">Oturum bulunamadı.</string>
     <string name="error_user_profile_not_found">Kullanıcı profili bulunamadı.</string>
     <string name="error_profile_not_found">Profil bulunamadı.</string>
-    <string name="error_refresh_token_missing">Yenileme jetonu (refresh token) bulunamadı.</string>
-    <string name="error_session_expired">Oturum süresi doldu, lütfen tekrar giriş yapın.</string>
-    <string name="error_spotify_token_request_failed">Spotify token isteği başarısız oldu (HTTP %d).</string>
-    <string name="error_spotify_no_access_token">Spotify yanıtında access_token yok.</string>
+    <string name="error_refresh_token_missing">Yenileme jetonu bulunamadı.</string>
+    <string name="error_session_expired">Oturumun süresi doldu, lütfen tekrar giriş yapın.</string>
+    <string name="error_spotify_token_request_failed">Spotify jeton isteği başarısız oldu (HTTP %d).</string>
+    <string name="error_spotify_no_access_token">Spotify yanıtında erişim jetonu (access token) bulunamadı.</string>
+
+    <string name="btn_instagram">Instagram Ekle</string>
+    <string name="btn_tiktok">TikTok Ekle</string>
+    <string name="settings_theme">Görünüm (Tema)</string>
+    <string name="settings_language">Dil (Language)</string>
+    <string name="theme_light">Açık Tema</string>
+    <string name="theme_dark">Koyu Tema</string>
+    <string name="theme_system">Sistem Ayarı</string>
+    <string name="btn_local">Yerel</string>
+    <string name="btn_global">Global</string>
 </resources>

@@ -3,6 +3,9 @@ package com.cynorra.tubespot;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.ProgressBar;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -29,20 +32,46 @@ public class AuthActivity extends AppCompatActivity {
     private SpotifyAuthRepository authRepository;
     private boolean exchangeInFlight = false;
 
+    private Button btnLogin;
+    private ProgressBar progressBar;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_auth);
 
+        btnLogin = findViewById(R.id.btnLogin);
+        progressBar = findViewById(R.id.progressBar);
+
         tokenStore = TokenStore.getInstance(this);
         authRepository = new SpotifyAuthRepository();
 
+        btnLogin.setOnClickListener(v -> startLogin());
+        com.cynorra.tubespot.util.MotionUtils.startPulse(btnLogin);
+
         Uri redirectData = getIntent() != null ? getIntent().getData() : null;
         if (redirectData != null && REDIRECT_SCHEME.equals(redirectData.getScheme())) {
+            showLoading();
             handleRedirect(redirectData);
-        } else {
-            startLogin();
         }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (!exchangeInFlight) {
+            hideLoading();
+        }
+    }
+
+    private void showLoading() {
+        btnLogin.setVisibility(View.GONE);
+        progressBar.setVisibility(View.VISIBLE);
+    }
+
+    private void hideLoading() {
+        btnLogin.setVisibility(View.VISIBLE);
+        progressBar.setVisibility(View.GONE);
     }
 
     @Override
@@ -51,11 +80,13 @@ public class AuthActivity extends AppCompatActivity {
         setIntent(intent);
         Uri redirectData = intent.getData();
         if (redirectData != null && REDIRECT_SCHEME.equals(redirectData.getScheme())) {
+            showLoading();
             handleRedirect(redirectData);
         }
     }
 
     private void startLogin() {
+        showLoading();
         String codeVerifier = PkceUtil.generateCodeVerifier();
         String codeChallenge = PkceUtil.generateCodeChallenge(codeVerifier);
         String state = UUID.randomUUID().toString();
@@ -83,8 +114,8 @@ public class AuthActivity extends AppCompatActivity {
 
         String authError = redirectUri.getQueryParameter("error");
         if (authError != null) {
+            hideLoading();
             Toast.makeText(this, getString(R.string.error_spotify_login_incomplete), Toast.LENGTH_LONG).show();
-            finish();
             return;
         }
 
@@ -94,8 +125,8 @@ public class AuthActivity extends AppCompatActivity {
         String codeVerifier = tokenStore.consumePendingCodeVerifier();
 
         if (code == null || codeVerifier == null || pendingState == null || !pendingState.equals(returnedState)) {
+            hideLoading();
             Toast.makeText(this, getString(R.string.error_security_verification_failed), Toast.LENGTH_LONG).show();
-            finish();
             return;
         }
 
@@ -110,6 +141,7 @@ public class AuthActivity extends AppCompatActivity {
                     @Override
                     public void onError(String message) {
                         exchangeInFlight = false;
+                        hideLoading();
                         Toast.makeText(AuthActivity.this, getString(R.string.error_spotify_token_failed, message), Toast.LENGTH_LONG).show();
                     }
                 });
@@ -136,6 +168,7 @@ public class AuthActivity extends AppCompatActivity {
                                 });
                     } else {
                         exchangeInFlight = false;
+                        hideLoading();
                         Toast.makeText(AuthActivity.this, getString(R.string.error_firebase_login_failed), Toast.LENGTH_SHORT).show();
                     }
                 });
