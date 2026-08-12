@@ -89,5 +89,36 @@
             app:layout_constraintTop_toBottomOf="@+id/flAvatarRing"
             tools:text="Yeni grubum için davulcu arıyorum! Ankara içi ilgilenenler profilime baksın." />
 
+        <LinearLayout
+            android:id="@+id/llLikeButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_glass_card"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="6dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvPostContent">
+
+            <ImageView
+                android:id="@+id/ivLikeHeart"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:src="@android:drawable/btn_star_big_on"
+                app:tint="@color/colorTextSecondary" />
+
+            <TextView
+                android:id="@+id/tvLikeCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:textColor="@color/colorTextSecondary"
+                android:textSize="13sp"
+                tools:text="Beğen" />
+
+        </LinearLayout>
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 </com.google.android.material.card.MaterialCardView>

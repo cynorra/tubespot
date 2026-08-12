@@ -46,6 +46,11 @@ public class FeedAdapter extends RecyclerView.Adapter<FeedAdapter.PostViewHolder
         ImageView ivAdminBadge;
         TextView tvPostLocation;
         TextView tvPostContent;
+        android.widget.LinearLayout llLikeButton;
+        ImageView ivLikeHeart;
+        TextView tvLikeCount;
+        private boolean isLiked = false;
+        private int likeCount = 0;
 
         PostViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -54,7 +59,11 @@ public class FeedAdapter extends RecyclerView.Adapter<FeedAdapter.PostViewHolder
             ivAdminBadge = itemView.findViewById(R.id.ivAdminBadge);
             tvPostLocation = itemView.findViewById(R.id.tvPostLocation);
             tvPostContent = itemView.findViewById(R.id.tvPostContent);
+            llLikeButton = itemView.findViewById(R.id.llLikeButton);
+            ivLikeHeart = itemView.findViewById(R.id.ivLikeHeart);
+            tvLikeCount = itemView.findViewById(R.id.tvLikeCount);
             com.cynorra.tubespot.util.MotionUtils.attachPressScale(itemView);
+            if (llLikeButton != null) com.cynorra.tubespot.util.MotionUtils.attachPressScale(llLikeButton);
         }
 
         void bind(Post post) {
@@ -83,6 +92,25 @@ public class FeedAdapter extends RecyclerView.Adapter<FeedAdapter.PostViewHolder
                         .into(ivPostAuthorPhoto);
             } else {
                 ivPostAuthorPhoto.setImageResource(R.drawable.ic_avatar_placeholder);
+            }
+
+            if (llLikeButton != null) {
+                llLikeButton.setOnClickListener(v -> {
+                    isLiked = !isLiked;
+                    likeCount = isLiked ? likeCount + 1 : Math.max(0, likeCount - 1);
+                    if (isLiked) {
+                        ivLikeHeart.setColorFilter(android.graphics.Color.parseColor("#E1306C"));
+                        tvLikeCount.setTextColor(android.graphics.Color.parseColor("#E1306C"));
+                        tvLikeCount.setText(likeCount + " Beğeni");
+                        ivLikeHeart.animate().scaleX(1.3f).scaleY(1.3f).setDuration(150).withEndAction(() ->
+                            ivLikeHeart.animate().scaleX(1.0f).scaleY(1.0f).setDuration(150).start()
+                        ).start();
+                    } else {
+                        ivLikeHeart.setColorFilter(android.graphics.Color.parseColor("#B3B3B3"));
+                        tvLikeCount.setTextColor(android.graphics.Color.parseColor("#B3B3B3"));
+                        tvLikeCount.setText(likeCount > 0 ? likeCount + " Beğeni" : "Beğen");
+                    }
+                });
             }
         }
     }
