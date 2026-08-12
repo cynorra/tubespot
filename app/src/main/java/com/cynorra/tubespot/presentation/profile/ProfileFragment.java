@@ -252,14 +252,13 @@ public class ProfileFragment extends Fragment {
 
     private void showLanguagePicker() {
         if (getContext() == null) return;
-        String[] options = {"English", "Türkçe"};
+        String[] options = {"English 🇬🇧", "Türkçe 🇹🇷", "Deutsch 🇩🇪", "Español 🇪🇸", "Français 🇫🇷", "Русский 🇷🇺"};
+        String[] tags = {"en", "tr", "de", "es", "fr", "ru"};
         new AlertDialog.Builder(getContext())
             .setTitle(getString(R.string.settings_language))
             .setItems(options, (dialog, which) -> {
-                if (which == 0) {
-                    AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("en"));
-                } else if (which == 1) {
-                    AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("tr"));
+                if (which >= 0 && which < tags.length) {
+                    AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(tags[which]));
                 }
             })
             .show();
