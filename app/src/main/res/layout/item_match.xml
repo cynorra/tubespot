@@ -49,6 +49,36 @@
         app:layout_constraintTop_toBottomOf="@+id/tvMatchName"
         tools:text="Selam! Aynı müzikleri dinliyoruz." />
 
+    <LinearLayout
+        android:id="@+id/llMatchSocialBadges"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        app:layout_constraintBottom_toBottomOf="@+id/tvMatchName"
+        app:layout_constraintEnd_toStartOf="@+id/tvMatchScore"
+        app:layout_constraintTop_toTopOf="@+id/tvMatchName"
+        android:layout_marginEnd="8dp">
+
+        <ImageView
+            android:id="@+id/ivMatchInstagram"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:layout_marginEnd="4dp"
+            android:src="@drawable/ic_instagram"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
+        <ImageView
+            android:id="@+id/ivMatchTikTok"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:src="@drawable/ic_tiktok"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
+    </LinearLayout>
+
     <TextView
         android:id="@+id/tvMatchScore"
         android:layout_width="wrap_content"

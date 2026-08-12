@@ -114,10 +114,20 @@ public class MatchViewModel extends AndroidViewModel {
                 items.add(MatchListItem.match(match));
             }
         }
+
         if (!genreMatches.isEmpty()) {
-            items.add(MatchListItem.header(getApplication().getString(R.string.match_section_similar_genre)));
-            for (Match match : genreMatches) {
-                items.add(MatchListItem.match(match));
+            // Highlight top match as "Music Twin of the Week" if score >= 70%
+            Match topMatch = genreMatches.get(0);
+            if (topMatch.getMatchScorePercentage() >= 70) {
+                items.add(MatchListItem.header(getApplication().getString(R.string.match_section_music_twin)));
+                items.add(MatchListItem.match(topMatch));
+                genreMatches.remove(0);
+            }
+            if (!genreMatches.isEmpty()) {
+                items.add(MatchListItem.header(getApplication().getString(R.string.match_section_similar_genre)));
+                for (Match match : genreMatches) {
+                    items.add(MatchListItem.match(match));
+                }
             }
         }
         return items;
@@ -136,10 +146,14 @@ public class MatchViewModel extends AndroidViewModel {
         List<String> topGenres = (List<String>) doc.get("topGenres");
         String currentlyPlaying = doc.getString("currentlyPlaying");
         String currentlyPlayingUrl = doc.getString("currentlyPlayingUrl");
+        String instagramHandle = doc.getString("instagramHandle");
+        String tiktokHandle = doc.getString("tiktokHandle");
 
         User user = new User(doc.getId(), name, photoUrl, role, instrument, topArtists, topTracks);
         user.setCurrentlyPlaying(currentlyPlaying != null ? currentlyPlaying : "");
         user.setCurrentlyPlayingUrl(currentlyPlayingUrl != null ? currentlyPlayingUrl : "");
+        user.setInstagramHandle(instagramHandle != null ? instagramHandle : "");
+        user.setTiktokHandle(tiktokHandle != null ? tiktokHandle : "");
         user.setTopGenres(topGenres);
         return user;
     }

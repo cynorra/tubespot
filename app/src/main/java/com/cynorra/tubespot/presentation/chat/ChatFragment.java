@@ -76,6 +76,33 @@ public class ChatFragment extends Fragment {
         MotionUtils.attachPressScale(btnChatBack);
         MotionUtils.attachPressScale(btnSendMessage);
 
+        ImageButton ibShareCurrentTrack = view.findViewById(R.id.ibShareCurrentTrack);
+        if (ibShareCurrentTrack != null) {
+            MotionUtils.attachPressScale(ibShareCurrentTrack);
+            ibShareCurrentTrack.setOnClickListener(v -> {
+                String currentUid = viewModel.getCurrentUserId();
+                if (currentUid == null) return;
+                
+                com.cynorra.tubespot.data.remote.FirebaseManager.getInstance().getDb()
+                    .collection("users").document(currentUid).get()
+                    .addOnSuccessListener(snapshot -> {
+                        String song = snapshot.getString("currentlyPlaying");
+                        String songUrl = snapshot.getString("currentlyPlayingUrl");
+                        
+                        if (song != null && !song.isEmpty()) {
+                            String message = "🎵 🎧 Şu an dinlediğim şarkı: " + song;
+                            if (songUrl != null && !songUrl.isEmpty()) {
+                                message += "\n▶️ " + songUrl;
+                            }
+                            viewModel.sendMessage(message);
+                        } else {
+                            Toast.makeText(getContext(), "Şu an Spotify'da çalan şarkınız bulunamadı. Spotify'da bir şarkı başlatıp tekrar deneyin!", Toast.LENGTH_LONG).show();
+                        }
+                    })
+                    .addOnFailureListener(e -> Toast.makeText(getContext(), "Şarkı bilgisi alınamadı.", Toast.LENGTH_SHORT).show());
+            });
+        }
+
         btnChatBack.setOnClickListener(v -> NavHostFragment.findNavController(this).popBackStack());
 
         btnSendMessage.setOnClickListener(v -> {

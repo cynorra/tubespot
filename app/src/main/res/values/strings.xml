@@ -40,8 +40,9 @@
     <string name="notification_channel_messages">Messages</string>
     <string name="empty_feed_message">No one to discover yet. Pull down to refresh.</string>
     <string name="empty_match_message">No matches yet. Check back after more people join!</string>
-    <string name="match_section_same_song">Listening to the Same Song</string>
-    <string name="match_section_similar_genre">Similar Genre Listeners</string>
+    <string name="match_section_same_song">⚡ ŞU AN AYNI ŞARKIYI DİNLİYORSUNUZ ⚡</string>
+    <string name="match_section_music_twin">✨ HAFTALIK MÜZİK İKİZİN ✨</string>
+    <string name="match_section_similar_genre">Benzer Müzik Zevkine Sahip Kişiler</string>
     <string name="empty_concert_message">No concerts announced yet.</string>
     <string name="empty_collab_message">No musicians to connect with yet.</string>
     <string name="error_spotify_login_incomplete">Spotify login did not complete.</string>

@@ -47,6 +47,26 @@ public class CollabAdapter extends RecyclerView.Adapter<CollabAdapter.CollabView
                     .placeholder(R.drawable.ic_avatar_placeholder)
                     .into(holder.ivCollabProfile);
         }
+
+        if (user.getInstagramHandle() != null && !user.getInstagramHandle().isEmpty()) {
+            holder.ivCollabInstagram.setVisibility(View.VISIBLE);
+            holder.ivCollabInstagram.setOnClickListener(v -> {
+                String url = "https://instagram.com/" + user.getInstagramHandle();
+                v.getContext().startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url)));
+            });
+        } else {
+            holder.ivCollabInstagram.setVisibility(View.GONE);
+        }
+
+        if (user.getTiktokHandle() != null && !user.getTiktokHandle().isEmpty()) {
+            holder.ivCollabTikTok.setVisibility(View.VISIBLE);
+            holder.ivCollabTikTok.setOnClickListener(v -> {
+                String url = "https://tiktok.com/@" + user.getTiktokHandle();
+                v.getContext().startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url)));
+            });
+        } else {
+            holder.ivCollabTikTok.setVisibility(View.GONE);
+        }
     }
 
     @Override
@@ -60,6 +80,8 @@ public class CollabAdapter extends RecyclerView.Adapter<CollabAdapter.CollabView
         Chip chipRole;
         TextView tvCollabTopArtists;
         Button btnCollab;
+        android.widget.ImageView ivCollabInstagram;
+        android.widget.ImageView ivCollabTikTok;
 
         public CollabViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -68,8 +90,12 @@ public class CollabAdapter extends RecyclerView.Adapter<CollabAdapter.CollabView
             chipRole = itemView.findViewById(R.id.chipRole);
             tvCollabTopArtists = itemView.findViewById(R.id.tvCollabTopArtists);
             btnCollab = itemView.findViewById(R.id.btnCollab);
+            ivCollabInstagram = itemView.findViewById(R.id.ivCollabInstagram);
+            ivCollabTikTok = itemView.findViewById(R.id.ivCollabTikTok);
             MotionUtils.attachPressScale(itemView);
             MotionUtils.attachPressScale(btnCollab);
+            if (ivCollabInstagram != null) MotionUtils.attachPressScale(ivCollabInstagram);
+            if (ivCollabTikTok != null) MotionUtils.attachPressScale(ivCollabTikTok);
         }
     }
 }

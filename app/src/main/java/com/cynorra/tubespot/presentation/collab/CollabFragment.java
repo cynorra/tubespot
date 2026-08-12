@@ -48,6 +48,16 @@ public class CollabFragment extends Fragment {
             rvCollab.setAdapter(adapter);
         }
 
+        com.google.android.material.chip.ChipGroup cgInstrumentFilter = view.findViewById(R.id.cgInstrumentFilter);
+        if (cgInstrumentFilter != null) {
+            cgInstrumentFilter.setOnCheckedChangeListener((group, checkedId) -> {
+                com.google.android.material.chip.Chip chip = view.findViewById(checkedId);
+                if (chip != null) {
+                    viewModel.filterByInstrument(chip.getText().toString());
+                }
+            });
+        }
+
         swipeRefresh = view.findViewById(R.id.swipeRefreshCollab);
         if (swipeRefresh != null) {
             swipeRefresh.setOnRefreshListener(() -> viewModel.loadCollabs());

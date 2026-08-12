@@ -61,6 +61,39 @@
             app:layout_constraintTop_toBottomOf="@+id/tvCollabName"
             tools:text="Bateri" />
 
+        <LinearLayout
+            android:id="@+id/llCollabSocialBadges"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            app:layout_constraintBottom_toBottomOf="@+id/chipRole"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/chipRole">
+
+            <ImageView
+                android:id="@+id/ivCollabInstagram"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:layout_marginEnd="8dp"
+                android:src="@drawable/ic_instagram"
+                android:background="@drawable/bg_glass_card"
+                android:padding="4dp"
+                android:visibility="gone"
+                tools:visibility="visible" />
+
+            <ImageView
+                android:id="@+id/ivCollabTikTok"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:src="@drawable/ic_tiktok"
+                android:background="@drawable/bg_glass_card"
+                android:padding="4dp"
+                android:visibility="gone"
+                tools:visibility="visible" />
+
+        </LinearLayout>
+
         <TextView
             android:id="@+id/tvCollabTopArtists"
             android:layout_width="0dp"

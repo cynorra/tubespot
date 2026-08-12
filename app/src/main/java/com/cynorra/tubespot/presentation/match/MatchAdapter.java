@@ -73,6 +73,26 @@ public class MatchAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
                     .into(matchHolder.ivMatchProfile);
         }
 
+        if (otherUser != null && otherUser.getInstagramHandle() != null && !otherUser.getInstagramHandle().isEmpty()) {
+            matchHolder.ivMatchInstagram.setVisibility(View.VISIBLE);
+            matchHolder.ivMatchInstagram.setOnClickListener(v -> {
+                String url = "https://instagram.com/" + otherUser.getInstagramHandle();
+                v.getContext().startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url)));
+            });
+        } else {
+            matchHolder.ivMatchInstagram.setVisibility(View.GONE);
+        }
+
+        if (otherUser != null && otherUser.getTiktokHandle() != null && !otherUser.getTiktokHandle().isEmpty()) {
+            matchHolder.ivMatchTikTok.setVisibility(View.VISIBLE);
+            matchHolder.ivMatchTikTok.setOnClickListener(v -> {
+                String url = "https://tiktok.com/@" + otherUser.getTiktokHandle();
+                v.getContext().startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url)));
+            });
+        } else {
+            matchHolder.ivMatchTikTok.setVisibility(View.GONE);
+        }
+
         matchHolder.itemView.setOnClickListener(v -> {
             if (listener != null) {
                 listener.onMatchClick(match);
@@ -99,6 +119,8 @@ public class MatchAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
         TextView tvMatchName;
         TextView tvLastMessage;
         TextView tvMatchScore;
+        android.widget.ImageView ivMatchInstagram;
+        android.widget.ImageView ivMatchTikTok;
 
         public MatchViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -106,7 +128,11 @@ public class MatchAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
             tvMatchName = itemView.findViewById(R.id.tvMatchName);
             tvLastMessage = itemView.findViewById(R.id.tvLastMessage);
             tvMatchScore = itemView.findViewById(R.id.tvMatchScore);
+            ivMatchInstagram = itemView.findViewById(R.id.ivMatchInstagram);
+            ivMatchTikTok = itemView.findViewById(R.id.ivMatchTikTok);
             MotionUtils.attachPressScale(itemView);
+            if (ivMatchInstagram != null) MotionUtils.attachPressScale(ivMatchInstagram);
+            if (ivMatchTikTok != null) MotionUtils.attachPressScale(ivMatchTikTok);
         }
     }
 }

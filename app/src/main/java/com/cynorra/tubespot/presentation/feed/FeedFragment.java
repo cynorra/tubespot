@@ -155,8 +155,9 @@ public class FeedFragment extends Fragment {
                 String content = input.getText().toString().trim();
                 if (content.isEmpty()) return;
                 
-                if (ProfanityFilterUtil.containsProfanity(content)) {
-                    Toast.makeText(getContext(), "Lütfen argo veya küfürlü kelimeler kullanmayın.", Toast.LENGTH_LONG).show();
+                ProfanityFilterUtil.ValidationResult validationResult = ProfanityFilterUtil.validateContent(content);
+                if (!validationResult.isValid()) {
+                    Toast.makeText(getContext(), validationResult.getErrorMessage(), Toast.LENGTH_LONG).show();
                     return;
                 }
                 

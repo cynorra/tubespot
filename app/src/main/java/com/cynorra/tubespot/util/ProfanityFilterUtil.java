@@ -3,27 +3,166 @@ package com.cynorra.tubespot.util;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.regex.Pattern;
 
 public class ProfanityFilterUtil {
 
-    // Simple keyword filter. In a real world app, this could be fetched from Firebase Remote Config or a Cloud Function.
-    private static final Set<String> BAD_WORDS = new HashSet<>(Arrays.asList(
-            "amk", "aq", "sg", "sik", "sikerim", "oç", "pic", "piç", "ibne", "orospu", "fuck", "bitch", "shit", "asshole"
+    public static class ValidationResult {
+        private final boolean valid;
+        private final String errorMessage;
+
+        public ValidationResult(boolean valid, String errorMessage) {
+            this.valid = valid;
+            this.errorMessage = errorMessage;
+        }
+
+        public boolean isValid() {
+            return valid;
+        }
+
+        public String getErrorMessage() {
+            return errorMessage;
+        }
+    }
+
+    // 1. Swear / Profanity / Slang Words (TR & EN)
+    private static final Set<String> PROFANITY_WORDS = new HashSet<>(Arrays.asList(
+            "amk", "aq", "sg", "sik", "sikerim", "sikim", "sikti", "siktir", "sikiş", "oç", "oc", "pic", "piç",
+            "ibne", "orospu", "orospucocugu", "yarrak", "yarak", "göt", "got", "götten", "puşt", "kancık",
+            "yarram", "amcık", "amcik", "dalyarak", "kahpe", "yavşak", "yavsak", "taşak", "tasak", "fuck",
+            "fucker", "fucking", "bitch", "shit", "asshole", "cunt", "bastard", "dick", "pussy", "nigger", "slut"
     ));
 
+    // 2. +18 / Adult / Explicit Content Keywords
+    private static final Set<String> ADULT_KEYWORDS = new HashSet<>(Arrays.asList(
+            "+18", "escort", "eskort", "porno", "porn", "sex", "seks", "nude", "onlyfans", "nsfw",
+            "sekstalebi", "anal", "oral", "swinger", "skort", "vipescort", "jigolo", "grupseks",
+            "t.me/+18", "t.me/escort", "wa.me/+18", "sexparti", "sexstory", "cinsellik"
+    ));
+
+    // 3. Gambling / Spam URLs / Telegram & WhatsApp Invites
+    private static final Set<String> SPAM_KEYWORDS = new HashSet<>(Arrays.asList(
+            "t.me/", "wa.me/", "chat.whatsapp.com", "bit.ly/", "tinyurl.com/", "goo.gl/",
+            "bahis", "bet90", "bets10", "casino", "slot", "denemebonusu", "sweetbonanza", "bwin",
+            "parakazan", "kriptokazan", "t.me/joinchat"
+    ));
+
+    // Pattern for phone numbers (e.g., 05xx xxx xx xx, +90 5xx ...)
+    private static final Pattern PHONE_PATTERN = Pattern.compile("(?:\\+?90|0)?\\s*5\\d{2}\\s*\\d{3}\\s*\\d{2}\\s*\\d{2}");
+
+    // Pattern for 4 or more repeating identical characters (e.g., "aaaaaa", "kkkkkk")
+    private static final Pattern REPEATED_CHARS_PATTERN = Pattern.compile("(.)\\1{4,}");
+
     public static boolean containsProfanity(String text) {
-        if (text == null || text.isEmpty()) {
-            return false;
+        return !validateContent(text).isValid();
+    }
+
+    public static ValidationResult validateContent(String text) {
+        if (text == null || text.trim().isEmpty()) {
+            return new ValidationResult(false, "Gönderi içeriği boş olamaz.");
         }
 
-        String lowerCaseText = text.toLowerCase().replaceAll("[^a-z0-9ğüşöçı\\s]", "");
-        String[] words = lowerCaseText.split("\\s+");
+        String trimmed = text.trim();
 
-        for (String word : words) {
-            if (BAD_WORDS.contains(word)) {
-                return true;
+        if (trimmed.length() < 3) {
+            return new ValidationResult(false, "Gönderi en az 3 karakter olmalıdır.");
+        }
+
+        if (trimmed.length() > 500) {
+            return new ValidationResult(false, "Gönderi 500 karakterden uzun olamaz.");
+        }
+
+        // Check for character flooding (e.g. "aaaaaaa", "kkkkkkk")
+        if (REPEATED_CHARS_PATTERN.matcher(trimmed).find()) {
+            return new ValidationResult(false, "Lütfen harf veya karakter tekrarı içeren spam göndermeyin.");
+        }
+
+        // Check for ALL CAPS shouting (longer than 15 chars)
+        if (trimmed.length() >= 15 && trimmed.equals(trimmed.toUpperCase()) && Pattern.compile("[A-ZĞÜŞİÖÇ]").matcher(trimmed).find()) {
+            return new ValidationResult(false, "Lütfen tamamen büyük harflerle paylaşım yapmayın.");
+        }
+
+        // Check for phone number spam
+        if (PHONE_PATTERN.matcher(trimmed).find()) {
+            return new ValidationResult(false, "Güvenlik nedeniyle telefon numarası paylaşımı yasaktır.");
+        }
+
+        // Normalize text: replace leetspeak digits/symbols, clear obfuscation spaces
+        String normalized = normalizeText(trimmed);
+
+        // Check for +18 / Adult content
+        for (String adultKeyword : ADULT_KEYWORDS) {
+            if (normalized.contains(adultKeyword)) {
+                return new ValidationResult(false, "Gönderiniz +18 veya yetişkin içerik barındırdığı için paylaşılamaz.");
             }
         }
-        return false;
+
+        // Check for Spam / Betting / Telegram links
+        for (String spamKeyword : SPAM_KEYWORDS) {
+            if (normalized.contains(spamKeyword)) {
+                return new ValidationResult(false, "Gönderiniz reklam veya spam bağlantı içerdiği için paylaşılamaz.");
+            }
+        }
+
+        // Check for Profanity / Slang
+        String[] words = normalized.split("\\s+");
+        for (String word : words) {
+            if (PROFANITY_WORDS.contains(word)) {
+                return new ValidationResult(false, "Lütfen argo veya küfürlü kelimeler kullanmayın.");
+            }
+        }
+
+        // Also check obfuscated single-word concatenated match
+        String noSpaceNormalized = normalized.replaceAll("\\s+", "");
+        for (String badWord : PROFANITY_WORDS) {
+            if (badWord.length() >= 4 && noSpaceNormalized.contains(badWord)) {
+                return new ValidationResult(false, "Lütfen argo veya küfürlü kelimeler kullanmayın.");
+            }
+        }
+
+        // Check word count repeat flooding (e.g., "test test test test test")
+        if (words.length >= 5) {
+            int maxCount = 0;
+            for (String w1 : words) {
+                int count = 0;
+                for (String w2 : words) {
+                    if (w1.equals(w2)) count++;
+                }
+                if (count > maxCount) maxCount = count;
+            }
+            if (maxCount >= 5 && maxCount > words.length / 2) {
+                return new ValidationResult(false, "Lütfen aynı kelimeleri sürekli tekrar eden spam paylaşımlar yapmayın.");
+            }
+        }
+
+        return new ValidationResult(true, null);
+    }
+
+    private static String normalizeText(String input) {
+        if (input == null) return "";
+        String s = input.toLowerCase();
+
+        // Leetspeak replacements
+        s = s.replace('@', 'a')
+             .replace('0', 'o')
+             .replace('1', 'i')
+             .replace('!', 'i')
+             .replace('3', 'e')
+             .replace('$', 's')
+             .replace('7', 't')
+             .replace('v', 'u');
+
+        // Turkish character normalization for matching
+        s = s.replace('ı', 'i')
+             .replace('ğ', 'g')
+             .replace('ü', 'u')
+             .replace('ş', 's')
+             .replace('ö', 'o')
+             .replace('ç', 'c');
+
+        // Remove non-alphanumeric chars except space and slash (for url pattern)
+        s = s.replaceAll("[^a-z0-9\\s/.]", "");
+
+        return s;
     }
 }
