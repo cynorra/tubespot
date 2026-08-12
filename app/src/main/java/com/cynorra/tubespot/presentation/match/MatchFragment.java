@@ -111,12 +111,16 @@ public class MatchFragment extends Fragment {
         });
 
         adapter.setOnMatchClickListener(match -> {
-            if (mInterstitialAd != null) {
-                pendingMatch = match;
-                mInterstitialAd.show(requireActivity());
-            } else {
-                openChat(match);
-            }
+            MatchDetailBottomSheetFragment bottomSheet = MatchDetailBottomSheetFragment.newInstance(match);
+            bottomSheet.setOnStartChatListener(m -> {
+                if (mInterstitialAd != null) {
+                    pendingMatch = m;
+                    mInterstitialAd.show(requireActivity());
+                } else {
+                    openChat(m);
+                }
+            });
+            bottomSheet.show(getChildFragmentManager(), "MatchDetailBottomSheet");
         });
 
         viewModel.loadMatches();

@@ -48,6 +48,12 @@ public class CollabAdapter extends RecyclerView.Adapter<CollabAdapter.CollabView
                     .into(holder.ivCollabProfile);
         }
 
+        if (user.getCurrentlyPlaying() != null && !user.getCurrentlyPlaying().isEmpty()) {
+            com.cynorra.tubespot.util.MotionUtils.startPulse(holder.ivCollabProfile);
+        } else {
+            com.cynorra.tubespot.util.MotionUtils.stopPulse(holder.ivCollabProfile);
+        }
+
         if (user.getInstagramHandle() != null && !user.getInstagramHandle().isEmpty()) {
             holder.ivCollabInstagram.setVisibility(View.VISIBLE);
             holder.ivCollabInstagram.setOnClickListener(v -> {

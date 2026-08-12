@@ -73,6 +73,12 @@ public class MatchAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
                     .into(matchHolder.ivMatchProfile);
         }
 
+        if (otherUser != null && otherUser.getCurrentlyPlaying() != null && !otherUser.getCurrentlyPlaying().isEmpty()) {
+            MotionUtils.startPulse(matchHolder.ivMatchProfile);
+        } else {
+            MotionUtils.stopPulse(matchHolder.ivMatchProfile);
+        }
+
         if (otherUser != null && otherUser.getInstagramHandle() != null && !otherUser.getInstagramHandle().isEmpty()) {
             matchHolder.ivMatchInstagram.setVisibility(View.VISIBLE);
             matchHolder.ivMatchInstagram.setOnClickListener(v -> {
