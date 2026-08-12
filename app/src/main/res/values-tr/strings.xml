@@ -66,4 +66,16 @@
     <string name="theme_system">Sistem Ayarı</string>
     <string name="btn_local">Yerel</string>
     <string name="btn_global">Global</string>
+
+    <!-- Localized Validation & Anti-Spam Warnings -->
+    <string name="val_empty_content">Gönderi içeriği boş olamaz.</string>
+    <string name="val_min_length">Gönderi en az 3 karakter olmalıdır.</string>
+    <string name="val_max_length">Gönderi 500 karakterden uzun olamaz.</string>
+    <string name="val_char_flooding">Lütfen harf veya karakter tekrarı içeren spam göndermeyin.</string>
+    <string name="val_all_caps">Lütfen tamamen büyük harflerle paylaşım yapmayın.</string>
+    <string name="val_phone_number">Güvenlik nedeniyle telefon numarası veya iletişim bilgisi paylaşımı yasaktır.</string>
+    <string name="val_adult_content">Gönderiniz +18 veya yetişkin içerik barındırdığı için paylaşılamaz.</string>
+    <string name="val_spam_link">Gönderiniz reklam veya spam bağlantı içerdiği için paylaşılamaz.</string>
+    <string name="val_profanity">Lütfen argo veya küfürlü kelimeler kullanmayın.</string>
+    <string name="val_word_repeat">Lütfen aynı kelimeleri sürekli tekrar eden spam paylaşımlar yapmayın.</string>
 </resources>

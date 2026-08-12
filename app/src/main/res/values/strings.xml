@@ -67,4 +67,16 @@
     <string name="theme_system">System Default</string>
     <string name="btn_local">Local</string>
     <string name="btn_global">Global</string>
+
+    <!-- Localized Validation & Anti-Spam Warnings -->
+    <string name="val_empty_content">Post content cannot be empty.</string>
+    <string name="val_min_length">Post must be at least 3 characters long.</string>
+    <string name="val_max_length">Post cannot exceed 500 characters.</string>
+    <string name="val_char_flooding">Please avoid sending spam with repeating letters or characters.</string>
+    <string name="val_all_caps">Please avoid posting in ALL CAPITAL letters.</string>
+    <string name="val_phone_number">Sharing phone numbers or contact details is restricted for security.</string>
+    <string name="val_adult_content">Your post contains 18+ or adult content and cannot be shared.</string>
+    <string name="val_spam_link">Your post contains promotional or spam links and cannot be shared.</string>
+    <string name="val_profanity">Please refrain from using profanity or inappropriate language.</string>
+    <string name="val_word_repeat">Please avoid repeating the same words continuously.</string>
 </resources>

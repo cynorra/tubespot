@@ -9,19 +9,34 @@ public class ProfanityFilterUtil {
 
     public static class ValidationResult {
         private final boolean valid;
-        private final String errorMessage;
+        private final int errorResId;
+        private final String fallbackErrorMessage;
 
-        public ValidationResult(boolean valid, String errorMessage) {
+        public ValidationResult(boolean valid, int errorResId) {
             this.valid = valid;
-            this.errorMessage = errorMessage;
+            this.errorResId = errorResId;
+            this.fallbackErrorMessage = null;
+        }
+
+        public ValidationResult(boolean valid, String fallbackErrorMessage) {
+            this.valid = valid;
+            this.errorResId = 0;
+            this.fallbackErrorMessage = fallbackErrorMessage;
         }
 
         public boolean isValid() {
             return valid;
         }
 
+        public String getLocalizedErrorMessage(android.content.Context context) {
+            if (errorResId != 0 && context != null) {
+                return context.getString(errorResId);
+            }
+            return fallbackErrorMessage != null ? fallbackErrorMessage : "";
+        }
+
         public String getErrorMessage() {
-            return errorMessage;
+            return fallbackErrorMessage != null ? fallbackErrorMessage : "";
         }
     }
 
@@ -83,32 +98,32 @@ public class ProfanityFilterUtil {
 
     public static ValidationResult validateContent(String text) {
         if (text == null || text.trim().isEmpty()) {
-            return new ValidationResult(false, "Gönderi içeriği boş olamaz.");
+            return new ValidationResult(false, com.cynorra.tubespot.R.string.val_empty_content);
         }
 
         String trimmed = text.trim();
 
         if (trimmed.length() < 3) {
-            return new ValidationResult(false, "Gönderi en az 3 karakter olmalıdır.");
+            return new ValidationResult(false, com.cynorra.tubespot.R.string.val_min_length);
         }
 
         if (trimmed.length() > 500) {
-            return new ValidationResult(false, "Gönderi 500 karakterden uzun olamaz.");
+            return new ValidationResult(false, com.cynorra.tubespot.R.string.val_max_length);
         }
 
         // Check for character flooding (e.g. "aaaaaaa", "kkkkkkk")
         if (REPEATED_CHARS_PATTERN.matcher(trimmed).find()) {
-            return new ValidationResult(false, "Lütfen harf veya karakter tekrarı içeren spam göndermeyin.");
+            return new ValidationResult(false, com.cynorra.tubespot.R.string.val_char_flooding);
         }
 
         // Check for ALL CAPS shouting (longer than 15 chars)
         if (trimmed.length() >= 15 && trimmed.equals(trimmed.toUpperCase()) && Pattern.compile("[A-ZĞÜŞİÖÇÄÖÜÁÉÍÓÚ]").matcher(trimmed).find()) {
-            return new ValidationResult(false, "Lütfen tamamen büyük harflerle paylaşım yapmayın.");
+            return new ValidationResult(false, com.cynorra.tubespot.R.string.val_all_caps);
         }
 
         // Check for phone number spam
         if (PHONE_PATTERN.matcher(trimmed).find()) {
-            return new ValidationResult(false, "Güvenlik nedeniyle telefon numarası veya iletişim bilgisi paylaşımı yasaktır.");
+            return new ValidationResult(false, com.cynorra.tubespot.R.string.val_phone_number);
         }
 
         // Normalize text: replace leetspeak digits/symbols, clear obfuscation spaces
@@ -117,14 +132,14 @@ public class ProfanityFilterUtil {
         // Check for +18 / Adult content
         for (String adultKeyword : ADULT_KEYWORDS) {
             if (normalized.contains(adultKeyword)) {
-                return new ValidationResult(false, "Gönderiniz +18 veya yetişkin içerik barındırdığı için paylaşılamaz.");
+                return new ValidationResult(false, com.cynorra.tubespot.R.string.val_adult_content);
             }
         }
 
         // Check for Spam / Betting / Telegram links
         for (String spamKeyword : SPAM_KEYWORDS) {
             if (normalized.contains(spamKeyword)) {
-                return new ValidationResult(false, "Gönderiniz reklam veya spam bağlantı içerdiği için paylaşılamaz.");
+                return new ValidationResult(false, com.cynorra.tubespot.R.string.val_spam_link);
             }
         }
 
@@ -132,7 +147,7 @@ public class ProfanityFilterUtil {
         String[] words = normalized.split("\\s+");
         for (String word : words) {
             if (PROFANITY_WORDS.contains(word)) {
-                return new ValidationResult(false, "Lütfen argo veya küfürlü kelimeler kullanmayın.");
+                return new ValidationResult(false, com.cynorra.tubespot.R.string.val_profanity);
             }
         }
 
@@ -140,7 +155,7 @@ public class ProfanityFilterUtil {
         String noSpaceNormalized = normalized.replaceAll("\\s+", "");
         for (String badWord : PROFANITY_WORDS) {
             if (badWord.length() >= 4 && noSpaceNormalized.contains(badWord)) {
-                return new ValidationResult(false, "Lütfen argo veya küfürlü kelimeler kullanmayın.");
+                return new ValidationResult(false, com.cynorra.tubespot.R.string.val_profanity);
             }
         }
 
@@ -155,11 +170,11 @@ public class ProfanityFilterUtil {
                 if (count > maxCount) maxCount = count;
             }
             if (maxCount >= 5 && maxCount > words.length / 2) {
-                return new ValidationResult(false, "Lütfen aynı kelimeleri sürekli tekrar eden spam paylaşımlar yapmayın.");
+                return new ValidationResult(false, com.cynorra.tubespot.R.string.val_word_repeat);
             }
         }
 
-        return new ValidationResult(true, null);
+        return new ValidationResult(true, 0);
     }
 
     private static String normalizeText(String input) {

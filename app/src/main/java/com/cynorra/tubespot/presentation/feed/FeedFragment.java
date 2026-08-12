@@ -160,7 +160,7 @@ public class FeedFragment extends Fragment {
                 ProfanityFilterUtil.ValidationResult validationResult = ProfanityFilterUtil.validateContent(content);
                 if (!validationResult.isValid()) {
                     MotionUtils.shakeError(input);
-                    CustomToastUtil.showWarning(getContext(), validationResult.getErrorMessage());
+                    CustomToastUtil.showWarning(getContext(), validationResult.getLocalizedErrorMessage(getContext()));
                     return;
                 }
                 
