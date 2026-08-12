@@ -28,7 +28,7 @@ public class ConcertViewModel extends ViewModel {
     private final MutableLiveData<String> errorLiveData = new MutableLiveData<>();
 
     // IMPORTANT: Replace with real API Keys
-    private static final String TM_API_KEY = "YOUR_TM_API_KEY";
+    private static final String TM_API_KEY = "RqnRahCKp0wHsit0yWGv9pCWSTgjy8YE";
     private static final String SG_CLIENT_ID = "YOUR_SG_CLIENT_ID";
     
     private TicketmasterApiService tmApiService;
@@ -65,7 +65,10 @@ public class ConcertViewModel extends ViewModel {
     public void loadConcerts(boolean isGlobal, String countryCode) {
         loadingLiveData.setValue(true);
         
-        if (TM_API_KEY.equals("YOUR_TM_API_KEY") || SG_CLIENT_ID.equals("YOUR_SG_CLIENT_ID")) {
+        boolean hasTmKey = !TM_API_KEY.isEmpty() && !"YOUR_TM_API_KEY".equals(TM_API_KEY);
+        boolean hasSgKey = !SG_CLIENT_ID.isEmpty() && !"YOUR_SG_CLIENT_ID".equals(SG_CLIENT_ID);
+
+        if (!hasTmKey && !hasSgKey) {
             loadConcertsFromFirebase();
             return;
         }
@@ -74,12 +77,12 @@ public class ConcertViewModel extends ViewModel {
         String sgCountry = isGlobal ? null : countryCode;
         
         final List<Concert> combinedResults = new ArrayList<>();
+        final int expectedRequests = (hasTmKey ? 1 : 0) + (hasSgKey ? 1 : 0);
         final int[] completedRequests = {0};
-        final boolean[] hasError = {false};
         
         Runnable checkCompletion = () -> {
             completedRequests[0]++;
-            if (completedRequests[0] == 2) {
+            if (completedRequests[0] >= expectedRequests) {
                 if (!combinedResults.isEmpty()) {
                     loadingLiveData.setValue(false);
                     Collections.shuffle(combinedResults);
@@ -91,42 +94,40 @@ public class ConcertViewModel extends ViewModel {
         };
 
         // 1. Ticketmaster İsteği
-        tmApiService.getEvents(TM_API_KEY, "Music", tmCountry, 20, "date,asc").enqueue(new Callback<JsonObject>() {
-            @Override
-            public void onResponse(Call<JsonObject> call, Response<JsonObject> response) {
-                if (response.isSuccessful() && response.body() != null) {
-                    combinedResults.addAll(parseTmEvents(response.body()));
-                } else {
-                    hasError[0] = true;
+        if (hasTmKey) {
+            tmApiService.getEvents(TM_API_KEY, "Music", tmCountry, 20, "date,asc").enqueue(new Callback<JsonObject>() {
+                @Override
+                public void onResponse(Call<JsonObject> call, Response<JsonObject> response) {
+                    if (response.isSuccessful() && response.body() != null) {
+                        combinedResults.addAll(parseTmEvents(response.body()));
+                    }
+                    checkCompletion.run();
                 }
-                checkCompletion.run();
-            }
 
-            @Override
-            public void onFailure(Call<JsonObject> call, Throwable t) {
-                hasError[0] = true;
-                checkCompletion.run();
-            }
-        });
+                @Override
+                public void onFailure(Call<JsonObject> call, Throwable t) {
+                    checkCompletion.run();
+                }
+            });
+        }
 
         // 2. SeatGeek İsteği
-        sgApiService.getEvents(SG_CLIENT_ID, "concert", sgCountry, 20, "datetime_utc.asc").enqueue(new Callback<JsonObject>() {
-            @Override
-            public void onResponse(Call<JsonObject> call, Response<JsonObject> response) {
-                if (response.isSuccessful() && response.body() != null) {
-                    combinedResults.addAll(parseSgEvents(response.body()));
-                } else {
-                    hasError[0] = true;
+        if (hasSgKey) {
+            sgApiService.getEvents(SG_CLIENT_ID, "concert", sgCountry, 20, "datetime_utc.asc").enqueue(new Callback<JsonObject>() {
+                @Override
+                public void onResponse(Call<JsonObject> call, Response<JsonObject> response) {
+                    if (response.isSuccessful() && response.body() != null) {
+                        combinedResults.addAll(parseSgEvents(response.body()));
+                    }
+                    checkCompletion.run();
                 }
-                checkCompletion.run();
-            }
 
-            @Override
-            public void onFailure(Call<JsonObject> call, Throwable t) {
-                hasError[0] = true;
-                checkCompletion.run();
-            }
-        });
+                @Override
+                public void onFailure(Call<JsonObject> call, Throwable t) {
+                    checkCompletion.run();
+                }
+            });
+        }
     }
 
     private List<Concert> parseTmEvents(JsonObject jsonObject) {
