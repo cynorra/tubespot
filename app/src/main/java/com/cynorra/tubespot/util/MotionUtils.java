@@ -110,4 +110,33 @@ public final class MotionUtils {
                 .setInterpolator(new OvershootInterpolator(1.1f))
                 .start();
     }
+
+    /** Shakes a view horizontally to indicate validation failure or profanity filter block. */
+    public static void shakeError(View view) {
+        if (view == null) return;
+        ObjectAnimator animator = ObjectAnimator.ofFloat(view, "translationX", 0f, -25f, 25f, -20f, 20f, -10f, 10f, 0f);
+        animator.setDuration(450L);
+        animator.setInterpolator(new DecelerateInterpolator());
+        animator.start();
+    }
+
+    /** Plays a tactile pop/bounce scale animation on button clicks or like interactions. */
+    public static void bounceSpring(View view) {
+        if (view == null) return;
+        view.setScaleX(0.85f);
+        view.setScaleY(0.85f);
+        view.animate()
+                .scaleX(1.1f)
+                .scaleY(1.1f)
+                .setDuration(160L)
+                .setInterpolator(new DecelerateInterpolator())
+                .withEndAction(() ->
+                        view.animate()
+                                .scaleX(1.0f)
+                                .scaleY(1.0f)
+                                .setDuration(140L)
+                                .setInterpolator(new OvershootInterpolator(1.4f))
+                                .start()
+                ).start();
+    }
 }

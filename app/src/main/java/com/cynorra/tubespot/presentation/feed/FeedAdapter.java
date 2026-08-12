@@ -102,9 +102,7 @@ public class FeedAdapter extends RecyclerView.Adapter<FeedAdapter.PostViewHolder
                         ivLikeHeart.setColorFilter(android.graphics.Color.parseColor("#E1306C"));
                         tvLikeCount.setTextColor(android.graphics.Color.parseColor("#E1306C"));
                         tvLikeCount.setText(likeCount + " Beğeni");
-                        ivLikeHeart.animate().scaleX(1.3f).scaleY(1.3f).setDuration(150).withEndAction(() ->
-                            ivLikeHeart.animate().scaleX(1.0f).scaleY(1.0f).setDuration(150).start()
-                        ).start();
+                        com.cynorra.tubespot.util.MotionUtils.bounceSpring(ivLikeHeart);
                     } else {
                         ivLikeHeart.setColorFilter(android.graphics.Color.parseColor("#B3B3B3"));
                         tvLikeCount.setTextColor(android.graphics.Color.parseColor("#B3B3B3"));
