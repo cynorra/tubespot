@@ -51,7 +51,7 @@ public class ConcertAdapter extends RecyclerView.Adapter<ConcertAdapter.ConcertV
             if (isCheckedIn[0]) {
                 holder.btnCheckIn.setText("Katılıyorum 📍");
                 holder.btnCheckIn.setBackgroundTintList(android.content.res.ColorStateList.valueOf(android.graphics.Color.parseColor("#1DB954")));
-                android.widget.Toast.makeText(v.getContext(), "📍 " + concert.getName() + " konserine check-in yapıldı!", android.widget.Toast.LENGTH_SHORT).show();
+                com.cynorra.tubespot.util.CustomToastUtil.showSuccess(v.getContext(), concert.getName() + " konserine check-in yapıldı!");
             } else {
                 holder.btnCheckIn.setText(R.string.btn_checkin);
                 holder.btnCheckIn.setBackgroundTintList(android.content.res.ColorStateList.valueOf(v.getContext().getColor(R.color.colorPrimary)));

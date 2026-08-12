@@ -19,6 +19,7 @@ import com.cynorra.tubespot.R;
 import com.cynorra.tubespot.data.remote.FirebaseManager;
 import com.cynorra.tubespot.domain.model.Post;
 import com.cynorra.tubespot.presentation.profile.ProfileViewModel;
+import com.cynorra.tubespot.util.CustomToastUtil;
 import com.cynorra.tubespot.util.MotionUtils;
 import com.cynorra.tubespot.util.ProfanityFilterUtil;
 import com.facebook.shimmer.ShimmerFrameLayout;
@@ -159,7 +160,7 @@ public class FeedFragment extends Fragment {
                 ProfanityFilterUtil.ValidationResult validationResult = ProfanityFilterUtil.validateContent(content);
                 if (!validationResult.isValid()) {
                     MotionUtils.shakeError(input);
-                    Toast.makeText(getContext(), validationResult.getErrorMessage(), Toast.LENGTH_LONG).show();
+                    CustomToastUtil.showWarning(getContext(), validationResult.getErrorMessage());
                     return;
                 }
                 
