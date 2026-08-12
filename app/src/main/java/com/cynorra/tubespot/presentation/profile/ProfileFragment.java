@@ -28,6 +28,7 @@ import com.bumptech.glide.Glide;
 import com.cynorra.tubespot.AuthActivity;
 import com.cynorra.tubespot.PrivacyPolicyActivity;
 import com.cynorra.tubespot.R;
+import com.cynorra.tubespot.domain.model.User;
 import com.cynorra.tubespot.data.local.TokenStore;
 import com.cynorra.tubespot.data.remote.FirebaseManager;
 import com.cynorra.tubespot.util.MotionUtils;
@@ -66,6 +67,19 @@ public class ProfileFragment extends Fragment {
         Button btnEditTikTok = view.findViewById(R.id.btnEditTikTok);
         TextView btnThemeSetting = view.findViewById(R.id.btnThemeSetting);
         TextView btnLanguageSetting = view.findViewById(R.id.btnLanguageSetting);
+        View btnShareInstagramStory = view.findViewById(R.id.btnShareInstagramStory);
+
+        if (btnShareInstagramStory != null) {
+            MotionUtils.attachPressScale(btnShareInstagramStory);
+            btnShareInstagramStory.setOnClickListener(v -> {
+                User currentUser = viewModel.getUserLiveData().getValue();
+                if (currentUser != null) {
+                    com.cynorra.tubespot.util.InstagramStoryShareUtil.shareUserCardToInstagramStory(getContext(), currentUser);
+                } else {
+                    Toast.makeText(getContext(), "Profil bilgileri yükleniyor...", Toast.LENGTH_SHORT).show();
+                }
+            });
+        }
 
         rvTopArtists.setLayoutManager(new LinearLayoutManager(getContext(), RecyclerView.HORIZONTAL, false));
         rvTopArtists.setAdapter(topArtistsAdapter);
