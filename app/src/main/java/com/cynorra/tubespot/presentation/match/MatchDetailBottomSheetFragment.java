@@ -105,7 +105,7 @@ public class MatchDetailBottomSheetFragment extends BottomSheetDialogFragment {
 
         btnShareMatchStory.setOnClickListener(v -> {
             dismiss();
-            InstagramStoryShareUtil.shareUserCardToInstagramStory(getContext(), otherUser);
+            InstagramStoryShareUtil.shareUserCardToInstagramStory(requireContext(), otherUser);
         });
     }
 }
