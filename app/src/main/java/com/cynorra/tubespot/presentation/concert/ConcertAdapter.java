@@ -34,13 +34,29 @@ public class ConcertAdapter extends RecyclerView.Adapter<ConcertAdapter.ConcertV
     public void onBindViewHolder(@NonNull ConcertViewHolder holder, int position) {
         Concert concert = concerts.get(position);
         holder.tvConcertName.setText(concert.getName());
-        holder.tvConcertDetails.setText(concert.getArtistName() + " • " + concert.getDate() + "\n" + concert.getVenue());
+        
+        String details = (concert.getArtistName() != null && !concert.getArtistName().isEmpty() ? concert.getArtistName() + " • " : "")
+                + concert.getDate() + (concert.getVenue() != null && !concert.getVenue().isEmpty() ? "\n" + concert.getVenue() : "");
+        holder.tvConcertDetails.setText(details);
 
         if (concert.getImageUrl() != null && !concert.getImageUrl().isEmpty()) {
             Glide.with(holder.itemView.getContext())
                     .load(concert.getImageUrl())
                     .into(holder.ivConcertImage);
         }
+
+        final boolean[] isCheckedIn = {false};
+        holder.btnCheckIn.setOnClickListener(v -> {
+            isCheckedIn[0] = !isCheckedIn[0];
+            if (isCheckedIn[0]) {
+                holder.btnCheckIn.setText("Katılıyorum 📍");
+                holder.btnCheckIn.setBackgroundTintList(android.content.res.ColorStateList.valueOf(android.graphics.Color.parseColor("#1DB954")));
+                android.widget.Toast.makeText(v.getContext(), "📍 " + concert.getName() + " konserine check-in yapıldı!", android.widget.Toast.LENGTH_SHORT).show();
+            } else {
+                holder.btnCheckIn.setText(R.string.btn_checkin);
+                holder.btnCheckIn.setBackgroundTintList(android.content.res.ColorStateList.valueOf(v.getContext().getColor(R.color.colorPrimary)));
+            }
+        });
     }
 
     @Override
@@ -61,7 +77,7 @@ public class ConcertAdapter extends RecyclerView.Adapter<ConcertAdapter.ConcertV
             tvConcertDetails = itemView.findViewById(R.id.tvConcertDetails);
             btnCheckIn = itemView.findViewById(R.id.btnCheckIn);
             MotionUtils.attachPressScale(itemView);
-            MotionUtils.attachPressScale(btnCheckIn);
+            if (btnCheckIn != null) MotionUtils.attachPressScale(btnCheckIn);
         }
     }
 }
