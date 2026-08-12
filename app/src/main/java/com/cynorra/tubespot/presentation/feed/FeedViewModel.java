@@ -43,58 +43,47 @@ public class FeedViewModel extends ViewModel {
         // we can fetch recent posts and filter on client, or do two queries and merge them.
         // For simplicity and considering limits, we will do two queries and merge, then sort by timestamp.
         
+        // Query posts without requiring complex multi-field composite indexes on Firestore.
         db.collection("posts")
-            .whereEqualTo("countryCode", userCountryCode)
             .orderBy("timestamp", Query.Direction.DESCENDING)
-            .limit(50)
+            .limit(100)
             .get()
-            .addOnSuccessListener(localSnaps -> {
+            .addOnSuccessListener(queryDocumentSnapshots -> {
+                List<Post> mergedPosts = new ArrayList<>();
+                for (DocumentSnapshot doc : queryDocumentSnapshots) {
+                    Post p = doc.toObject(Post.class);
+                    if (p != null) {
+                        p.setId(doc.getId());
+                        // Include if admin OR if countryCode matches or is empty
+                        if (p.isAdmin() || userCountryCode == null || userCountryCode.isEmpty() || userCountryCode.equalsIgnoreCase(p.getCountryCode())) {
+                            mergedPosts.add(p);
+                        }
+                    }
+                }
+                loadingLiveData.setValue(false);
+                postsLiveData.setValue(mergedPosts);
+            })
+            .addOnFailureListener(e -> {
+                // Fallback query in case timestamp ordering fails before any posts with timestamps are created
                 db.collection("posts")
-                    .whereEqualTo("admin", true)
-                    .orderBy("timestamp", Query.Direction.DESCENDING)
-                    .limit(20)
+                    .limit(50)
                     .get()
-                    .addOnSuccessListener(adminSnaps -> {
+                    .addOnSuccessListener(queryDocumentSnapshots -> {
                         List<Post> mergedPosts = new ArrayList<>();
-                        List<String> seenIds = new ArrayList<>();
-                        
-                        for (DocumentSnapshot doc : adminSnaps) {
+                        for (DocumentSnapshot doc : queryDocumentSnapshots) {
                             Post p = doc.toObject(Post.class);
                             if (p != null) {
                                 p.setId(doc.getId());
                                 mergedPosts.add(p);
-                                seenIds.add(p.getId());
                             }
                         }
-                        
-                        for (DocumentSnapshot doc : localSnaps) {
-                            if (!seenIds.contains(doc.getId())) {
-                                Post p = doc.toObject(Post.class);
-                                if (p != null) {
-                                    p.setId(doc.getId());
-                                    mergedPosts.add(p);
-                                }
-                            }
-                        }
-                        
-                        // Sort merged by timestamp descending
-                        mergedPosts.sort((p1, p2) -> {
-                            if (p1.getTimestamp() == null) return 1;
-                            if (p2.getTimestamp() == null) return -1;
-                            return p2.getTimestamp().compareTo(p1.getTimestamp());
-                        });
-                        
                         loadingLiveData.setValue(false);
                         postsLiveData.setValue(mergedPosts);
                     })
-                    .addOnFailureListener(e -> {
+                    .addOnFailureListener(err -> {
                         loadingLiveData.setValue(false);
-                        errorLiveData.setValue(e.getMessage());
+                        errorLiveData.setValue(err.getMessage());
                     });
-            })
-            .addOnFailureListener(e -> {
-                loadingLiveData.setValue(false);
-                errorLiveData.setValue(e.getMessage());
             });
     }
 
