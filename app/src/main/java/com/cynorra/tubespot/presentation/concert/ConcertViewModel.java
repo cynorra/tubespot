@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel;
 
 import com.cynorra.tubespot.data.remote.SeatGeekApiService;
 import com.cynorra.tubespot.data.remote.TicketmasterApiService;
+import com.cynorra.tubespot.data.repository.FirebaseRepository;
 import com.cynorra.tubespot.domain.model.Concert;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -32,8 +33,10 @@ public class ConcertViewModel extends ViewModel {
     
     private TicketmasterApiService tmApiService;
     private SeatGeekApiService sgApiService;
+    private FirebaseRepository firebaseRepository;
 
     public ConcertViewModel() {
+        firebaseRepository = new FirebaseRepository();
         Retrofit tmRetrofit = new Retrofit.Builder()
                 .baseUrl("https://app.ticketmaster.com/")
                 .addConverterFactory(GsonConverterFactory.create())
@@ -63,8 +66,7 @@ public class ConcertViewModel extends ViewModel {
         loadingLiveData.setValue(true);
         
         if (TM_API_KEY.equals("YOUR_TM_API_KEY") || SG_CLIENT_ID.equals("YOUR_SG_CLIENT_ID")) {
-            loadingLiveData.setValue(false);
-            errorLiveData.setValue("Ticketmaster ve SeatGeek API Anahtarları Eksik!");
+            loadConcertsFromFirebase();
             return;
         }
 
@@ -78,12 +80,12 @@ public class ConcertViewModel extends ViewModel {
         Runnable checkCompletion = () -> {
             completedRequests[0]++;
             if (completedRequests[0] == 2) {
-                loadingLiveData.setValue(false);
-                if (!hasError[0] || !combinedResults.isEmpty()) {
-                    Collections.shuffle(combinedResults); // Karışık listeleme
+                if (!combinedResults.isEmpty()) {
+                    loadingLiveData.setValue(false);
+                    Collections.shuffle(combinedResults);
                     concertsLiveData.setValue(combinedResults);
                 } else {
-                    errorLiveData.setValue("Konserler yüklenirken bir hata oluştu.");
+                    loadConcertsFromFirebase();
                 }
             }
         };
@@ -212,5 +214,18 @@ public class ConcertViewModel extends ViewModel {
             e.printStackTrace();
         }
         return list;
+    }
+
+    private void loadConcertsFromFirebase() {
+        firebaseRepository.fetchConcerts(
+            concerts -> {
+                loadingLiveData.setValue(false);
+                concertsLiveData.setValue(concerts);
+            },
+            e -> {
+                loadingLiveData.setValue(false);
+                errorLiveData.setValue("Konserler yüklenirken bir hata oluştu.");
+            }
+        );
     }
 }

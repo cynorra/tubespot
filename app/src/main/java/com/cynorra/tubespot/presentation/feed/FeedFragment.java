@@ -22,6 +22,8 @@ import com.cynorra.tubespot.presentation.profile.ProfileViewModel;
 import com.cynorra.tubespot.util.MotionUtils;
 import com.cynorra.tubespot.util.ProfanityFilterUtil;
 import com.facebook.shimmer.ShimmerFrameLayout;
+import com.google.android.gms.ads.AdRequest;
+import com.google.android.gms.ads.AdView;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import java.util.Locale;
 
@@ -117,6 +119,12 @@ public class FeedFragment extends Fragment {
         FloatingActionButton fabAddPost = view.findViewById(R.id.fabAddPost);
         if (fabAddPost != null) {
             fabAddPost.setOnClickListener(v -> showCreatePostDialog());
+        }
+
+        AdView adViewFeed = view.findViewById(R.id.adViewFeed);
+        if (adViewFeed != null) {
+            AdRequest adRequest = new AdRequest.Builder().build();
+            adViewFeed.loadAd(adRequest);
         }
 
         loadFeed();
