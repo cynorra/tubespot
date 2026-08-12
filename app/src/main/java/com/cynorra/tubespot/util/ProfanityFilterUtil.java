@@ -25,32 +25,56 @@ public class ProfanityFilterUtil {
         }
     }
 
-    // 1. Swear / Profanity / Slang Words (TR & EN)
+    // 1. Multi-Lingual Profanity, Swear & Slang Dictionary (TR, EN, DE, ES, FR, IT, RU, PT)
     private static final Set<String> PROFANITY_WORDS = new HashSet<>(Arrays.asList(
+            // Turkish (TR)
             "amk", "aq", "sg", "sik", "sikerim", "sikim", "sikti", "siktir", "sikiş", "oç", "oc", "pic", "piç",
             "ibne", "orospu", "orospucocugu", "yarrak", "yarak", "göt", "got", "götten", "puşt", "kancık",
-            "yarram", "amcık", "amcik", "dalyarak", "kahpe", "yavşak", "yavsak", "taşak", "tasak", "fuck",
-            "fucker", "fucking", "bitch", "shit", "asshole", "cunt", "bastard", "dick", "pussy", "nigger", "slut"
+            "yarram", "amcık", "amcik", "dalyarak", "kahpe", "yavşak", "yavsak", "taşak", "tasak", "sikko",
+
+            // English (EN)
+            "fuck", "fucker", "fucking", "bitch", "shit", "asshole", "cunt", "bastard", "dick", "pussy",
+            "nigger", "slut", "whore", "prick", "motherfucker", "wanker", "twat", "cock", "fag", "faggot",
+
+            // German (DE)
+            "scheisse", "scheisse", "arschloch", "hurensohn", "fotze", "wichser", "miststueck", "schlampe", "drecksack",
+
+            // Spanish (ES)
+            "mierda", "puto", "puta", "cabron", "pendejo", "maricon", "gilipollas", "chinga", "chingada", "joder",
+
+            // French (FR)
+            "merde", "putain", "salope", "encule", "connard", "conne", "filsdepute", "baiser",
+
+            // Italian (IT)
+            "stronzo", "stronzetto", "cazzo", "puttana", "minchia", "vaffanculo", "coglione",
+
+            // Russian (RU transliterated)
+            "blyat", "blyad", "suka", "pizdec", "khuy", "ebal", "pidor", "mudak",
+
+            // Portuguese (PT)
+            "porra", "caralho", "foda", "arrombado", "corno"
     ));
 
-    // 2. +18 / Adult / Explicit Content Keywords
+    // 2. Multi-Lingual +18 / Adult / Explicit Content Keywords
     private static final Set<String> ADULT_KEYWORDS = new HashSet<>(Arrays.asList(
             "+18", "escort", "eskort", "porno", "porn", "sex", "seks", "nude", "onlyfans", "nsfw",
             "sekstalebi", "anal", "oral", "swinger", "skort", "vipescort", "jigolo", "grupseks",
-            "t.me/+18", "t.me/escort", "wa.me/+18", "sexparti", "sexstory", "cinsellik"
+            "t.me/+18", "t.me/escort", "wa.me/+18", "sexparti", "sexstory", "cinsellik", "erotic",
+            "erotik", "hentai", "camgirl", "sugardaddy", "sugardaddy", "striptease", "webcam18"
     ));
 
-    // 3. Gambling / Spam URLs / Telegram & WhatsApp Invites
+    // 3. Multi-Lingual Gambling / Spam URLs / Telegram & WhatsApp & Crypto Invites
     private static final Set<String> SPAM_KEYWORDS = new HashSet<>(Arrays.asList(
-            "t.me/", "wa.me/", "chat.whatsapp.com", "bit.ly/", "tinyurl.com/", "goo.gl/",
-            "bahis", "bet90", "bets10", "casino", "slot", "denemebonusu", "sweetbonanza", "bwin",
-            "parakazan", "kriptokazan", "t.me/joinchat"
+            "t.me/", "wa.me/", "chat.whatsapp.com", "bit.ly/", "tinyurl.com/", "goo.gl/", "discord.gg/",
+            "telegram.me/", "bahis", "bet90", "bets10", "casino", "slot", "denemebonusu", "sweetbonanza",
+            "bwin", "bet365", "parakazan", "kriptokazan", "t.me/joinchat", "crypto", "bitcoin", "airdrop",
+            "invest", "earnmoney", "fastmoney", "betting"
     ));
 
-    // Pattern for phone numbers (e.g., 05xx xxx xx xx, +90 5xx ...)
-    private static final Pattern PHONE_PATTERN = Pattern.compile("(?:\\+?90|0)?\\s*5\\d{2}\\s*\\d{3}\\s*\\d{2}\\s*\\d{2}");
+    // Multi-national phone number pattern (matches TR 05xx, +90, +1, +44, +49, +33, +34, +7 etc.)
+    private static final Pattern PHONE_PATTERN = Pattern.compile("(?:\\+?\\d{1,3}[-.\\s]?)?\\(?\\d{3}\\)?[-.\\s]?\\d{3}[-.\\s]?\\d{4,6}");
 
-    // Pattern for 4 or more repeating identical characters (e.g., "aaaaaa", "kkkkkk")
+    // Character repetition pattern for flooding (e.g. "aaaaaa", "kkkkkk")
     private static final Pattern REPEATED_CHARS_PATTERN = Pattern.compile("(.)\\1{4,}");
 
     public static boolean containsProfanity(String text) {
@@ -78,13 +102,13 @@ public class ProfanityFilterUtil {
         }
 
         // Check for ALL CAPS shouting (longer than 15 chars)
-        if (trimmed.length() >= 15 && trimmed.equals(trimmed.toUpperCase()) && Pattern.compile("[A-ZĞÜŞİÖÇ]").matcher(trimmed).find()) {
+        if (trimmed.length() >= 15 && trimmed.equals(trimmed.toUpperCase()) && Pattern.compile("[A-ZĞÜŞİÖÇÄÖÜÁÉÍÓÚ]").matcher(trimmed).find()) {
             return new ValidationResult(false, "Lütfen tamamen büyük harflerle paylaşım yapmayın.");
         }
 
         // Check for phone number spam
         if (PHONE_PATTERN.matcher(trimmed).find()) {
-            return new ValidationResult(false, "Güvenlik nedeniyle telefon numarası paylaşımı yasaktır.");
+            return new ValidationResult(false, "Güvenlik nedeniyle telefon numarası veya iletişim bilgisi paylaşımı yasaktır.");
         }
 
         // Normalize text: replace leetspeak digits/symbols, clear obfuscation spaces
@@ -152,13 +176,20 @@ public class ProfanityFilterUtil {
              .replace('7', 't')
              .replace('v', 'u');
 
-        // Turkish character normalization for matching
+        // Multi-lingual character normalization for matching
         s = s.replace('ı', 'i')
              .replace('ğ', 'g')
              .replace('ü', 'u')
              .replace('ş', 's')
              .replace('ö', 'o')
-             .replace('ç', 'c');
+             .replace('ç', 'c')
+             .replace('ä', 'a')
+             .replace('ß', 's')
+             .replace('é', 'e')
+             .replace('è', 'e')
+             .replace('à', 'a')
+             .replace('á', 'a')
+             .replace('ñ', 'n');
 
         // Remove non-alphanumeric chars except space and slash (for url pattern)
         s = s.replaceAll("[^a-z0-9\\s/.]", "");
