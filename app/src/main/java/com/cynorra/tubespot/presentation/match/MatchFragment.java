@@ -62,8 +62,16 @@ public class MatchFragment extends Fragment {
         adapter = new MatchAdapter();
 
         rvMatch = view.findViewById(R.id.rvMatches);
-        if(rvMatch != null) {
-            rvMatch.setLayoutManager(new LinearLayoutManager(getContext()));
+        if (rvMatch != null) {
+            int spanCount = getResources().getInteger(R.integer.grid_span_count);
+            androidx.recyclerview.widget.GridLayoutManager glm = new androidx.recyclerview.widget.GridLayoutManager(getContext(), spanCount);
+            glm.setSpanSizeLookup(new androidx.recyclerview.widget.GridLayoutManager.SpanSizeLookup() {
+                @Override
+                public int getSpanSize(int position) {
+                    return adapter.getItemViewType(position) == MatchAdapter.VIEW_TYPE_HEADER ? spanCount : 1;
+                }
+            });
+            rvMatch.setLayoutManager(glm);
             rvMatch.setAdapter(adapter);
         }
 

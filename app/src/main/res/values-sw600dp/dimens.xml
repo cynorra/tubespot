@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Screen paddings & margins for 7-8 inch tablets and foldables -->
+    <dimen name="screen_margin_horizontal">24dp</dimen>
+    <dimen name="screen_margin_vertical">12dp</dimen>
+    <dimen name="card_corner_radius">24dp</dimen>
+    <dimen name="card_elevation">8dp</dimen>
+    <dimen name="avatar_size_large">88dp</dimen>
+    <dimen name="avatar_size_medium">64dp</dimen>
+    <dimen name="avatar_size_small">48dp</dimen>
+    <dimen name="header_title_size">32sp</dimen>
+    <dimen name="card_title_size">20sp</dimen>
+    <dimen name="content_padding_bottom">96dp</dimen>
+</resources>

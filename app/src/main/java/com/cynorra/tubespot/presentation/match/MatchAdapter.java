@@ -17,8 +17,8 @@ import java.util.List;
 
 public class MatchAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
-    private static final int VIEW_TYPE_HEADER = 0;
-    private static final int VIEW_TYPE_MATCH = 1;
+    public static final int VIEW_TYPE_HEADER = 0;
+    public static final int VIEW_TYPE_MATCH = 1;
 
     private List<MatchListItem> items = new ArrayList<>();
     private OnMatchClickListener listener;

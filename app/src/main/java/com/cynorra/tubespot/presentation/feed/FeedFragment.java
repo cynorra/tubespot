@@ -60,7 +60,8 @@ public class FeedFragment extends Fragment {
 
         RecyclerView rvFeed = view.findViewById(R.id.rvFeed);
         if (rvFeed != null) {
-            rvFeed.setLayoutManager(new LinearLayoutManager(getContext()));
+            int spanCount = getResources().getInteger(R.integer.grid_span_count);
+            rvFeed.setLayoutManager(new androidx.recyclerview.widget.GridLayoutManager(getContext(), spanCount));
             rvFeed.setAdapter(adapter);
         }
 
