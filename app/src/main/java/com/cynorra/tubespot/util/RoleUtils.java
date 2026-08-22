@@ -7,7 +7,7 @@ public class RoleUtils {
     public static String getLocalizedRole(Context context, String rawRole) {
         if (rawRole == null || rawRole.isEmpty()) return context.getString(R.string.role_listener);
         
-        switch (rawRole.toLowerCase()) {
+        switch (rawRole.toLowerCase(java.util.Locale.ROOT)) {
             case "listener":
                 return context.getString(R.string.role_listener);
             case "musician":

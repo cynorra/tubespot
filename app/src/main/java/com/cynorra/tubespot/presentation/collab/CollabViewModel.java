@@ -61,7 +61,7 @@ public class CollabViewModel extends ViewModel {
 
         List<User> filtered = new ArrayList<>();
         for (User user : allCollabs) {
-            if (user.getInstrument() != null && user.getInstrument().toLowerCase().contains(selectedInstrument.toLowerCase())) {
+            if (user.getInstrument() != null && user.getInstrument().toLowerCase(java.util.Locale.ROOT).contains(selectedInstrument.toLowerCase(java.util.Locale.ROOT))) {
                 filtered.add(user);
             }
         }

@@ -162,7 +162,7 @@ public class InstagramStoryShareUtil {
         textPaint.setColor(Color.WHITE);
         textPaint.setTextSize(76);
         textPaint.setFakeBoldText(true);
-        String initial = user.getName() != null && !user.getName().isEmpty() ? user.getName().substring(0, 1).toUpperCase() : "T";
+        String initial = user.getName() != null && !user.getName().isEmpty() ? user.getName().substring(0, 1).toUpperCase(java.util.Locale.getDefault()) : "T";
         canvas.drawText(initial, width / 2f, 676, textPaint);
 
         // User Display Name

@@ -117,7 +117,7 @@ public class ProfanityFilterUtil {
         }
 
         // Check for ALL CAPS shouting (longer than 15 chars)
-        if (trimmed.length() >= 15 && trimmed.equals(trimmed.toUpperCase()) && Pattern.compile("[A-ZĞÜŞİÖÇÄÖÜÁÉÍÓÚ]").matcher(trimmed).find()) {
+        if (trimmed.length() >= 15 && trimmed.equals(trimmed.toUpperCase(java.util.Locale.getDefault())) && Pattern.compile("[A-ZĞÜŞİÖÇÄÖÜÁÉÍÓÚ]").matcher(trimmed).find()) {
             return new ValidationResult(false, com.cynorra.tubespot.R.string.val_all_caps);
         }
 
@@ -179,7 +179,7 @@ public class ProfanityFilterUtil {
 
     private static String normalizeText(String input) {
         if (input == null) return "";
-        String s = input.toLowerCase();
+        String s = input.toLowerCase(java.util.Locale.getDefault());
 
         // Leetspeak replacements
         s = s.replace('@', 'a')
