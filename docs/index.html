@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TubeSpot - Gizlilik Politikası / Privacy Policy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0B0E14;
+            --card-bg: rgba(22, 27, 38, 0.7);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --accent-green: #1DB954;
+            --accent-green-hover: #1ed760;
+            --accent-glow: rgba(29, 185, 84, 0.15);
+            --text-primary: #F3F4F6;
+            --text-secondary: #9CA3AF;
+            --text-muted: #6B7280;
+            --badge-bg: rgba(29, 185, 84, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.7;
+            padding: 0;
+            margin: 0;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(29, 185, 84, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(29, 185, 84, 0.05) 0%, transparent 40%);
+            background-attachment: fixed;
+        }
+
+        .header {
+            background: rgba(11, 14, 20, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--card-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 16px 24px;
+        }
+
+        .header-content {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .brand-logo {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #1DB954, #1aa34a);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+            font-weight: 800;
+            font-size: 20px;
+            box-shadow: 0 4px 12px var(--accent-glow);
+        }
+
+        .brand-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #FFF;
+            letter-spacing: -0.5px;
+        }
+
+        .lang-switch {
+            display: flex;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--card-border);
+            border-radius: 30px;
+            padding: 4px;
+            gap: 4px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn.active {
+            background: var(--accent-green);
+            color: #000;
+            box-shadow: 0 2px 8px var(--accent-glow);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 24px 80px;
+        }
+
+        .policy-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(8px);
+        }
+
+        .doc-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+            align-items: center;
+        }
+
+        .badge {
+            background: var(--badge-bg);
+            color: var(--accent-green);
+            border: 1px solid rgba(29, 185, 84, 0.3);
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .last-updated {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 800;
+            color: #FFF;
+            margin-bottom: 12px;
+            letter-spacing: -0.8px;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 15px;
+            margin-bottom: 36px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        section {
+            margin-bottom: 36px;
+        }
+
+        h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--accent-green);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 20px;
+            background: var(--accent-green);
+            border-radius: 2px;
+        }
+
+        h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #FFF;
+            margin: 18px 0 8px;
+        }
+
+        p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            margin-bottom: 14px;
+        }
+
+        ul, ol {
+            margin-bottom: 16px;
+            padding-left: 20px;
+            color: var(--text-secondary);
+        }
+
+        li {
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        li strong {
+            color: var(--text-primary);
+        }
+
+        a {
+            color: var(--accent-green);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        a:hover {
+            color: var(--accent-green-hover);
+            text-decoration: underline;
+        }
+
+        .highlight-box {
+            background: rgba(29, 185, 84, 0.06);
+            border-left: 4px solid var(--accent-green);
+            padding: 16px 20px;
+            border-radius: 0 12px 12px 0;
+            margin: 20px 0;
+        }
+
+        .highlight-box p {
+            margin-bottom: 0;
+            color: var(--text-primary);
+            font-size: 14px;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th, td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        th {
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        td {
+            color: var(--text-secondary);
+        }
+
+        .contact-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 24px;
+            margin-top: 24px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .lang-content {
+            display: none;
+        }
+
+        .lang-content.active {
+            display: block;
+        }
+
+        @media (max-width: 640px) {
+            .policy-card {
+                padding: 24px 18px;
+                border-radius: 16px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            h2 {
+                font-size: 18px;
+            }
+
+            .header {
+                padding: 12px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-content">
+            <a href="#" class="brand">
+                <div class="brand-logo">T</div>
+                <span class="brand-name">TubeSpot</span>
+            </a>
+            <div class="lang-switch">
+                <button class="lang-btn active" onclick="switchLang('tr')">Türkçe</button>
+                <button class="lang-btn" onclick="switchLang('en')">English</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="policy-card">
+            <div class="doc-meta">
+                <span class="badge">Google Play & Spotify Policy Compliant</span>
+                <span class="last-updated">Son Güncelleme / Last Updated: 23 Ağustos 2026</span>
+            </div>
+
+            <!-- ======================================================= -->
+            <!-- TÜRKÇE GİZLİLİK POLITIKASI -->
+            <!-- ======================================================= -->
+            <div id="content-tr" class="lang-content active">
+                <h1>Gizlilik Politikası</h1>
+                <p class="subtitle">Bu Gizlilik Politikası, Cynorra ("Şirket", "Biz") tarafından geliştirilen <strong>TubeSpot</strong> mobil uygulamasını (Package Name: <code>com.cynorra.tubespot</code>) kullandığınızda kişisel verilerinizin nasıl toplandığını, kullanıldığını, saklandığını ve korunduğunu açıklamaktadır.</p>
+
+                <div class="highlight-box">
+                    <p><strong>Özet:</strong> TubeSpot, müzik zevkinize göre diğer kullanıcılarla eşleşmenizi ve etkileşim kurmanızı sağlar. Verilerinizi asla 3. taraflara satmayız. Google Play Politikaları, KVKK ve Spotify Geliştirici Koşullarına tam uyum sağlıyoruz.</p>
+                </div>
+
+                <section>
+                    <h2>1. Toplanan Veriler ve Kaynakları</h2>
+                    <p>Uygulamamızı kullanırken aşağıdaki veri türleri işlenebilir:</p>
+
+                    <h3>A. Hesabınız ve Profil Bilgileriniz (Spotify İle Giriş)</h3>
+                    <ul>
+                        <li><strong>Spotify Profil Verileri:</strong> Spotify OAuth 2.0 kimlik doğrulaması aracılığıyla; Spotify Kullanıcı Kimliğiniz (User ID), Görünen Adınız (Display Name), Profil Fotoğrafınız ve İzin Verilen E-posta Adresiniz.</li>
+                        <li><strong>Müzik ve Dinleme İstatistikleri:</strong> En çok dinlediğiniz sanatçılar (Top Artists), en çok dinlediğiniz parçalar (Top Tracks) ve o anda dinlediğiniz şarkı bilgisi (Spotify Web API aracılığıyla).</li>
+                    </ul>
+
+                    <h3>B. Uygulama İçi Kullanım ve İçerik Verileri</h3>
+                    <ul>
+                        <li><strong>Kullanıcı İçeriği:</strong> Profil biyografiniz, eşleşme tercihleriniz, uygulama içi gönderdiğiniz mesajlar ve kaydedilen favori parçalar (Google Firebase Firestore üzerinde saklanır).</li>
+                        <li><strong>Cihaz ve Bağlantı Verileri:</strong> IP adresi, cihaz modeli, işletim sistemi sürümü, uygulama sürümü ve ağ durumu (Google Firebase Analytics / Crashlytics).</li>
+                    </ul>
+
+                    <h3>C. Reklam ve Bildirim Kimlikleri</h3>
+                    <ul>
+                        <li><strong>Reklam Kimliği (AD_ID):</strong> Google AdMob ve Google UMP (User Messaging Platform) aracılığıyla kişiselleştirilmiş veya kişiselleştirilmemiş reklam gösterimi sunabilmek için kullanılan Google Reklam Kimliği (Advertising ID).</li>
+                        <li><strong>Bildirim Jetonu (FCM Token):</strong> Eşleşme, yeni mesaj ve anlık bildirimleri iletebilmek amacıyla Firebase Cloud Messaging jetonu.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>2. Verilerin İşlenme Amaçları</h2>
+                    <p>Toplanan kişisel verileriniz yalnızca aşağıdaki amaçlarla işlenir:</p>
+                    <ol>
+                        <li><strong>Uygulama İşlevselliğini Sağlamak:</strong> Müzik zevki uyum skorunu hesaplamak, kullanıcı profillerini oluşturmak ve uygulama içi mesajlaşmayı çalıştırmak.</li>
+                        <li><strong>Hesap Güvenliği:</strong> Kullanıcı kimliğini doğrulamak ve yetkisiz erişimleri engellemek.</li>
+                        <li><strong>Bildirim Gönderimi:</strong> Kullanıcı etkileşimleri ve eşleşmeler hakkında anlık bildirimler (Push Notifications) sunmak.</li>
+                        <li><strong>Uygulama Analizi ve Geliştirme:</strong> Hataları gidermek, performansı artırmak ve kullanıcı deneyimini iyileştirmek.</li>
+                        <li><strong>Reklam Sunumu:</strong> Google AdMob politikalarına uygun olarak reklam göstermek. (KVKK/GDPR kapsamında açık rıza sunulmaktadır).</li>
+                    </ol>
+                </section>
+
+                <section>
+                    <h2>3. Üçüncü Taraf Servisler ve SDK Entegrasyonları</h2>
+                    <p>TubeSpot, güvenli ve kesintisiz hizmet sunmak amacıyla dünyaca kabul görmüş 3. taraf altyapılardan faydalanmaktadır. Bu sağlayıcıların kendi gizlilik politikaları geçerlidir:</p>
+                    
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Servis / SDK</th>
+                                    <th>Kullanım Amacı</th>
+                                    <th>Gizlilik Politikası</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Spotify Web API</strong></td>
+                                    <td>Müzik zevki verileri ve OAuth Girişi</td>
+                                    <td><a href="https://www.spotify.com/legal/privacy-policy/" target="_blank" rel="noopener">Spotify Gizlilik Politikası</a></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Google Firebase</strong></td>
+                                    <td>Kimlik Doğrulama, Veritabanı (Firestore), Bildirimler (FCM), Analiz</td>
+                                    <td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Google AdMob & UMP</strong></td>
+                                    <td>Reklam Gösterimi & Rıza Yönetimi (GDPR/CCPA)</td>
+                                    <td><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google Ad Policy</a></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>4. Spotify Geliştirici Şartları Uyum Beyanı</h2>
+                    <p>TubeSpot, Spotify AB'nin açık API servislerini (Spotify Web API) kullanmaktadır. Ancak TubeSpot, Spotify AB tarafından doğrudan geliştirilmemiş, desteklenmemiş veya onaylanmamıştır.</p>
+                    <div class="highlight-box">
+                        <p><strong>Spotify Erişimi İptal Etme:</strong> İstediğiniz zaman Spotify hesabınız üzerinden TubeSpot erişim yetkisini kaldırabilirsiniz. Bunun için <a href="https://www.spotify.com/account/apps/" target="_blank" rel="noopener">Spotify Uygulama Ayarları</a> sayfasına giderek "Erişimi Kaldır" seçeneğini kullanabilirsiniz.</p>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>5. Hesap ve Veri Silme Politikası (Google Play Şartı)</h2>
+                    <p>Google Play Hesap Silme Politikasına uygun olarak, verilerinizi ve hesabınızı silme konusunda tam kontrol hakkına sahipsiniz.</p>
+
+                    <h3>A. Uygulama İçi Silme</h3>
+                    <p>Uygulama içerisinden <strong>Profil -> Ayarlar -> Hesabımı Sil</strong> adımlarını takip ederek hesabınızı ve buna bağlı verilerinizi anında silebilirsiniz.</p>
+
+                    <h3>B. Web / E-posta Üzerinden Silme Talebi</h3>
+                    <p>Uygulamayı kaldırmış olsanız bile verilerinizin silinmesini talep edebilirsiniz. Bunun için <a href="mailto:eren.gp54@gmail.com?subject=TubeSpot%20Veri%20Silme%20Talebi">eren.gp54@gmail.com</a> adresine <strong>"TubeSpot Veri Silme Talebi"</strong> konulu bir e-posta göndermeniz yeterlidir. Talebiniz en geç <strong>30 gün</strong> içerisinde işleme alınır ve tüm kişisel verileriniz (profil, mesajlar, Spotify jetonları) kalıcı olarak veritabanlarımızdan silinir.</p>
+                </section>
+
+                <section>
+                    <h2>6. Çocukların Gizliliği (COPPA / GDPR)</h2>
+                    <p>TubeSpot uygulaması 13 yaşın altındaki (veya ilgili ülke mevzuatına göre 16 yaşın altındaki) çocuklara yönelik değildir. 13 yaşından küçük kişilerden bilerek kişisel veri toplamıyoruz. Eğer 13 yaşından küçük bir çocuğun bize kişisel veri sağladığını fark edersek, bu verileri derhal sunucularımızdan sileriz.</p>
+                </section>
+
+                <section>
+                    <h2>7. Veri Güvenliği ve Saklama Süreleri</h2>
+                    <p>Verileriniz, endüstri standardı HTTPS/TLS şifreleme protokolleri ile aktarılır ve Google Firebase güvenlik kuralları ile korunan korumalı sunucularda saklanır. Hesabınız aktif olduğu sürece verileriniz saklanır; hesap silme talebinizde verileriniz 30 gün içinde geri döndürülemez şekilde silinir.</p>
+                </section>
+
+                <section>
+                    <h2>8. Kullanıcı Haklarınız (KVKK & GDPR)</h2>
+                    <p>KVKK (6698 Sayılı Kanun) uyarınca aşağıdaki haklara sahipsiniz:</p>
+                    <ul>
+                        <li>Verilerinizin işlenip işlenmediğini öğrenme ve erişim talep etme,</li>
+                        <li>Eksik veya yanlış işlenmiş verilerinizin düzeltilmesini isteme,</li>
+                        <li>Verilerinizin silinmesini veya yok edilmesini isteme (Unutulma hakkı),</li>
+                        <li>İşlenen verilerinize ilişkin verdiğiniz rızayı dilediğiniz zaman geri çekme.</li>
+                    </ul>
+                </section>
+
+                <div class="contact-box">
+                    <h2>İletişim ve Veri Sorumlusu</h2>
+                    <p>Gizlilik politikamız veya kişisel verilerinizle ilgili sorularınız için bizimle iletişime geçebilirsiniz:</p>
+                    <p><strong>Geliştirici / Veri Sorumlusu:</strong> Cynorra (Eren)</p>
+                    <p><strong>E-posta:</strong> <a href="mailto:eren.gp54@gmail.com">eren.gp54@gmail.com</a></p>
+                    <p><strong>Uygulama:</strong> TubeSpot (com.cynorra.tubespot)</p>
+                </div>
+            </div>
+
+            <!-- ======================================================= -->
+            <!-- ENGLISH PRIVACY POLICY -->
+            <!-- ======================================================= -->
+            <div id="content-en" class="lang-content">
+                <h1>Privacy Policy</h1>
+                <p class="subtitle">This Privacy Policy describes how Cynorra ("Company", "We", "Us") collects, uses, stores, and protects your personal data when you use the <strong>TubeSpot</strong> mobile application (Package Name: <code>com.cynorra.tubespot</code>).</p>
+
+                <div class="highlight-box">
+                    <p><strong>Summary:</strong> TubeSpot matches and connects you with other users based on your musical taste. We never sell your personal data to third parties. We comply fully with Google Play Developer Policies, GDPR, and Spotify Developer Terms.</p>
+                </div>
+
+                <section>
+                    <h2>1. Information We Collect</h2>
+                    <p>When using TubeSpot, we may collect and process the following categories of information:</p>
+
+                    <h3>A. Account and Profile Data (Spotify Authentication)</h3>
+                    <ul>
+                        <li><strong>Spotify Profile Data:</strong> Via Spotify OAuth 2.0 authentication; your Spotify User ID, Display Name, Profile Picture URL, and authorized Email address.</li>
+                        <li><strong>Listening Activity & Taste:</strong> Your top artists, top tracks, and currently playing song details fetched via the official Spotify Web API.</li>
+                    </ul>
+
+                    <h3>B. In-App Usage & Content</h3>
+                    <ul>
+                        <li><strong>User Content:</strong> Profile bio, match preferences, in-app chat messages, and saved tracks stored securely on Google Firebase Firestore.</li>
+                        <li><strong>Device & Diagnostic Data:</strong> IP address, device model, operating system version, app build version, and network status collected via Firebase Analytics and Crashlytics.</li>
+                    </ul>
+
+                    <h3>C. Advertising & Push Notification Identifiers</h3>
+                    <ul>
+                        <li><strong>Advertising ID (AD_ID):</strong> Google Advertising ID collected via Google AdMob and Google UMP (User Messaging Platform) for serving personalized or non-personalized advertisements.</li>
+                        <li><strong>Push Notification Token:</strong> Firebase Cloud Messaging (FCM) registration token used strictly to send match alerts and message updates.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>2. How We Use Your Data</h2>
+                    <p>Your data is processed strictly for the following purposes:</p>
+                    <ol>
+                        <li><strong>Core App Functionality:</strong> Calculating music compatibility scores, rendering user profiles, and enabling real-time messaging.</li>
+                        <li><strong>Account Security:</strong> Verifying user identity and preventing unauthorized or fraudulent access.</li>
+                        <li><strong>Push Notifications:</strong> Delivering timely updates about new matches and messages.</li>
+                        <li><strong>Analytics & Improvement:</strong> Diagnostics, bug fixing, performance optimization, and enhancing user experience.</li>
+                        <li><strong>Ad Serving:</strong> Displaying ads via Google AdMob in full compliance with Google policy and user consent standards.</li>
+                    </ol>
+                </section>
+
+                <section>
+                    <h2>3. Third-Party Services & SDK Disclosures</h2>
+                    <p>TubeSpot integrates industry-standard third-party SDKs to provide seamless functionality. These third parties operate under their own privacy policies:</p>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Service / SDK</th>
+                                    <th>Purpose</th>
+                                    <th>Privacy Policy Link</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Spotify Web API</strong></td>
+                                    <td>Music preferences & OAuth authentication</td>
+                                    <td><a href="https://www.spotify.com/legal/privacy-policy/" target="_blank" rel="noopener">Spotify Privacy Policy</a></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Google Firebase</strong></td>
+                                    <td>Authentication, Firestore DB, FCM Notifications, Analytics</td>
+                                    <td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Google AdMob & UMP</strong></td>
+                                    <td>Monetization & Consent Management (GDPR/CCPA)</td>
+                                    <td><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google Ads Policy</a></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>4. Spotify Developer Terms Compliance</h2>
+                    <p>TubeSpot uses the official Spotify Web API to access your music preferences. However, TubeSpot is an independent application and is not created, sponsored, affiliated with, or endorsed by Spotify AB.</p>
+                    <div class="highlight-box">
+                        <p><strong>Revoking Spotify Access:</strong> You can revoke TubeSpot's access to your Spotify account at any time by visiting your <a href="https://www.spotify.com/account/apps/" target="_blank" rel="noopener">Spotify Account App Management</a> page and clicking "Remove Access".</p>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>5. Account & Data Deletion Policy (Google Play Policy)</h2>
+                    <p>In accordance with Google Play's Account Deletion Policy, you have full control to request deletion of your account and associated personal data.</p>
+
+                    <h3>A. In-App Account Deletion</h3>
+                    <p>You can delete your account directly inside the app by going to <strong>Profile -> Settings -> Delete Account</strong>. This immediately purges your profile and messages.</p>
+
+                    <h3>B. Web / Email Data Deletion Request</h3>
+                    <p>If you have uninstalled the app or prefer email request, send an email to <a href="mailto:eren.gp54@gmail.com?subject=TubeSpot%20Data%20Deletion%20Request">eren.gp54@gmail.com</a> with the subject <strong>"TubeSpot Data Deletion Request"</strong>. Your request will be fulfilled within <strong>30 days</strong>, permanently erasing all your personal profile data, messages, and tokens from our servers.</p>
+                </section>
+
+                <section>
+                    <h2>6. Children's Privacy (COPPA & GDPR)</h2>
+                    <p>TubeSpot is not directed at children under the age of 13 (or under 16 in certain jurisdictions). We do not knowingly collect personal information from children under 13. If we discover that a child under 13 has provided us with personal data, we delete it immediately from our servers.</p>
+                </section>
+
+                <section>
+                    <h2>7. Security & Data Retention</h2>
+                    <p>Your data is encrypted in transit using industry-standard TLS/HTTPS protocols and stored securely within Firebase infrastructure. Active account data is retained as long as you maintain your account. Upon account deletion, all personal data is permanently wiped within 30 days.</p>
+                </section>
+
+                <section>
+                    <h2>8. Your Rights (GDPR & CCPA)</h2>
+                    <p>Depending on your location, you hold rights to access, rectify, port, restrict, or request erasure of your personal data, as well as to withdraw consent at any time.</p>
+                </section>
+
+                <div class="contact-box">
+                    <h2>Contact & Data Controller</h2>
+                    <p>If you have any questions regarding this Privacy Policy or data requests, please contact us:</p>
+                    <p><strong>Developer / Data Controller:</strong> Cynorra (Eren)</p>
+                    <p><strong>Email:</strong> <a href="mailto:eren.gp54@gmail.com">eren.gp54@gmail.com</a></p>
+                    <p><strong>Application:</strong> TubeSpot (com.cynorra.tubespot)</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer">
+            <p>&copy; 2026 TubeSpot (Cynorra). All rights reserved.</p>
+        </div>
+    </div>
+
+    <script>
+        function switchLang(lang) {
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.lang-content').forEach(content => content.classList.remove('active'));
+            
+            if (lang === 'tr') {
+                document.querySelector('.lang-btn:nth-child(1)').classList.add('active');
+                document.getElementById('content-tr').classList.add('active');
+            } else {
+                document.querySelector('.lang-btn:nth-child(2)').classList.add('active');
+                document.getElementById('content-en').classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
