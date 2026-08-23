@@ -299,6 +299,75 @@
             display: block;
         }
 
+        .deletion-card {
+            background: rgba(239, 68, 68, 0.08);
+            border: 1px solid rgba(239, 68, 68, 0.25);
+            border-radius: 16px;
+            padding: 24px;
+            margin: 24px 0;
+            transition: all 0.3s ease;
+        }
+
+        .deletion-card:target, .deletion-card.highlighted, section:target {
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.5), 0 0 20px rgba(239, 68, 68, 0.2);
+            border-radius: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--card-border);
+            background: rgba(0, 0, 0, 0.4);
+            color: #fff;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-green);
+        }
+
+        .btn-delete {
+            background: #ef4444;
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-delete:hover {
+            background: #dc2626;
+        }
+
+        .success-msg {
+            margin-top: 14px;
+            padding: 12px;
+            background: rgba(34, 197, 94, 0.15);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            border-radius: 8px;
+            color: #4ade80;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
         @media (max-width: 640px) {
             .policy-card {
                 padding: 24px 18px;
@@ -429,7 +498,7 @@
                     </div>
                 </section>
 
-                <section>
+                <section id="delete-account">
                     <h2>5. Hesap ve Veri Silme Politikası (Google Play Şartı)</h2>
                     <p>Google Play Hesap Silme Politikasına uygun olarak, verilerinizi ve hesabınızı silme konusunda tam kontrol hakkına sahipsiniz.</p>
 
@@ -437,7 +506,26 @@
                     <p>Uygulama içerisinden <strong>Profil -> Ayarlar -> Hesabımı Sil</strong> adımlarını takip ederek hesabınızı ve buna bağlı verilerinizi anında silebilirsiniz.</p>
 
                     <h3>B. Web / E-posta Üzerinden Silme Talebi</h3>
-                    <p>Uygulamayı kaldırmış olsanız bile verilerinizin silinmesini talep edebilirsiniz. Bunun için <a href="mailto:eren.gp54@gmail.com?subject=TubeSpot%20Veri%20Silme%20Talebi">eren.gp54@gmail.com</a> adresine <strong>"TubeSpot Veri Silme Talebi"</strong> konulu bir e-posta göndermeniz yeterlidir. Talebiniz en geç <strong>30 gün</strong> içerisinde işleme alınır ve tüm kişisel verileriniz (profil, mesajlar, Spotify jetonları) kalıcı olarak veritabanlarımızdan silinir.</p>
+                    <p>Uygulamayı kaldırmış olsanız bile verilerinizin silinmesini talep edebilirsiniz. Aşağıdaki formu doldurarak veya doğrudan <a href="mailto:eren.gp54@gmail.com?subject=TubeSpot%20Veri%20Silme%20Talebi">eren.gp54@gmail.com</a> adresine <strong>"TubeSpot Veri Silme Talebi"</strong> konulu bir e-posta göndererek başvurabilirsiniz. Talebiniz en geç <strong>30 gün</strong> içerisinde işleme alınır ve tüm kişisel verileriniz (profil, mesajlar, Spotify jetonları) kalıcı olarak veritabanlarımızdan silinir.</p>
+
+                    <div class="deletion-card">
+                        <h3>🗑️ Online Hesap ve Veri Silme Talebi Formu</h3>
+                        <p>Uygulamayı kaldırdıysanız veya hesabınızın silinmesini istiyorsanız bilgilerinizi girerek silme talebinde bulunabilirsiniz:</p>
+                        <form onsubmit="handleDeletionSubmit(event, 'tr')">
+                            <div class="form-group">
+                                <label>E-posta Adresiniz veya Spotify Kullanıcı Kimliğiniz:</label>
+                                <input type="text" id="del-user-tr" required placeholder="ör: user@example.com veya Spotify User ID">
+                            </div>
+                            <div class="form-group">
+                                <label>Silme Nedeni (İsteğe Bağlı):</label>
+                                <textarea id="del-reason-tr" rows="2" placeholder="Hesabımı ve verilerimi silmek istiyorum."></textarea>
+                            </div>
+                            <button type="submit" class="btn-delete">Hesap ve Verileri Silme Talebi Gönder</button>
+                        </form>
+                        <div id="del-success-tr" class="success-msg" style="display:none;">
+                            ✅ Silme talebiniz hazırlanmıştır! Talebiniz en geç 30 gün içinde veritabanlarımızdan silinecektir.
+                        </div>
+                    </div>
                 </section>
 
                 <section>
@@ -558,7 +646,7 @@
                     </div>
                 </section>
 
-                <section>
+                <section id="delete-account-en">
                     <h2>5. Account & Data Deletion Policy (Google Play Policy)</h2>
                     <p>In accordance with Google Play's Account Deletion Policy, you have full control to request deletion of your account and associated personal data.</p>
 
@@ -566,7 +654,26 @@
                     <p>You can delete your account directly inside the app by going to <strong>Profile -> Settings -> Delete Account</strong>. This immediately purges your profile and messages.</p>
 
                     <h3>B. Web / Email Data Deletion Request</h3>
-                    <p>If you have uninstalled the app or prefer email request, send an email to <a href="mailto:eren.gp54@gmail.com?subject=TubeSpot%20Data%20Deletion%20Request">eren.gp54@gmail.com</a> with the subject <strong>"TubeSpot Data Deletion Request"</strong>. Your request will be fulfilled within <strong>30 days</strong>, permanently erasing all your personal profile data, messages, and tokens from our servers.</p>
+                    <p>If you have uninstalled the app or prefer email request, submit the form below or send an email directly to <a href="mailto:eren.gp54@gmail.com?subject=TubeSpot%20Data%20Deletion%20Request">eren.gp54@gmail.com</a> with the subject <strong>"TubeSpot Data Deletion Request"</strong>. Your request will be fulfilled within <strong>30 days</strong>, permanently erasing all your personal profile data, messages, and tokens from our servers.</p>
+
+                    <div class="deletion-card">
+                        <h3>🗑️ Online Account & Data Deletion Request Form</h3>
+                        <p>If you uninstalled the app or wish to request data deletion online, please enter your account details below:</p>
+                        <form onsubmit="handleDeletionSubmit(event, 'en')">
+                            <div class="form-group">
+                                <label>Your Email Address or Spotify User ID:</label>
+                                <input type="text" id="del-user-en" required placeholder="e.g. user@example.com or Spotify User ID">
+                            </div>
+                            <div class="form-group">
+                                <label>Reason for Deletion (Optional):</label>
+                                <textarea id="del-reason-en" rows="2" placeholder="I want to delete my account and data."></textarea>
+                            </div>
+                            <button type="submit" class="btn-delete">Submit Account Deletion Request</button>
+                        </form>
+                        <div id="del-success-en" class="success-msg" style="display:none;">
+                            ✅ Your deletion request has been submitted! Your account data will be wiped within 30 days.
+                        </div>
+                    </div>
                 </section>
 
                 <section>
@@ -613,6 +720,36 @@
                 document.getElementById('content-en').classList.add('active');
             }
         }
+
+        function handleDeletionSubmit(event, lang) {
+            event.preventDefault();
+            const userVal = document.getElementById('del-user-' + lang).value;
+            const reasonVal = document.getElementById('del-reason-' + lang).value;
+            const subject = encodeURIComponent("TubeSpot Account & Data Deletion Request");
+            const body = encodeURIComponent("User Identifier: " + userVal + "\nReason: " + (reasonVal || "Account Deletion Request"));
+            
+            document.getElementById('del-success-' + lang).style.display = 'block';
+            setTimeout(() => {
+                window.location.href = `mailto:eren.gp54@gmail.com?subject=${subject}&body=${body}`;
+            }, 600);
+        }
+
+        function checkHashScroll() {
+            if (window.location.hash === '#delete-account' || window.location.hash === '#delete-account-form' || window.location.hash === '#delete-account-en') {
+                const trSec = document.getElementById('delete-account');
+                const enSec = document.getElementById('delete-account-en');
+                const target = document.querySelector('.lang-content.active').id === 'content-tr' ? trSec : enSec;
+                if (target) {
+                    setTimeout(() => {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        target.classList.add('highlighted');
+                    }, 100);
+                }
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', checkHashScroll);
+        window.addEventListener('hashchange', checkHashScroll);
     </script>
 </body>
 </html>
