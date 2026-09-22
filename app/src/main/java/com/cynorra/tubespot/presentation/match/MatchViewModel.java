@@ -1,6 +1,7 @@
 package com.cynorra.tubespot.presentation.match;
 
 import android.app.Application;
+import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.lifecycle.AndroidViewModel;
@@ -12,6 +13,7 @@ import com.cynorra.tubespot.data.remote.FirebaseManager;
 import com.cynorra.tubespot.domain.model.Match;
 import com.cynorra.tubespot.domain.model.User;
 import com.cynorra.tubespot.domain.usecase.CalculateMatchScoreUseCase;
+import com.cynorra.tubespot.util.AnalyticsUtil;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 
@@ -65,7 +67,20 @@ public class MatchViewModel extends AndroidViewModel {
                                         others.add(mapUser(doc));
                                     }
                                 }
-                                matchesLiveData.setValue(buildMatches(currentUser, others));
+                                List<MatchListItem> matches = buildMatches(currentUser, others);
+                                boolean hasMatch = false;
+                                for (MatchListItem item : matches) {
+                                    if (item.getType() == MatchListItem.Type.MATCH) {
+                                        hasMatch = true;
+                                        break;
+                                    }
+                                }
+                                if (hasMatch) {
+                                    Bundle params = new Bundle();
+                                    params.putInt("match_count", matches.size());
+                                    AnalyticsUtil.logEvent(getApplication(), AnalyticsUtil.EVENT_MATCH_FOUND, params);
+                                }
+                                matchesLiveData.setValue(matches);
                             })
                             .addOnFailureListener(e -> errorLiveData.setValue(e.getMessage()));
                 })

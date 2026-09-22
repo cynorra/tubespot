@@ -16,6 +16,7 @@ import com.cynorra.tubespot.data.remote.FirebaseManager;
 import com.cynorra.tubespot.data.remote.SpotifyConfig;
 import com.cynorra.tubespot.data.repository.SpotifyAuthRepository;
 import com.cynorra.tubespot.data.repository.SpotifyRepository;
+import com.cynorra.tubespot.util.AnalyticsUtil;
 import com.cynorra.tubespot.util.PkceUtil;
 
 import java.util.UUID;
@@ -156,6 +157,7 @@ public class AuthActivity extends AppCompatActivity {
                                 new SpotifyRepository.SyncCallback() {
                                     @Override
                                     public void onSuccess() {
+                                        AnalyticsUtil.logEvent(AuthActivity.this, AnalyticsUtil.EVENT_SPOTIFY_CONNECTED);
                                         goToMain();
                                     }
 

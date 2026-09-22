@@ -11,6 +11,7 @@ import com.cynorra.tubespot.R;
 import com.cynorra.tubespot.data.remote.FirebaseManager;
 import com.cynorra.tubespot.data.repository.FirebaseRepository;
 import com.cynorra.tubespot.domain.model.Message;
+import com.cynorra.tubespot.util.AnalyticsUtil;
 import com.cynorra.tubespot.util.ChatUtils;
 import com.google.firebase.firestore.ListenerRegistration;
 
@@ -75,6 +76,7 @@ public class ChatViewModel extends AndroidViewModel {
         }
         firebaseRepository.sendMessage(chatId, currentUserId, otherUserId, text.trim(),
                 e -> errorLiveData.setValue(e.getMessage()));
+        AnalyticsUtil.logEvent(getApplication(), AnalyticsUtil.EVENT_CHAT_MESSAGE_SENT);
     }
 
     @Override
