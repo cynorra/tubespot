@@ -17,6 +17,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import com.cynorra.tubespot.R;
+import com.cynorra.tubespot.util.CountryUtil;
 import com.cynorra.tubespot.util.MotionUtils;
 import com.facebook.shimmer.ShimmerFrameLayout;
 import com.google.android.material.button.MaterialButtonToggleGroup;
@@ -118,8 +119,8 @@ public class ConcertFragment extends Fragment {
     }
     
     private void fetchConcerts() {
-        String countryCode = Locale.getDefault().getCountry();
-        if (countryCode == null || countryCode.isEmpty()) countryCode = "TR";
+        String countryCode = CountryUtil.getCountryCode(requireContext());
+        if (countryCode.isEmpty()) countryCode = "TR";
         viewModel.loadConcerts(isGlobal, countryCode);
     }
 }

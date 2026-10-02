@@ -133,7 +133,7 @@ public class FeedFragment extends Fragment {
     }
     
     private void loadFeed() {
-        String countryCode = Locale.getDefault().getCountry();
+        String countryCode = com.cynorra.tubespot.util.CountryUtil.getCountryCode(requireContext());
         if (countryCode == null || countryCode.isEmpty()) countryCode = "TR";
         viewModel.loadPosts(countryCode);
     }
@@ -164,7 +164,7 @@ public class FeedFragment extends Fragment {
                     return;
                 }
                 
-                String countryCode = Locale.getDefault().getCountry();
+                String countryCode = com.cynorra.tubespot.util.CountryUtil.getCountryCode(requireContext());
                 if (countryCode == null || countryCode.isEmpty()) countryCode = "TR";
                 
                 Post post = new Post(

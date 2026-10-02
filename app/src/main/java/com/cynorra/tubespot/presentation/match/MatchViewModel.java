@@ -14,8 +14,10 @@ import com.cynorra.tubespot.domain.model.Match;
 import com.cynorra.tubespot.domain.model.User;
 import com.cynorra.tubespot.domain.usecase.CalculateMatchScoreUseCase;
 import com.cynorra.tubespot.util.AnalyticsUtil;
+import com.cynorra.tubespot.util.CountryUtil;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.Query;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -59,7 +61,17 @@ public class MatchViewModel extends AndroidViewModel {
                     }
                     User currentUser = mapUser(currentDoc);
 
-                    db.collection("users").limit(MAX_CANDIDATES).get()
+                    // Candidates come from the user's own country pool, so a flood of users from
+                    // another market can't crowd out local matches within the candidate cap.
+                    String countryCode = currentDoc.getString("countryCode");
+                    if (countryCode == null || countryCode.isEmpty()) {
+                        countryCode = CountryUtil.getCountryCode(getApplication());
+                    }
+                    Query candidates = db.collection("users");
+                    if (!countryCode.isEmpty()) {
+                        candidates = candidates.whereEqualTo("countryCode", countryCode);
+                    }
+                    candidates.limit(MAX_CANDIDATES).get()
                             .addOnSuccessListener(queryDocumentSnapshots -> {
                                 List<User> others = new ArrayList<>();
                                 for (DocumentSnapshot doc : queryDocumentSnapshots) {

@@ -142,6 +142,7 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
         String userId = currentUser.getUid();
+        syncCountryCode(userId);
         new SpotifyAuthRepository().ensureValidAccessToken(this, SpotifyConfig.CLIENT_ID,
                 new SpotifyAuthRepository.TokenCallback() {
                     @Override
@@ -154,6 +155,18 @@ public class MainActivity extends AppCompatActivity {
                         // Best-effort background sync; a stale/expired session here isn't user-facing.
                     }
                 });
+    }
+
+    /** Stores the user's country so Match can restrict candidates to the same country pool. */
+    private void syncCountryCode(String userId) {
+        String countryCode = com.cynorra.tubespot.util.CountryUtil.getCountryCode(this);
+        if (countryCode.isEmpty()) {
+            return;
+        }
+        java.util.Map<String, Object> update = new java.util.HashMap<>();
+        update.put("countryCode", countryCode);
+        FirebaseManager.getInstance().getDb().collection("users").document(userId)
+                .set(update, com.google.firebase.firestore.SetOptions.merge());
     }
 
     private void requestNotificationPermissionIfNeeded() {
