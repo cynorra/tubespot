@@ -59,6 +59,7 @@ public class MainActivity extends AppCompatActivity {
         requestNotificationPermissionIfNeeded();
         registerFcmToken();
         com.cynorra.tubespot.worker.DailyEngagementWorker.schedulePeriodicWork(this);
+        com.cynorra.tubespot.worker.NewMessageWorker.schedulePeriodicWork(this);
 
         androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.nav_host_fragment), (v, insets) -> {
             androidx.core.graphics.Insets systemBars = insets.getInsets(androidx.core.view.WindowInsetsCompat.Type.systemBars());
