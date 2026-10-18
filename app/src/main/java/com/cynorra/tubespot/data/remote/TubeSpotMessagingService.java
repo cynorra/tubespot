@@ -22,9 +22,8 @@ import java.util.Map;
 
 /**
  * Client-side push plumbing: registers the FCM token on the user's profile and shows a
- * basic notification for foreground/received messages. Server-side triggering (e.g. sending
- * a push when a new chat message arrives) requires a Cloud Function, which is out of scope
- * here since this environment has no Firebase deploy access.
+ * basic notification for foreground/received messages. Chat pushes are sent by the
+ * notifyNewMessage Cloud Function in functions/index.js (deploy: firebase deploy --only functions).
  */
 public class TubeSpotMessagingService extends FirebaseMessagingService {
 
