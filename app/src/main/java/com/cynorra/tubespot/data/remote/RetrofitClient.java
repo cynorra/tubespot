@@ -12,10 +12,29 @@ public class RetrofitClient {
     private static final String API_BASE_URL = "https://api.spotify.com/";
     private static final String AUTH_BASE_URL = "https://accounts.spotify.com/";
 
+    private static final String DEEZER_BASE_URL = "https://api.deezer.com/";
+
+    private static volatile DeezerApi deezerApi;
     private static volatile SpotifyApi spotifyApi;
     private static volatile SpotifyAuthApi spotifyAuthApi;
 
     private RetrofitClient() {
+    }
+
+    public static DeezerApi getDeezerApi() {
+        if (deezerApi == null) {
+            synchronized (RetrofitClient.class) {
+                if (deezerApi == null) {
+                    deezerApi = new Retrofit.Builder()
+                            .baseUrl(DEEZER_BASE_URL)
+                            .client(httpClient())
+                            .addConverterFactory(GsonConverterFactory.create())
+                            .build()
+                            .create(DeezerApi.class);
+                }
+            }
+        }
+        return deezerApi;
     }
 
     public static SpotifyApi getSpotifyApi() {

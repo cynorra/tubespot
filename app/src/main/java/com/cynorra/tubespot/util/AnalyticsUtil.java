@@ -12,6 +12,8 @@ import com.google.firebase.analytics.FirebaseAnalytics;
 public final class AnalyticsUtil {
 
     public static final String EVENT_SPOTIFY_CONNECTED = "spotify_connected";
+    /** Fired once when a new user finishes picking their artists; replaces spotify_connected as the activation signal. */
+    public static final String EVENT_PROFILE_COMPLETED = "profile_completed";
     public static final String EVENT_MATCH_FOUND = "match_found";
     public static final String EVENT_CHAT_MESSAGE_SENT = "chat_message_sent";
 

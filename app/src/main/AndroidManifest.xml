@@ -57,15 +57,29 @@
 
         <activity
             android:name=".AuthActivity"
-            android:exported="true"
-            android:launchMode="singleTask">
+            android:exported="false"
+            android:launchMode="singleTask" />
+
+        <!-- Public entry point for the Spotify OAuth redirect (tubespot://callback). Disabled while
+             SpotifyConfig.ENABLED is false so no other app can open the sign-in screen through
+             this scheme; set android:enabled="true" when turning Spotify back on. -->
+        <activity-alias
+            android:name=".SpotifyRedirectAlias"
+            android:targetActivity=".AuthActivity"
+            android:enabled="false"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="tubespot" android:host="callback" />
             </intent-filter>
-        </activity>
+        </activity-alias>
+
+        <activity
+            android:name=".MusicTasteActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".MainActivity"

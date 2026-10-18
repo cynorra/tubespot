@@ -9,6 +9,7 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.cynorra.tubespot.data.local.GuestSession;
 import com.cynorra.tubespot.data.local.TokenStore;
 import com.cynorra.tubespot.data.remote.FirebaseManager;
 import com.cynorra.tubespot.data.remote.SpotifyConfig;
@@ -71,6 +72,26 @@ public class SplashActivity extends AppCompatActivity {
     private void resolveStartDestination() {
         boolean hasFirebaseSession = FirebaseManager.getInstance().getAuth().getCurrentUser() != null;
         TokenStore tokenStore = TokenStore.getInstance(this);
+
+        if (!SpotifyConfig.ENABLED) {
+            if (!hasFirebaseSession) {
+                goTo(AuthActivity.class);
+                return;
+            }
+            if (FirebaseManager.getInstance().getAuth().getCurrentUser().isAnonymous()) {
+                // Anonymous sessions from before guest limits existed also get a fresh window.
+                GuestSession.startIfNeeded(this);
+                // Without Google configured the sign-in screen could not offer a way out, so don't lock guests out.
+                if (GuestSession.isExpired(this) && AuthActivity.googleWebClientId(this) != null) {
+                    startActivity(new Intent(this, AuthActivity.class)
+                            .putExtra(AuthActivity.EXTRA_GUEST_EXPIRED, true));
+                    finish();
+                    return;
+                }
+            }
+            MusicTasteActivity.continueFlow(this);
+            return;
+        }
 
         if (!hasFirebaseSession || (!tokenStore.isAccessTokenValid() && !tokenStore.hasRefreshToken())) {
             goTo(AuthActivity.class);

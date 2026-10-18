@@ -42,49 +42,56 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:checked="true"
-                android:text="Tümü" />
+                android:tag="all"
+                android:text="@string/instrument_all" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipGuitar"
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Gitar" />
+                android:tag="guitar"
+                android:text="@string/instrument_guitar" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipDrums"
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Bateri" />
+                android:tag="drums"
+                android:text="@string/instrument_drums" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipVocal"
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Vokal" />
+                android:tag="vocal"
+                android:text="@string/instrument_vocal" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipBass"
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Bas" />
+                android:tag="bass"
+                android:text="@string/instrument_bass" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipKeys"
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Klavye" />
+                android:tag="keys"
+                android:text="@string/instrument_keys" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipProducer"
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Producer" />
+                android:tag="producer"
+                android:text="@string/instrument_producer" />
 
         </com.google.android.material.chip.ChipGroup>
     </HorizontalScrollView>

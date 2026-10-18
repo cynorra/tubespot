@@ -35,7 +35,7 @@ public class CollabAdapter extends RecyclerView.Adapter<CollabAdapter.CollabView
     public void onBindViewHolder(@NonNull CollabViewHolder holder, int position) {
         User user = collabs.get(position);
         holder.tvCollabName.setText(user.getName());
-        holder.chipRole.setText(user.getInstrument());
+        holder.chipRole.setText(com.cynorra.tubespot.util.RoleUtils.getLocalizedInstrument(holder.itemView.getContext(), user.getInstrument()));
         
         String influencedBy = user.getTopArtists() != null && !user.getTopArtists().isEmpty()
                 ? String.join(", ", user.getTopArtists()) : "";

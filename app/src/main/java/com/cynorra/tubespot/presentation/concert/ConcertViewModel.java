@@ -225,7 +225,7 @@ public class ConcertViewModel extends ViewModel {
             },
             e -> {
                 loadingLiveData.setValue(false);
-                errorLiveData.setValue("Konserler yüklenirken bir hata oluştu.");
+                errorLiveData.setValue("load_error");
             }
         );
     }

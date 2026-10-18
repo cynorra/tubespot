@@ -34,18 +34,12 @@ public class DailyEngagementWorker extends Worker {
     public static final String WORK_NAME = "TubeSpotDailyEngagementWork";
     private static final String CHANNEL_ID = "tubespot_engagement";
 
-    private static final String[] ENGAGEMENT_TITLES = {
-            "🎧 Müzik İkizini Keşfet!",
-            "⚡ Şu An Ne Dinliyorsun?",
-            "🔥 Yakınındaki Müzik Severler",
-            "🎵 Spotify Zevkini Paylaş"
+    private static final int[] ENGAGEMENT_TITLES = {
+            R.string.notif_title_1, R.string.notif_title_2, R.string.notif_title_3, R.string.notif_title_4
     };
 
-    private static final String[] ENGAGEMENT_MESSAGES = {
-            "Bugün seninle aynı müzik zevkine sahip yeni kişiler TubeSpot'ta! Hemen incele.",
-            "Dinlediğin parçayı arkadaşlarınla paylaş, müzik uyumunu yakala.",
-            "Bölgenizdeki konserler ve yeni müzisyen ilanları seni bekliyor.",
-            "Haftalık müzik ikizinle tanışmak için hemen TubeSpot'a göz at."
+    private static final int[] ENGAGEMENT_MESSAGES = {
+            R.string.notif_msg_1, R.string.notif_msg_2, R.string.notif_msg_3, R.string.notif_msg_4
     };
 
     public DailyEngagementWorker(@NonNull Context context, @NonNull WorkerParameters workerParams) {
@@ -73,8 +67,8 @@ public class DailyEngagementWorker extends Worker {
 
         Random random = new Random();
         int index = random.nextInt(ENGAGEMENT_MESSAGES.length);
-        String title = ENGAGEMENT_TITLES[index];
-        String message = ENGAGEMENT_MESSAGES[index];
+        String title = context.getString(ENGAGEMENT_TITLES[index]);
+        String message = context.getString(ENGAGEMENT_MESSAGES[index]);
 
         Intent intent = new Intent(context, MainActivity.class);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
@@ -107,10 +101,10 @@ public class DailyEngagementWorker extends Worker {
             if (manager != null && manager.getNotificationChannel(CHANNEL_ID) == null) {
                 NotificationChannel channel = new NotificationChannel(
                         CHANNEL_ID,
-                        "Müzik İkizleri & Hatırlatıcılar",
+                        context.getString(R.string.notif_channel_name),
                         NotificationManager.IMPORTANCE_HIGH
                 );
-                channel.setDescription("Uygulama kapalıyken yeni müzik eşleşmelerini ve hatırlatıcıları gösterir.");
+                channel.setDescription(context.getString(R.string.notif_channel_desc));
                 manager.createNotificationChannel(channel);
             }
         }

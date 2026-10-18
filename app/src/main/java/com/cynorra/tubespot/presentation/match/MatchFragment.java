@@ -38,7 +38,7 @@ import nl.dionsegijn.konfetti.core.emitter.EmitterConfig;
 import nl.dionsegijn.konfetti.core.models.Shape;
 import nl.dionsegijn.konfetti.xml.KonfettiView;
 
-public class MatchFragment extends Fragment {
+public class MatchFragment extends Fragment implements MatchDetailBottomSheetFragment.OnStartChatListener {
     private MatchViewModel viewModel;
     private MatchAdapter adapter;
     private RecyclerView rvMatch;
@@ -125,6 +125,16 @@ public class MatchFragment extends Fragment {
 
         viewModel.loadMatches();
         loadInterstitialAd();
+    }
+
+    @Override
+    public void onStartChat(Match match) {
+        if (mInterstitialAd != null && getActivity() != null) {
+            pendingMatch = match;
+            mInterstitialAd.show(requireActivity());
+        } else {
+            openChat(match);
+        }
     }
 
     private boolean hasSameSongMatch(List<MatchListItem> matches) {

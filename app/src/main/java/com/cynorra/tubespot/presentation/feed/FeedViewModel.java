@@ -74,7 +74,10 @@ public class FeedViewModel extends ViewModel {
                             Post p = doc.toObject(Post.class);
                             if (p != null) {
                                 p.setId(doc.getId());
-                                mergedPosts.add(p);
+                                if (p.isAdmin() || userCountryCode == null || userCountryCode.isEmpty()
+                                        || userCountryCode.equalsIgnoreCase(p.getCountryCode())) {
+                                    mergedPosts.add(p);
+                                }
                             }
                         }
                         loadingLiveData.setValue(false);

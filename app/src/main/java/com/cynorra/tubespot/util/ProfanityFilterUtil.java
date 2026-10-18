@@ -86,6 +86,15 @@ public class ProfanityFilterUtil {
             "invest", "earnmoney", "fastmoney", "betting"
     ));
 
+    // The input goes through normalizeText() (leetspeak, v->u, accents), so the keyword lists have
+    // to be normalized the same way or entries such as "vaffanculo" or "invest" can never match.
+    private static final Set<String> NORM_PROFANITY = normalizeAll(PROFANITY_WORDS);
+    private static final Set<String> NORM_ADULT = normalizeAll(ADULT_KEYWORDS);
+    private static final Set<String> NORM_SPAM = normalizeAll(SPAM_KEYWORDS);
+
+    /** Plain words shorter than this must match a whole word, so "Essex" or "moral" don't trip "sex"/"oral". */
+    private static final int SUBSTRING_MIN_LENGTH = 7;
+
     // Multi-national phone number pattern (matches TR 05xx, +90, +1, +44, +49, +33, +34, +7 etc.)
     private static final Pattern PHONE_PATTERN = Pattern.compile("(?:\\+?\\d{1,3}[-.\\s]?)?\\(?\\d{3}\\)?[-.\\s]?\\d{3}[-.\\s]?\\d{4,6}");
 
@@ -129,33 +138,41 @@ public class ProfanityFilterUtil {
         // Normalize text: replace leetspeak digits/symbols, clear obfuscation spaces
         String normalized = normalizeText(trimmed);
 
+        String[] words = normalized.split("\\s+");
+        Set<String> wordSet = new HashSet<>(Arrays.asList(words));
+
         // Check for +18 / Adult content
-        for (String adultKeyword : ADULT_KEYWORDS) {
-            if (normalized.contains(adultKeyword)) {
+        for (String adultKeyword : NORM_ADULT) {
+            if (matchesKeyword(normalized, wordSet, adultKeyword)) {
                 return new ValidationResult(false, com.cynorra.tubespot.R.string.val_adult_content);
             }
         }
 
         // Check for Spam / Betting / Telegram links
-        for (String spamKeyword : SPAM_KEYWORDS) {
-            if (normalized.contains(spamKeyword)) {
+        for (String spamKeyword : NORM_SPAM) {
+            if (matchesKeyword(normalized, wordSet, spamKeyword)) {
                 return new ValidationResult(false, com.cynorra.tubespot.R.string.val_spam_link);
             }
         }
 
         // Check for Profanity / Slang
-        String[] words = normalized.split("\\s+");
         for (String word : words) {
-            if (PROFANITY_WORDS.contains(word)) {
+            if (NORM_PROFANITY.contains(word)) {
                 return new ValidationResult(false, com.cynorra.tubespot.R.string.val_profanity);
             }
         }
 
-        // Also check obfuscated single-word concatenated match
-        String noSpaceNormalized = normalized.replaceAll("\\s+", "");
-        for (String badWord : PROFANITY_WORDS) {
-            if (badWord.length() >= 4 && noSpaceNormalized.contains(badWord)) {
-                return new ValidationResult(false, com.cynorra.tubespot.R.string.val_profanity);
+        // Obfuscation such as "f u c k": only runs of single-letter tokens are glued together,
+        // so ordinary words that merely contain a bad word ("peacock", "Dickens") are left alone.
+        StringBuilder spacedOut = new StringBuilder();
+        for (int i = 0; i <= words.length; i++) {
+            if (i < words.length && words[i].length() == 1) {
+                spacedOut.append(words[i]);
+            } else {
+                if (spacedOut.length() >= 4 && containsAny(spacedOut.toString(), NORM_PROFANITY)) {
+                    return new ValidationResult(false, com.cynorra.tubespot.R.string.val_profanity);
+                }
+                spacedOut.setLength(0);
             }
         }
 
@@ -175,6 +192,28 @@ public class ProfanityFilterUtil {
         }
 
         return new ValidationResult(true, 0);
+    }
+
+    private static Set<String> normalizeAll(Set<String> source) {
+        Set<String> result = new HashSet<>();
+        for (String entry : source) {
+            result.add(normalizeText(entry));
+        }
+        return result;
+    }
+
+    private static boolean matchesKeyword(String normalized, Set<String> wordSet, String keyword) {
+        boolean plainShortWord = keyword.length() < SUBSTRING_MIN_LENGTH && keyword.matches("[a-z0-9]+");
+        return plainShortWord ? wordSet.contains(keyword) : normalized.contains(keyword);
+    }
+
+    private static boolean containsAny(String text, Set<String> keywords) {
+        for (String keyword : keywords) {
+            if (keyword.length() >= 4 && text.contains(keyword)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static String normalizeText(String input) {

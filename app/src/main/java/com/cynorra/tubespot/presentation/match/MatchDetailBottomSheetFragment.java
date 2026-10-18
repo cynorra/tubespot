@@ -65,8 +65,8 @@ public class MatchDetailBottomSheetFragment extends BottomSheetDialogFragment {
         Button btnStartChat = view.findViewById(R.id.btnStartChat);
         Button btnShareMatchStory = view.findViewById(R.id.btnShareMatchStory);
 
-        tvName.setText(otherUser.getName() != null ? otherUser.getName() : "Müzik Sever");
-        tvScore.setText("%" + match.getMatchScorePercentage() + " MÜZİK UYUMU ⚡");
+        tvName.setText(otherUser.getName() != null ? otherUser.getName() : getString(R.string.match_unknown_user));
+        tvScore.setText(getString(R.string.match_detail_score, match.getMatchScorePercentage()));
 
         if (otherUser.getPhotoUrl() != null && !otherUser.getPhotoUrl().isEmpty()) {
             Glide.with(this).load(otherUser.getPhotoUrl()).into(ivPhoto);
@@ -89,7 +89,7 @@ public class MatchDetailBottomSheetFragment extends BottomSheetDialogFragment {
         } else if (match.getLastMessage() != null) {
             artistsText.append(match.getLastMessage());
         } else {
-            artistsText.append("Benzer müzik türleri ve tarzlar");
+            artistsText.append(getString(R.string.match_detail_fallback));
         }
         tvCommonArtists.setText(artistsText.toString());
 
@@ -100,6 +100,9 @@ public class MatchDetailBottomSheetFragment extends BottomSheetDialogFragment {
             dismiss();
             if (chatListener != null) {
                 chatListener.onStartChat(match);
+            } else if (getParentFragment() instanceof OnStartChatListener) {
+                // The listener field is lost when the sheet is recreated (e.g. rotation).
+                ((OnStartChatListener) getParentFragment()).onStartChat(match);
             }
         });
 
