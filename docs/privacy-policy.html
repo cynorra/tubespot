@@ -425,8 +425,12 @@
                     <h2>1. Toplanan Veriler ve Kaynakları</h2>
                     <p>Uygulamamızı kullanırken aşağıdaki veri türleri işlenebilir:</p>
 
-                    <h3>A. Hesabınız ve Profil Bilgileriniz (Spotify İle Giriş)</h3>
+                    <h3>A. Hesabınız ve Profil Bilgileriniz (Google ile Giriş, Misafir Hesabı, Müzik Tercihleri)</h3>
                     <ul>
+                        <li><strong>Google ile Giriş:</strong> Google hesabınızla giriş yaparsanız Firebase Authentication aracılığıyla Google kullanıcı kimliğiniz, görünen adınız ve profil fotoğrafınız alınır. Şifrenize erişmeyiz.</li>
+                        <li><strong>Misafir Hesabı:</strong> Giriş yapmadan kullanırsanız cihazınıza bağlı anonim bir Firebase hesabı oluşturulur. Misafir hesabı sınırlı süreyle (3 gün) geçerlidir; süre sonunda Google ile giriş yapmanız gerekir. Misafir hesabından çıkış yaptığınızda profil kaydınız silinir.</li>
+                        <li><strong>Seçtiğiniz Müzik Tercihleri:</strong> Uygulamada kendiniz seçtiğiniz sanatçılar ve müzik türleri ile görünen adınız. Sanatçı araması Deezer'ın herkese açık kataloğu üzerinden yapılır; yazdığınız arama metni Deezer'a iletilir, hesap bilgileriniz iletilmez.</li>
+                        <li><strong>Spotify (şu anda devre dışı):</strong> Spotify entegrasyonu şu anda etkin değildir. Yeniden etkinleştirilirse aşağıdaki Spotify verileri işlenecektir.</li>
                         <li><strong>Spotify Profil Verileri:</strong> Spotify OAuth 2.0 kimlik doğrulaması aracılığıyla; Spotify Kullanıcı Kimliğiniz (User ID), Görünen Adınız (Display Name), Profil Fotoğrafınız ve İzin Verilen E-posta Adresiniz.</li>
                         <li><strong>Müzik ve Dinleme İstatistikleri:</strong> En çok dinlediğiniz sanatçılar (Top Artists), en çok dinlediğiniz parçalar (Top Tracks) ve o anda dinlediğiniz şarkı bilgisi (Spotify Web API aracılığıyla).</li>
                     </ul>
@@ -476,6 +480,16 @@
                                     <td><a href="https://www.spotify.com/legal/privacy-policy/" target="_blank" rel="noopener">Spotify Gizlilik Politikası</a></td>
                                 </tr>
                                 <tr>
+                                    <td><strong>Google Sign-In</strong></td>
+                                    <td>Google hesabıyla giriş (Credential Manager / Firebase Authentication)</td>
+                                    <td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Deezer API</strong></td>
+                                    <td>Sanatçı arama (herkese açık katalog)</td>
+                                    <td><a href="https://www.deezer.com/legal/personal-datas" target="_blank" rel="noopener">Deezer Privacy Policy</a></td>
+                                </tr>
+                                <tr>
                                     <td><strong>Google Firebase</strong></td>
                                     <td>Kimlik Doğrulama, Veritabanı (Firestore), Bildirimler (FCM), Analiz</td>
                                     <td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></td>
@@ -492,6 +506,7 @@
 
                 <section>
                     <h2>4. Spotify Geliştirici Şartları Uyum Beyanı</h2>
+                    <p><strong>Not:</strong> Spotify entegrasyonu şu anda devre dışıdır ve Spotify'dan veri alınmamaktadır. Aşağıdaki beyan, entegrasyon yeniden etkinleştirilirse geçerlidir.</p>
                     <p>TubeSpot, Spotify AB'nin açık API servislerini (Spotify Web API) kullanmaktadır. Ancak TubeSpot, Spotify AB tarafından doğrudan geliştirilmemiş, desteklenmemiş veya onaylanmamıştır.</p>
                     <div class="highlight-box">
                         <p><strong>Spotify Erişimi İptal Etme:</strong> İstediğiniz zaman Spotify hesabınız üzerinden TubeSpot erişim yetkisini kaldırabilirsiniz. Bunun için <a href="https://www.spotify.com/account/apps/" target="_blank" rel="noopener">Spotify Uygulama Ayarları</a> sayfasına giderek "Erişimi Kaldır" seçeneğini kullanabilirsiniz.</p>
@@ -573,8 +588,12 @@
                     <h2>1. Information We Collect</h2>
                     <p>When using TubeSpot, we may collect and process the following categories of information:</p>
 
-                    <h3>A. Account and Profile Data (Spotify Authentication)</h3>
+                    <h3>A. Account and Profile Data (Google Sign-In, Guest Account, Music Preferences)</h3>
                     <ul>
+                        <li><strong>Google Sign-In:</strong> If you sign in with Google, your Google user ID, display name and profile picture are received through Firebase Authentication. We never see your password.</li>
+                        <li><strong>Guest Account:</strong> If you use the app without signing in, an anonymous Firebase account tied to your device is created. A guest account is valid for a limited time (3 days), after which you need to sign in with Google. Your profile record is deleted when you log out of a guest account.</li>
+                        <li><strong>Music Preferences You Choose:</strong> The artists and genres you pick in the app, plus your display name. Artist search uses Deezer's public catalog; the text you type is sent to Deezer, your account details are not.</li>
+                        <li><strong>Spotify (currently disabled):</strong> The Spotify integration is not active at the moment. If it is re-enabled, the Spotify data listed below will be processed.</li>
                         <li><strong>Spotify Profile Data:</strong> Via Spotify OAuth 2.0 authentication; your Spotify User ID, Display Name, Profile Picture URL, and authorized Email address.</li>
                         <li><strong>Listening Activity & Taste:</strong> Your top artists, top tracks, and currently playing song details fetched via the official Spotify Web API.</li>
                     </ul>
@@ -624,6 +643,16 @@
                                     <td><a href="https://www.spotify.com/legal/privacy-policy/" target="_blank" rel="noopener">Spotify Privacy Policy</a></td>
                                 </tr>
                                 <tr>
+                                    <td><strong>Google Sign-In</strong></td>
+                                    <td>Sign-in with a Google account (Credential Manager / Firebase Authentication)</td>
+                                    <td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Deezer API</strong></td>
+                                    <td>Artist search (public catalog)</td>
+                                    <td><a href="https://www.deezer.com/legal/personal-datas" target="_blank" rel="noopener">Deezer Privacy Policy</a></td>
+                                </tr>
+                                <tr>
                                     <td><strong>Google Firebase</strong></td>
                                     <td>Authentication, Firestore DB, FCM Notifications, Analytics</td>
                                     <td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></td>
@@ -640,6 +669,7 @@
 
                 <section>
                     <h2>4. Spotify Developer Terms Compliance</h2>
+                    <p><strong>Note:</strong> The Spotify integration is currently disabled and no data is collected from Spotify. The statement below applies if the integration is re-enabled.</p>
                     <p>TubeSpot uses the official Spotify Web API to access your music preferences. However, TubeSpot is an independent application and is not created, sponsored, affiliated with, or endorsed by Spotify AB.</p>
                     <div class="highlight-box">
                         <p><strong>Revoking Spotify Access:</strong> You can revoke TubeSpot's access to your Spotify account at any time by visiting your <a href="https://www.spotify.com/account/apps/" target="_blank" rel="noopener">Spotify Account App Management</a> page and clicking "Remove Access".</p>

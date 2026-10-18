@@ -30,7 +30,6 @@ import com.cynorra.tubespot.util.AnalyticsUtil;
 import com.cynorra.tubespot.util.PkceUtil;
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption;
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
-import com.google.android.libraries.identity.googleid.GoogleIdTokenParsingException;
 import com.google.firebase.auth.AuthCredential;
 import com.google.firebase.auth.FirebaseAuthUserCollisionException;
 import com.google.firebase.auth.FirebaseUser;
@@ -188,7 +187,7 @@ public class AuthActivity extends AppCompatActivity {
                                         .createFrom(result.getCredential().getData());
                                 signInToFirebaseWithGoogle(google.getIdToken());
                                 return;
-                            } catch (GoogleIdTokenParsingException ignored) {
+                            } catch (RuntimeException ignored) {
                                 // fall through to the failure path
                             }
                         }
