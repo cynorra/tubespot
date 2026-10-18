@@ -4,29 +4,37 @@ Reference copy of the store listing text entered manually in Play Console. Not r
 
 Updated for v1.0.7: Spotify integration is switched off (see `SpotifyConfig.ENABLED`), so the listing must not promise Spotify features. Screenshots in `playstore-listings/` and `ads-final/` may still show Spotify UI and need to be re-shot before this text is published.
 
+## Title (max 30 chars)
+
+```
+TubeSpot: Music Community
+```
+
+Turkish: `TubeSpot: Müzik Topluluğu`. Avoid words like "Meet", "Dating" or "Match" in the title; the app is a music community, not a dating app.
+
 ## Short description (max 80 chars)
 
 ```
-Find your music twin: match with people who love the same artists and genres.
+A music community: find people, musicians and concerts for the music you love.
 ```
 
 ## Full description (max 4000 chars)
 
 ```
-TubeSpot connects you with people through the music you actually love.
+TubeSpot is a community for people who live for music: listeners, bands and producers in one place.
 
-Pick your favorite artists and genres, and TubeSpot finds your "Music Twins" — people whose taste matches yours. No more guessing what someone's into: see it, share it, and connect over it.
+Pick your favorite artists and genres, and TubeSpot shows you "Music Twins" — people with a similar taste — plus musicians you can create with. Share what you listen to and talk about it with people who get it.
 
 WHAT YOU CAN DO WITH TUBESPOT
 
-🎵 Music Match
-Choose your favorite artists and genres in seconds and discover people who share them. See compatibility based on the music you picked, with a weekly Music Twin highlight.
+🎵 Music Twins
+Choose your favorite artists and genres in seconds and see who shares your taste, with a weekly Music Twin highlight.
 
 📸 Social Feed
 Share what's on your mind, find bandmates and collaborators, and see what people in your country are posting.
 
 💬 Chat
-Message your matches directly and start a conversation about the music you both love.
+Talk with people who share your taste about the music you both love.
 
 🎤 Concerts Near You
 Discover upcoming concerts and shows, switch between local and global listings, and check in to let others know you're going.
@@ -50,7 +58,7 @@ Privacy matters to us. TubeSpot only uses the artists and genres you choose to p
 
 ```
 What's new in 1.0.7 🎉
-• Pick your favorite artists and genres to find your Music Twins — no Spotify account needed
+• Pick your favorite artists and genres to discover your Music Twins — no Spotify account needed
 • Sign in with Google, or try the app as a guest for 3 days
 • Delete your account from Profile → Delete my account
 • Fully translated notifications, feed and profile screens
