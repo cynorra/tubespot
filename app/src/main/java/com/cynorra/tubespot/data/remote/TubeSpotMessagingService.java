@@ -61,7 +61,7 @@ public class TubeSpotMessagingService extends FirebaseMessagingService {
         }
         createChannelIfNeeded();
         NotificationCompat.Builder builder = new NotificationCompat.Builder(this, CHANNEL_ID)
-                .setSmallIcon(R.mipmap.ic_launcher)
+                .setSmallIcon(R.drawable.ic_music_note)
                 .setContentTitle(title)
                 .setContentText(body)
                 .setAutoCancel(true)

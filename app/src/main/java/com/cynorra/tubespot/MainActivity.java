@@ -170,6 +170,15 @@ public class MainActivity extends AppCompatActivity {
      * (or on a fresh account) would never have one stored; fetch it explicitly.
      */
     private void registerFcmToken() {
+        // Channel used by FCM for messages that arrive while the app is in the background.
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+            android.app.NotificationManager manager = getSystemService(android.app.NotificationManager.class);
+            if (manager != null && manager.getNotificationChannel("tubespot_messages") == null) {
+                manager.createNotificationChannel(new android.app.NotificationChannel(
+                        "tubespot_messages", getString(R.string.notification_channel_messages),
+                        android.app.NotificationManager.IMPORTANCE_HIGH));
+            }
+        }
         FirebaseUser user = FirebaseManager.getInstance().getAuth().getCurrentUser();
         if (user == null) {
             return;

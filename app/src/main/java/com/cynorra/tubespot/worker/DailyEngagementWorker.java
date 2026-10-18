@@ -56,6 +56,11 @@ public class DailyEngagementWorker extends Worker {
     private void sendEngagementNotification() {
         Context context = getApplicationContext();
 
+        // Nothing to bring back a signed-out (or deleted) user to.
+        if (com.google.firebase.auth.FirebaseAuth.getInstance().getCurrentUser() == null) {
+            return;
+        }
+
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             if (ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)
                     != PackageManager.PERMISSION_GRANTED) {
@@ -80,7 +85,7 @@ public class DailyEngagementWorker extends Worker {
         );
 
         NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_ID)
-                .setSmallIcon(R.mipmap.ic_launcher)
+                .setSmallIcon(R.drawable.ic_music_note)
                 .setContentTitle(title)
                 .setContentText(message)
                 .setStyle(new NotificationCompat.BigTextStyle().bigText(message))
@@ -117,7 +122,7 @@ public class DailyEngagementWorker extends Worker {
         PeriodicWorkRequest workRequest = new PeriodicWorkRequest.Builder(
                 DailyEngagementWorker.class,
                 24, TimeUnit.HOURS
-        ).build();
+        ).setInitialDelay(24, TimeUnit.HOURS).build(); // no notification straight after install
 
         WorkManager.getInstance(context).enqueueUniquePeriodicWork(
                 WORK_NAME,
