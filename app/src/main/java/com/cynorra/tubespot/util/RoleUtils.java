@@ -20,7 +20,7 @@ public class RoleUtils {
     }
 
     public static String getLocalizedInstrument(Context context, String rawInstrument) {
-        if (rawInstrument == null || rawInstrument.isEmpty() || rawInstrument.equalsIgnoreCase("none")) {
+        if (rawInstrument == null || rawInstrument.isEmpty() || rawInstrument.equalsIgnoreCase("none") || rawInstrument.equalsIgnoreCase("yok")) {
             return context.getString(R.string.no_instrument);
         }
         return rawInstrument;

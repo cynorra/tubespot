@@ -199,7 +199,7 @@
             android:layout_height="56dp"
             android:layout_marginHorizontal="24dp"
             android:layout_marginTop="24dp"
-            android:text="Instagram Hikayede Paylaş 📸"
+            android:text="@string/share_instagram_story"
             android:textColor="@color/white"
             android:textSize="16sp"
             android:textStyle="bold"
@@ -271,6 +271,20 @@
             app:layout_constraintTop_toBottomOf="@+id/llSettings" />
 
         <Button
+            android:id="@+id/btnLinkGoogle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="24dp"
+            android:layout_marginTop="8dp"
+            android:text="@string/auth_continue_google"
+            android:visibility="gone"
+            app:cornerRadius="12dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/btnPrivacyPolicy"
+            tools:visibility="visible" />
+
+        <Button
             android:id="@+id/btnLogout"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -282,7 +296,21 @@
             app:cornerRadius="12dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/btnPrivacyPolicy" />
+            app:layout_constraintTop_toBottomOf="@+id/btnLinkGoogle" />
+
+        <Button
+            android:id="@+id/btnDeleteAccount"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="24dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="32dp"
+            android:text="@string/btn_delete_account"
+            android:textColor="@color/colorError"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/btnLogout" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

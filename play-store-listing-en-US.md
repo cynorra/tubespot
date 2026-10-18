@@ -2,52 +2,58 @@
 
 Reference copy of the store listing text entered manually in Play Console. Not read by any build tooling.
 
+Updated for v1.0.7: Spotify integration is switched off (see `SpotifyConfig.ENABLED`), so the listing must not promise Spotify features. Screenshots in `playstore-listings/` and `ads-final/` may still show Spotify UI and need to be re-shot before this text is published.
+
 ## Short description (max 80 chars)
 
 ```
-Match with people through your music taste — powered by Spotify.
+Find your music twin: match with people who love the same artists and genres.
 ```
 
 ## Full description (max 4000 chars)
 
 ```
-TubeSpot connects you with people through the music you actually listen to.
+TubeSpot connects you with people through the music you actually love.
 
-Link your Spotify account and let TubeSpot analyze your top artists, genres, and currently playing tracks to find your "Music Twins" — people whose taste matches yours. No more guessing what someone's into: see it, share it, and connect over it.
+Pick your favorite artists and genres, and TubeSpot finds your "Music Twins" — people whose taste matches yours. No more guessing what someone's into: see it, share it, and connect over it.
 
 WHAT YOU CAN DO WITH TUBESPOT
 
 🎵 Music Match
-Discover people who share your favorite artists and genres. See real compatibility based on actual listening data, not a quiz.
+Choose your favorite artists and genres in seconds and discover people who share them. See compatibility based on the music you picked, with a weekly Music Twin highlight.
 
 📸 Social Feed
-Share what you're listening to, react to posts, and see what your matches are into right now with live Spotify activity badges.
+Share what's on your mind, find bandmates and collaborators, and see what people in your country are posting.
 
-💬 Chat & Share
-Message your matches directly and send songs straight into the conversation.
+💬 Chat
+Message your matches directly and start a conversation about the music you both love.
 
 🎤 Concerts Near You
-Discover upcoming concerts and shows based on your favorite artists, and check in to let others know you're going.
+Discover upcoming concerts and shows, switch between local and global listings, and check in to let others know you're going.
+
+🎸 Musician Network
+Browse musicians by instrument — guitar, drums, vocals, bass, keys, producers — and find people to make music with.
 
 🌍 Multi-language
-Available in English, Turkish, German, Spanish, French, and Russian, with automatic content safety filtering in every language.
+Available in English, Turkish, Spanish, Russian, Chinese, Japanese, Korean, Hindi and Arabic, with automatic content safety filtering for posts.
 
 🎨 Share Your Story
-Generate beautiful, Spotify Wrapped–style story cards of your music taste and share them straight to Instagram or TikTok.
+Generate story cards of your music taste and share them straight to Instagram.
 
-Whether you're looking for your next concert buddy, a new music discovery, or just someone who finally gets your taste, TubeSpot turns your Spotify data into real connections.
+SIGN IN YOUR WAY
+Continue with your Google account, or try TubeSpot as a guest for 3 days first — you can link Google at any time to keep your profile.
 
-Privacy matters to us — TubeSpot only uses your Spotify listening data to power matching and never shares it without your control. You can request account and data deletion at any time from within the app.
+Privacy matters to us. TubeSpot only uses the artists and genres you choose to power matching. You can delete your account and data at any time from Profile → Delete my account.
 ```
 
-## Release notes / What's new — versionCode 3 / 1.0.2 (max 500 chars)
+## Release notes / What's new — versionCode 8 / 1.0.7 (max 500 chars)
 
 ```
-Welcome to TubeSpot! 🎉
-
-This is our very first release. Connect your Spotify account, discover your Music Twins, join the social feed, find concerts near you, and start chatting with people who share your taste in music.
-
-Available in English, Turkish, German, Spanish, French, and Russian.
-
-We're just getting started — more features coming soon!
+What's new in 1.0.7 🎉
+• Pick your favorite artists and genres to find your Music Twins — no Spotify account needed
+• Sign in with Google, or try the app as a guest for 3 days
+• Delete your account from Profile → Delete my account
+• Fully translated notifications, feed and profile screens
+• Better spam and profanity filtering that no longer blocks normal words
+• Fixes for notifications, concert check-ins and the likes counter
 ```

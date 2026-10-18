@@ -63,7 +63,7 @@ public class ConcertFragment extends Fragment {
         emptyState = view.findViewById(R.id.emptyState);
         TextView tvEmptyStateMessage = view.findViewById(R.id.tvEmptyStateMessage);
         if (tvEmptyStateMessage != null) {
-            tvEmptyStateMessage.setText("Bu bölgede konser bulunamadı.");
+            tvEmptyStateMessage.setText(R.string.concert_empty_region);
         }
         ImageView ivEmptyStateIcon = view.findViewById(R.id.ivEmptyStateIcon);
         if (ivEmptyStateIcon != null) {
@@ -111,7 +111,7 @@ public class ConcertFragment extends Fragment {
 
         viewModel.getErrorLiveData().observe(getViewLifecycleOwner(), error -> {
             if (error != null && getContext() != null) {
-                Toast.makeText(getContext(), error, Toast.LENGTH_SHORT).show();
+                Toast.makeText(getContext(), R.string.concert_load_error, Toast.LENGTH_SHORT).show();
             }
         });
 

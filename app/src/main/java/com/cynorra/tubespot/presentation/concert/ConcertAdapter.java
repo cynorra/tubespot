@@ -45,13 +45,18 @@ public class ConcertAdapter extends RecyclerView.Adapter<ConcertAdapter.ConcertV
                     .into(holder.ivConcertImage);
         }
 
+        // Recycled holders keep the previous concert's "joined" look; reset it for this row.
+        holder.btnCheckIn.setText(R.string.btn_checkin);
+        holder.btnCheckIn.setBackgroundTintList(android.content.res.ColorStateList.valueOf(
+                holder.itemView.getContext().getColor(R.color.colorPrimary)));
+
         final boolean[] isCheckedIn = {false};
         holder.btnCheckIn.setOnClickListener(v -> {
             isCheckedIn[0] = !isCheckedIn[0];
             if (isCheckedIn[0]) {
-                holder.btnCheckIn.setText("Katılıyorum 📍");
+                holder.btnCheckIn.setText(R.string.concert_going);
                 holder.btnCheckIn.setBackgroundTintList(android.content.res.ColorStateList.valueOf(android.graphics.Color.parseColor("#1DB954")));
-                com.cynorra.tubespot.util.CustomToastUtil.showSuccess(v.getContext(), concert.getName() + " konserine check-in yapıldı!");
+                com.cynorra.tubespot.util.CustomToastUtil.showSuccess(v.getContext(), v.getContext().getString(R.string.concert_checked_in, concert.getName()));
             } else {
                 holder.btnCheckIn.setText(R.string.btn_checkin);
                 holder.btnCheckIn.setBackgroundTintList(android.content.res.ColorStateList.valueOf(v.getContext().getColor(R.color.colorPrimary)));

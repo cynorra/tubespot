@@ -34,18 +34,12 @@ public class DailyEngagementWorker extends Worker {
     public static final String WORK_NAME = "TubeSpotDailyEngagementWork";
     private static final String CHANNEL_ID = "tubespot_engagement";
 
-    private static final String[] ENGAGEMENT_TITLES = {
-            "🎧 Müzik İkizini Keşfet!",
-            "⚡ Şu An Ne Dinliyorsun?",
-            "🔥 Yakınındaki Müzik Severler",
-            "🎵 Spotify Zevkini Paylaş"
+    private static final int[] ENGAGEMENT_TITLES = {
+            R.string.notif_title_1, R.string.notif_title_2, R.string.notif_title_3, R.string.notif_title_4
     };
 
-    private static final String[] ENGAGEMENT_MESSAGES = {
-            "Bugün seninle aynı müzik zevkine sahip yeni kişiler TubeSpot'ta! Hemen incele.",
-            "Dinlediğin parçayı arkadaşlarınla paylaş, müzik uyumunu yakala.",
-            "Bölgenizdeki konserler ve yeni müzisyen ilanları seni bekliyor.",
-            "Haftalık müzik ikizinle tanışmak için hemen TubeSpot'a göz at."
+    private static final int[] ENGAGEMENT_MESSAGES = {
+            R.string.notif_msg_1, R.string.notif_msg_2, R.string.notif_msg_3, R.string.notif_msg_4
     };
 
     public DailyEngagementWorker(@NonNull Context context, @NonNull WorkerParameters workerParams) {
@@ -62,6 +56,11 @@ public class DailyEngagementWorker extends Worker {
     private void sendEngagementNotification() {
         Context context = getApplicationContext();
 
+        // Nothing to bring back a signed-out (or deleted) user to.
+        if (com.google.firebase.auth.FirebaseAuth.getInstance().getCurrentUser() == null) {
+            return;
+        }
+
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             if (ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)
                     != PackageManager.PERMISSION_GRANTED) {
@@ -73,8 +72,8 @@ public class DailyEngagementWorker extends Worker {
 
         Random random = new Random();
         int index = random.nextInt(ENGAGEMENT_MESSAGES.length);
-        String title = ENGAGEMENT_TITLES[index];
-        String message = ENGAGEMENT_MESSAGES[index];
+        String title = context.getString(ENGAGEMENT_TITLES[index]);
+        String message = context.getString(ENGAGEMENT_MESSAGES[index]);
 
         Intent intent = new Intent(context, MainActivity.class);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
@@ -86,7 +85,7 @@ public class DailyEngagementWorker extends Worker {
         );
 
         NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_ID)
-                .setSmallIcon(R.mipmap.ic_launcher)
+                .setSmallIcon(R.drawable.ic_music_note)
                 .setContentTitle(title)
                 .setContentText(message)
                 .setStyle(new NotificationCompat.BigTextStyle().bigText(message))
@@ -107,10 +106,10 @@ public class DailyEngagementWorker extends Worker {
             if (manager != null && manager.getNotificationChannel(CHANNEL_ID) == null) {
                 NotificationChannel channel = new NotificationChannel(
                         CHANNEL_ID,
-                        "Müzik İkizleri & Hatırlatıcılar",
+                        context.getString(R.string.notif_channel_name),
                         NotificationManager.IMPORTANCE_HIGH
                 );
-                channel.setDescription("Uygulama kapalıyken yeni müzik eşleşmelerini ve hatırlatıcıları gösterir.");
+                channel.setDescription(context.getString(R.string.notif_channel_desc));
                 manager.createNotificationChannel(channel);
             }
         }
@@ -123,7 +122,7 @@ public class DailyEngagementWorker extends Worker {
         PeriodicWorkRequest workRequest = new PeriodicWorkRequest.Builder(
                 DailyEngagementWorker.class,
                 24, TimeUnit.HOURS
-        ).build();
+        ).setInitialDelay(24, TimeUnit.HOURS).build(); // no notification straight after install
 
         WorkManager.getInstance(context).enqueueUniquePeriodicWork(
                 WORK_NAME,

@@ -42,7 +42,11 @@ public class MainActivity extends AppCompatActivity {
         @Override
         public void run() {
             pollCurrentlyPlaying();
-            currentlyPlayingHandler.postDelayed(this, CURRENTLY_PLAYING_POLL_INTERVAL_MS);
+            // Without Spotify there is nothing to poll for; repeating would only re-write the
+            // country code to Firestore every few seconds.
+            if (SpotifyConfig.ENABLED) {
+                currentlyPlayingHandler.postDelayed(this, CURRENTLY_PLAYING_POLL_INTERVAL_MS);
+            }
         }
     };
 
@@ -53,7 +57,9 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         requestNotificationPermissionIfNeeded();
+        registerFcmToken();
         com.cynorra.tubespot.worker.DailyEngagementWorker.schedulePeriodicWork(this);
+        com.cynorra.tubespot.worker.NewMessageWorker.schedulePeriodicWork(this);
 
         androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.nav_host_fragment), (v, insets) -> {
             androidx.core.graphics.Insets systemBars = insets.getInsets(androidx.core.view.WindowInsetsCompat.Type.systemBars());
@@ -143,6 +149,9 @@ public class MainActivity extends AppCompatActivity {
         }
         String userId = currentUser.getUid();
         syncCountryCode(userId);
+        if (!SpotifyConfig.ENABLED) {
+            return;
+        }
         new SpotifyAuthRepository().ensureValidAccessToken(this, SpotifyConfig.CLIENT_ID,
                 new SpotifyAuthRepository.TokenCallback() {
                     @Override
@@ -154,6 +163,33 @@ public class MainActivity extends AppCompatActivity {
                     public void onError(String message) {
                         // Best-effort background sync; a stale/expired session here isn't user-facing.
                     }
+                });
+    }
+
+    /**
+     * onNewToken only fires when FCM rotates the token, so a user who signs in afterwards
+     * (or on a fresh account) would never have one stored; fetch it explicitly.
+     */
+    private void registerFcmToken() {
+        // Channel used by FCM for messages that arrive while the app is in the background.
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+            android.app.NotificationManager manager = getSystemService(android.app.NotificationManager.class);
+            if (manager != null && manager.getNotificationChannel("tubespot_messages") == null) {
+                manager.createNotificationChannel(new android.app.NotificationChannel(
+                        "tubespot_messages", getString(R.string.notification_channel_messages),
+                        android.app.NotificationManager.IMPORTANCE_HIGH));
+            }
+        }
+        FirebaseUser user = FirebaseManager.getInstance().getAuth().getCurrentUser();
+        if (user == null) {
+            return;
+        }
+        com.google.firebase.messaging.FirebaseMessaging.getInstance().getToken()
+                .addOnSuccessListener(token -> {
+                    java.util.Map<String, Object> update = new java.util.HashMap<>();
+                    update.put("fcmToken", token);
+                    FirebaseManager.getInstance().getDb().collection("users").document(user.getUid())
+                            .set(update, com.google.firebase.firestore.SetOptions.merge());
                 });
     }
 

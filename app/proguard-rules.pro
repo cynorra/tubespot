@@ -6,6 +6,13 @@
     <methods>;
 }
 
+# Same reflection-based Firestore mapping for feed posts (FeedViewModel uses toObject(Post.class)).
+-keepclassmembers class com.cynorra.tubespot.domain.model.Post {
+    <init>(...);
+    <fields>;
+    <methods>;
+}
+
 # Keep line numbers so release-build crash reports stay readable.
 -keepattributes SourceFile,LineNumberTable
 -renamesourcefileattribute SourceFile
@@ -40,6 +47,7 @@
 # so their Call<Foo> generics always survive.
 -keep interface com.cynorra.tubespot.data.remote.SpotifyApi { *; }
 -keep interface com.cynorra.tubespot.data.remote.SpotifyAuthApi { *; }
+-keep interface com.cynorra.tubespot.data.remote.DeezerApi { *; }
 
 # Gson serializes/deserializes via reflection; keep Signature (above) plus the
 # generic type token machinery it depends on.

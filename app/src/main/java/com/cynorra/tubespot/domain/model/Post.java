@@ -35,4 +35,13 @@ public class Post {
     public String getCountryCode() { return countryCode; }
     public boolean isAdmin() { return isAdmin; }
     public Date getTimestamp() { return timestamp; }
+
+    // Setters for Firestore's POJO mapping (fields are private; "admin" matches the stored property).
+    public void setAuthorId(String authorId) { this.authorId = authorId; }
+    public void setAuthorName(String authorName) { this.authorName = authorName; }
+    public void setAuthorPhotoUrl(String authorPhotoUrl) { this.authorPhotoUrl = authorPhotoUrl; }
+    public void setContent(String content) { this.content = content; }
+    public void setCountryCode(String countryCode) { this.countryCode = countryCode; }
+    public void setAdmin(boolean admin) { this.isAdmin = admin; }
+    public void setTimestamp(Date timestamp) { this.timestamp = timestamp; }
 }

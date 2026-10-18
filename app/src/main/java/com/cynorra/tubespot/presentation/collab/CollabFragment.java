@@ -52,8 +52,11 @@ public class CollabFragment extends Fragment {
         if (cgInstrumentFilter != null) {
             cgInstrumentFilter.setOnCheckedChangeListener((group, checkedId) -> {
                 com.google.android.material.chip.Chip chip = view.findViewById(checkedId);
-                if (chip != null) {
-                    viewModel.filterByInstrument(chip.getText().toString());
+                if (chip != null && chip.getTag() != null) {
+                    viewModel.filterByInstrument(chip.getTag().toString());
+                } else {
+                    // Chip was un-selected: show everyone again.
+                    viewModel.filterByInstrument(null);
                 }
             });
         }

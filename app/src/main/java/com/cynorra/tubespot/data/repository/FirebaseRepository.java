@@ -82,6 +82,9 @@ public class FirebaseRepository {
                             try {
                                 String id = document.getId();
                                 String name = document.getString("name");
+                                if (name == null || name.trim().isEmpty()) {
+                                    continue; // half-created profile (no name yet)
+                                }
                                 String photoUrl = document.getString("photoUrl");
                                 String role = document.getString("role");
                                 String instrument = document.getString("instrument");

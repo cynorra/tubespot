@@ -15,10 +15,29 @@ service cloud.firestore {
     }
 
     // Public-ish profile documents, one per user. Anyone signed in can read
-    // (needed for feed/match discovery); only the owner can write their own doc.
+    // (needed for feed/match discovery); only the owner can write their own doc,
+    // and nobody can grant themselves the admin flag from the client.
     match /users/{userId} {
       allow read: if isSignedIn();
-      allow write: if isSignedIn() && request.auth.uid == userId;
+      allow create: if isSignedIn() && request.auth.uid == userId
+                    && request.resource.data.get('isAdmin', false) == false;
+      allow update: if isSignedIn() && request.auth.uid == userId
+                    && request.resource.data.get('isAdmin', false) == resource.data.get('isAdmin', false);
+      allow delete: if isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Feed posts. The Post model serializes its admin flag as "admin" (from isAdmin()).
+    // Only a real admin (users/{uid}.isAdmin) may publish an admin post; posts are immutable.
+    match /posts/{postId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn()
+                    && request.resource.data.authorId == request.auth.uid
+                    && request.resource.data.content is string
+                    && request.resource.data.content.size() <= 500
+                    && (request.resource.data.get('admin', false) == false
+                        || get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('isAdmin', false) == true);
+      allow update: if false;
+      allow delete: if isSignedIn() && resource.data.authorId == request.auth.uid;
     }
 
     // Concert listings are curated content, not user-generated: readable by
@@ -33,8 +52,12 @@ service cloud.firestore {
     // the two participant uids so only the two people involved can read/write.
     match /chats/{chatId} {
       allow read: if isParticipant(resource.data.participants);
+      // The id must be the two participant uids joined with "_" (see ChatUtils.buildChatId), so
+      // nobody can pre-create a chat document under another pair's id.
       allow create: if isParticipant(request.resource.data.participants)
-                    && request.resource.data.participants.size() == 2;
+                    && request.resource.data.participants.size() == 2
+                    && (chatId == request.resource.data.participants[0] + '_' + request.resource.data.participants[1]
+                        || chatId == request.resource.data.participants[1] + '_' + request.resource.data.participants[0]);
       allow update: if isParticipant(resource.data.participants)
                     && request.resource.data.participants == resource.data.participants;
       allow delete: if false;

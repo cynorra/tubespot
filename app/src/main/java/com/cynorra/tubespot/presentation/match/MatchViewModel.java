@@ -75,7 +75,9 @@ public class MatchViewModel extends AndroidViewModel {
                             .addOnSuccessListener(queryDocumentSnapshots -> {
                                 List<User> others = new ArrayList<>();
                                 for (DocumentSnapshot doc : queryDocumentSnapshots) {
-                                    if (!doc.getId().equals(currentUserId)) {
+                                    String otherName = doc.getString("name");
+                                    boolean hasProfile = otherName != null && !otherName.trim().isEmpty();
+                                    if (hasProfile && !doc.getId().equals(currentUserId)) {
                                         others.add(mapUser(doc));
                                     }
                                 }

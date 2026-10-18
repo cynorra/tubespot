@@ -26,11 +26,13 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.cynorra.tubespot.AuthActivity;
+import com.cynorra.tubespot.MusicTasteActivity;
 import com.cynorra.tubespot.PrivacyPolicyActivity;
 import com.cynorra.tubespot.R;
 import com.cynorra.tubespot.domain.model.User;
 import com.cynorra.tubespot.data.local.TokenStore;
 import com.cynorra.tubespot.data.remote.FirebaseManager;
+import com.cynorra.tubespot.data.remote.SpotifyConfig;
 import com.cynorra.tubespot.util.MotionUtils;
 import com.cynorra.tubespot.util.RoleUtils;
 import com.google.android.material.imageview.ShapeableImageView;
@@ -76,10 +78,25 @@ public class ProfileFragment extends Fragment {
                 if (currentUser != null) {
                     com.cynorra.tubespot.util.InstagramStoryShareUtil.shareUserCardToInstagramStory(getContext(), currentUser);
                 } else {
-                    Toast.makeText(getContext(), "Profil bilgileri yükleniyor...", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getContext(), getString(R.string.profile_loading), Toast.LENGTH_SHORT).show();
                 }
             });
         }
+
+        Button btnLinkGoogle = view.findViewById(R.id.btnLinkGoogle);
+        FirebaseUser signedIn = FirebaseManager.getInstance().getAuth().getCurrentUser();
+        if (signedIn != null && signedIn.isAnonymous() && !SpotifyConfig.ENABLED) {
+            btnLinkGoogle.setVisibility(View.VISIBLE);
+            btnLinkGoogle.setOnClickListener(v -> startActivity(
+                    new Intent(requireContext(), AuthActivity.class)
+                            .putExtra(AuthActivity.EXTRA_LINK_ONLY, true)));
+        }
+
+        TextView lblTopArtists =view.findViewById(R.id.lblTopArtists);
+        lblTopArtists.setText(getString(R.string.lbl_top_artists) + " ✎");
+        lblTopArtists.setOnClickListener(v -> startActivity(
+                new Intent(requireContext(), MusicTasteActivity.class)
+                        .putExtra(MusicTasteActivity.EXTRA_FROM_PROFILE, true)));
 
         rvTopArtists.setLayoutManager(new LinearLayoutManager(getContext(), RecyclerView.HORIZONTAL, false));
         rvTopArtists.setAdapter(topArtistsAdapter);
@@ -114,25 +131,25 @@ public class ProfileFragment extends Fragment {
                 ivInstagram.setOnClickListener(igClickListener);
             } else {
                 ivInstagram.setVisibility(View.GONE);
-                btnEditInstagram.setText("Instagram Ekle");
+                btnEditInstagram.setText(getString(R.string.btn_instagram));
                 ivInstagram.setOnClickListener(null);
             }
 
             btnEditInstagram.setOnClickListener(v -> {
                 if (getContext() != null) {
                     final EditText input = new EditText(getContext());
-                    input.setHint("Kullanıcı adı (ör: cynorra)");
+                    input.setHint(R.string.handle_hint);
                     input.setText(user.getInstagramHandle());
                     
                     new AlertDialog.Builder(getContext())
-                        .setTitle("Instagram Kullanıcı Adı")
+                        .setTitle(R.string.instagram_dialog_title)
                         .setView(input)
-                        .setPositiveButton("Kaydet", (dialog, which) -> {
+                        .setPositiveButton(R.string.btn_save, (dialog, which) -> {
                             String handle = input.getText().toString().trim();
                             if (handle.startsWith("@")) handle = handle.substring(1);
                             viewModel.updateInstagramHandle(user.getId(), handle);
                         })
-                        .setNegativeButton("İptal", null)
+                        .setNegativeButton(R.string.btn_cancel, null)
                         .show();
                 }
             });
@@ -158,18 +175,18 @@ public class ProfileFragment extends Fragment {
             btnEditTikTok.setOnClickListener(v -> {
                 if (getContext() != null) {
                     final EditText input = new EditText(getContext());
-                    input.setHint("Kullanıcı adı (ör: cynorra)");
+                    input.setHint(R.string.handle_hint);
                     input.setText(user.getTiktokHandle());
                     
                     new AlertDialog.Builder(getContext())
-                        .setTitle("TikTok Kullanıcı Adı")
+                        .setTitle(R.string.tiktok_dialog_title)
                         .setView(input)
-                        .setPositiveButton("Kaydet", (dialog, which) -> {
+                        .setPositiveButton(R.string.btn_save, (dialog, which) -> {
                             String handle = input.getText().toString().trim();
                             if (handle.startsWith("@")) handle = handle.substring(1);
                             viewModel.updateTiktokHandle(user.getId(), handle);
                         })
-                        .setNegativeButton("İptal", null)
+                        .setNegativeButton(R.string.btn_cancel, null)
                         .show();
                 }
             });
@@ -206,6 +223,13 @@ public class ProfileFragment extends Fragment {
         btnLanguageSetting.setOnClickListener(v -> showLanguagePicker());
 
         btnLogout.setOnClickListener(v -> logout());
+        Button btnDeleteAccount = view.findViewById(R.id.btnDeleteAccount);
+        btnDeleteAccount.setOnClickListener(v -> new AlertDialog.Builder(requireContext())
+                .setTitle(R.string.delete_account_title)
+                .setMessage(R.string.delete_account_message)
+                .setPositiveButton(R.string.delete_account_confirm, (dialog, which) -> deleteAccount())
+                .setNegativeButton(R.string.btn_cancel, null)
+                .show());
         btnPrivacyPolicy.setOnClickListener(v -> {
             if (getContext() != null) {
                 startActivity(new Intent(getContext(), PrivacyPolicyActivity.class));
@@ -220,17 +244,108 @@ public class ProfileFragment extends Fragment {
         viewModel.loadUserProfile(currentUser.getUid());
     }
 
+    @Override
+    public void onResume() {
+        super.onResume();
+        // Picks up changes made in the music taste editor.
+        FirebaseUser user = FirebaseManager.getInstance().getAuth().getCurrentUser();
+        if (user != null && viewModel != null && viewModel.getUserLiveData().getValue() != null) {
+            viewModel.loadUserProfile(user.getUid());
+        }
+    }
+
     private void logout() {
+        FirebaseUser user = FirebaseManager.getInstance().getAuth().getCurrentUser();
+        if (user == null || !user.isAnonymous()) {
+            finishLogout();
+            return;
+        }
+        // A guest account is abandoned on sign-out, so remove its profile instead of leaving a
+        // ghost user behind in other people's match and collab lists. Sign out only once the
+        // delete has settled (the rules need the signed-in user), but never hang on a slow network.
+        final java.util.concurrent.atomic.AtomicBoolean done = new java.util.concurrent.atomic.AtomicBoolean(false);
+        Runnable finish = () -> {
+            if (done.compareAndSet(false, true)) {
+                finishLogout();
+            }
+        };
+        new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(finish, 3000L);
+        FirebaseManager.getInstance().getDb().collection("users").document(user.getUid())
+                .delete()
+                .addOnCompleteListener(task -> finish.run());
+    }
+
+    /**
+     * In-app account deletion (Google Play requirement): removes the user's posts and profile
+     * document, then the sign-in itself. If the sign-in is too old to delete, the data is already
+     * gone, so the user is signed out and told to repeat the step after signing in again.
+     */
+    private void deleteAccount() {
+        FirebaseUser user = FirebaseManager.getInstance().getAuth().getCurrentUser();
+        if (user == null || getContext() == null) {
+            return;
+        }
+        final android.content.Context appContext = requireContext().getApplicationContext();
+        final String uid = user.getUid();
+        com.google.firebase.firestore.FirebaseFirestore db = FirebaseManager.getInstance().getDb();
+
+        db.collection("posts").whereEqualTo("authorId", uid).limit(100).get()
+                .addOnCompleteListener(postsTask -> {
+                    com.google.firebase.firestore.WriteBatch batch = db.batch();
+                    if (postsTask.isSuccessful() && postsTask.getResult() != null) {
+                        for (com.google.firebase.firestore.DocumentSnapshot post : postsTask.getResult()) {
+                            batch.delete(post.getReference());
+                        }
+                    }
+                    batch.delete(db.collection("users").document(uid));
+                    batch.commit().addOnCompleteListener(commitTask -> {
+                        if (!commitTask.isSuccessful()) {
+                            Toast.makeText(appContext, R.string.delete_account_failed, Toast.LENGTH_LONG).show();
+                            return;
+                        }
+                        user.delete().addOnCompleteListener(deleteTask -> {
+                            if (!deleteTask.isSuccessful()) {
+                                Toast.makeText(appContext, R.string.delete_account_relogin, Toast.LENGTH_LONG).show();
+                            }
+                            com.cynorra.tubespot.data.local.GuestSession.clear(appContext);
+                            finishLogout();
+                        });
+                    });
+                });
+    }
+
+    private void clearGoogleCredentialState() {
+        if (getContext() == null) {
+            return;
+        }
+        androidx.credentials.CredentialManager.create(requireContext()).clearCredentialStateAsync(
+                new androidx.credentials.ClearCredentialStateRequest(),
+                null,
+                androidx.core.content.ContextCompat.getMainExecutor(requireContext()),
+                new androidx.credentials.CredentialManagerCallback<Void, androidx.credentials.exceptions.ClearCredentialException>() {
+                    @Override
+                    public void onResult(Void result) {
+                    }
+
+                    @Override
+                    public void onError(androidx.credentials.exceptions.ClearCredentialException e) {
+                    }
+                });
+    }
+
+    private void finishLogout() {
         FirebaseManager.getInstance().getAuth().signOut();
+        clearGoogleCredentialState();
         if (getContext() != null) {
             TokenStore.getInstance(getContext()).clear();
+        }
+        if (getActivity() == null) {
+            return;
         }
         Intent intent = new Intent(getActivity(), AuthActivity.class);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(intent);
-        if (getActivity() != null) {
-            getActivity().finish();
-        }
+        getActivity().finish();
     }
 
     private void showThemePicker() {
@@ -252,8 +367,8 @@ public class ProfileFragment extends Fragment {
 
     private void showLanguagePicker() {
         if (getContext() == null) return;
-        String[] options = {"English 🇬🇧", "Türkçe 🇹🇷", "Deutsch 🇩🇪", "Español 🇪🇸", "Français 🇫🇷", "Русский 🇷🇺"};
-        String[] tags = {"en", "tr", "de", "es", "fr", "ru"};
+        String[] options = {"English", "Türkçe", "Español", "Русский", "中文", "日本語", "한국어", "हिन्दी", "العربية"};
+        String[] tags = {"en", "tr", "es", "ru", "zh", "ja", "ko", "hi", "ar"};
         new AlertDialog.Builder(getContext())
             .setTitle(getString(R.string.settings_language))
             .setItems(options, (dialog, which) -> {

@@ -74,7 +74,7 @@ public class FeedFragment extends Fragment {
         shimmerContainer = view.findViewById(R.id.shimmerContainer);
         emptyState = view.findViewById(R.id.emptyState);
         TextView tvEmptyStateMessage = view.findViewById(R.id.tvEmptyStateMessage);
-        if (tvEmptyStateMessage != null) tvEmptyStateMessage.setText("Henüz bir gönderi yok.");
+        if (tvEmptyStateMessage != null) tvEmptyStateMessage.setText(R.string.post_empty);
 
         viewModel.getPostsLiveData().observe(getViewLifecycleOwner(), posts -> {
             adapter.setPosts(posts);
@@ -113,7 +113,7 @@ public class FeedFragment extends Fragment {
         
         viewModel.getPostSuccessLiveData().observe(getViewLifecycleOwner(), success -> {
             if (Boolean.TRUE.equals(success)) {
-                Toast.makeText(getContext(), "Gönderi paylaşıldı!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(getContext(), R.string.post_shared, Toast.LENGTH_SHORT).show();
                 loadFeed();
             }
         });
@@ -142,18 +142,18 @@ public class FeedFragment extends Fragment {
         if (getContext() == null) return;
         com.cynorra.tubespot.domain.model.User currentUser = profileViewModel.getUserLiveData().getValue();
         if (currentUser == null) {
-            Toast.makeText(getContext(), "Kullanıcı bilgileri yükleniyor, lütfen bekleyin.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(getContext(), R.string.user_loading, Toast.LENGTH_SHORT).show();
             return;
         }
 
         final EditText input = new EditText(getContext());
-        input.setHint("Ne düşünüyorsun? Yeni bir grup mu arıyorsun?");
+        input.setHint(R.string.post_hint);
         input.setLines(3);
 
         new AlertDialog.Builder(getContext())
-            .setTitle("Yeni Gönderi")
+            .setTitle(R.string.post_title)
             .setView(input)
-            .setPositiveButton("Paylaş", (dialog, which) -> {
+            .setPositiveButton(R.string.post_share, (dialog, which) -> {
                 String content = input.getText().toString().trim();
                 if (content.isEmpty()) return;
                 
@@ -178,7 +178,7 @@ public class FeedFragment extends Fragment {
                 
                 viewModel.createPost(post);
             })
-            .setNegativeButton("İptal", null)
+            .setNegativeButton(R.string.btn_cancel, null)
             .show();
     }
 }

@@ -29,7 +29,20 @@ public class CollabViewModel extends ViewModel {
     }
 
     private List<User> allCollabs = new ArrayList<>();
-    private String selectedInstrument = "Tümü";
+    private static final String FILTER_ALL = "all";
+
+    /** Stored instrument names (older profiles are Turkish) that each filter key should match. */
+    private static final java.util.Map<String, String[]> INSTRUMENT_SYNONYMS = new java.util.HashMap<>();
+    static {
+        INSTRUMENT_SYNONYMS.put("guitar", new String[]{"gitar", "guitar"});
+        INSTRUMENT_SYNONYMS.put("drums", new String[]{"bateri", "drum"});
+        INSTRUMENT_SYNONYMS.put("vocal", new String[]{"vokal", "vocal", "singer"});
+        INSTRUMENT_SYNONYMS.put("bass", new String[]{"bas"});
+        INSTRUMENT_SYNONYMS.put("keys", new String[]{"klavye", "keyboard", "keys", "piano"});
+        INSTRUMENT_SYNONYMS.put("producer", new String[]{"producer", "prodüktör"});
+    }
+
+    private String selectedInstrument = FILTER_ALL;
 
     public void loadCollabs() {
         loadingLiveData.setValue(true);
@@ -49,20 +62,28 @@ public class CollabViewModel extends ViewModel {
     }
 
     public void filterByInstrument(String instrument) {
-        this.selectedInstrument = instrument != null ? instrument : "Tümü";
+        this.selectedInstrument = instrument != null ? instrument : FILTER_ALL;
         applyFilter();
     }
 
     private void applyFilter() {
-        if (selectedInstrument == null || "Tümü".equalsIgnoreCase(selectedInstrument) || selectedInstrument.isEmpty()) {
+        String[] synonyms = INSTRUMENT_SYNONYMS.get(selectedInstrument);
+        if (synonyms == null) {
             collabsLiveData.postValue(allCollabs);
             return;
         }
 
         List<User> filtered = new ArrayList<>();
         for (User user : allCollabs) {
-            if (user.getInstrument() != null && user.getInstrument().toLowerCase(java.util.Locale.ROOT).contains(selectedInstrument.toLowerCase(java.util.Locale.ROOT))) {
-                filtered.add(user);
+            if (user.getInstrument() == null) {
+                continue;
+            }
+            String instrument = user.getInstrument().toLowerCase(java.util.Locale.ROOT);
+            for (String synonym : synonyms) {
+                if (instrument.contains(synonym)) {
+                    filtered.add(user);
+                    break;
+                }
             }
         }
         collabsLiveData.postValue(filtered);

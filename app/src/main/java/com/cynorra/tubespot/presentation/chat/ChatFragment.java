@@ -77,7 +77,10 @@ public class ChatFragment extends Fragment {
         MotionUtils.attachPressScale(btnSendMessage);
 
         ImageButton ibShareCurrentTrack = view.findViewById(R.id.ibShareCurrentTrack);
-        if (ibShareCurrentTrack != null) {
+        if (ibShareCurrentTrack != null && !com.cynorra.tubespot.data.remote.SpotifyConfig.ENABLED) {
+            // "Share what I'm playing" reads the Spotify-synced currentlyPlaying field.
+            ibShareCurrentTrack.setVisibility(View.GONE);
+        } else if (ibShareCurrentTrack != null) {
             MotionUtils.attachPressScale(ibShareCurrentTrack);
             ibShareCurrentTrack.setOnClickListener(v -> {
                 String currentUid = viewModel.getCurrentUserId();
@@ -90,16 +93,16 @@ public class ChatFragment extends Fragment {
                         String songUrl = snapshot.getString("currentlyPlayingUrl");
                         
                         if (song != null && !song.isEmpty()) {
-                            String message = "🎵 🎧 Şu an dinlediğim şarkı: " + song;
+                            String message = getString(R.string.chat_share_message, song);
                             if (songUrl != null && !songUrl.isEmpty()) {
                                 message += "\n▶️ " + songUrl;
                             }
                             viewModel.sendMessage(message);
                         } else {
-                            Toast.makeText(getContext(), "Şu an Spotify'da çalan şarkınız bulunamadı. Spotify'da bir şarkı başlatıp tekrar deneyin!", Toast.LENGTH_LONG).show();
+                            Toast.makeText(getContext(), getString(R.string.chat_no_playing), Toast.LENGTH_LONG).show();
                         }
                     })
-                    .addOnFailureListener(e -> Toast.makeText(getContext(), "Şarkı bilgisi alınamadı.", Toast.LENGTH_SHORT).show());
+                    .addOnFailureListener(e -> Toast.makeText(getContext(), getString(R.string.chat_song_failed), Toast.LENGTH_SHORT).show());
             });
         }
 

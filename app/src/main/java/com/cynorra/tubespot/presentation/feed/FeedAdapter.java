@@ -95,18 +95,25 @@ public class FeedAdapter extends RecyclerView.Adapter<FeedAdapter.PostViewHolder
             }
 
             if (llLikeButton != null) {
+                // ViewHolders are recycled; start every post from the un-liked look instead of
+                // inheriting the previous post's liked state.
+                isLiked = false;
+                likeCount = 0;
+                ivLikeHeart.setColorFilter(android.graphics.Color.parseColor("#B3B3B3"));
+                tvLikeCount.setTextColor(android.graphics.Color.parseColor("#B3B3B3"));
+                tvLikeCount.setText(R.string.like_action);
                 llLikeButton.setOnClickListener(v -> {
                     isLiked = !isLiked;
                     likeCount = isLiked ? likeCount + 1 : Math.max(0, likeCount - 1);
                     if (isLiked) {
                         ivLikeHeart.setColorFilter(android.graphics.Color.parseColor("#E1306C"));
                         tvLikeCount.setTextColor(android.graphics.Color.parseColor("#E1306C"));
-                        tvLikeCount.setText(likeCount + " Beğeni");
+                        tvLikeCount.setText(itemView.getContext().getString(R.string.like_count, likeCount));
                         com.cynorra.tubespot.util.MotionUtils.bounceSpring(ivLikeHeart);
                     } else {
                         ivLikeHeart.setColorFilter(android.graphics.Color.parseColor("#B3B3B3"));
                         tvLikeCount.setTextColor(android.graphics.Color.parseColor("#B3B3B3"));
-                        tvLikeCount.setText(likeCount > 0 ? likeCount + " Beğeni" : "Beğen");
+                        tvLikeCount.setText(likeCount > 0 ? itemView.getContext().getString(R.string.like_count, likeCount) : itemView.getContext().getString(R.string.like_action));
                     }
                 });
             }

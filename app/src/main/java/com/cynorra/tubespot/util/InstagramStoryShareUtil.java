@@ -28,13 +28,13 @@ public class InstagramStoryShareUtil {
 
         Bitmap bitmap = generateUltraPremiumStoryBitmap(context, user);
         if (bitmap == null) {
-            Toast.makeText(context, "Hikaye kartı oluşturulamadı.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(context, context.getString(com.cynorra.tubespot.R.string.story_card_failed), Toast.LENGTH_SHORT).show();
             return;
         }
 
         File imageFile = saveBitmapToCache(context, bitmap);
         if (imageFile == null) {
-            Toast.makeText(context, "Görsel önbelleğe yazılamadı.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(context, context.getString(com.cynorra.tubespot.R.string.story_cache_failed), Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -56,9 +56,9 @@ public class InstagramStoryShareUtil {
             Intent shareIntent = new Intent(Intent.ACTION_SEND);
             shareIntent.setType("image/png");
             shareIntent.putExtra(Intent.EXTRA_STREAM, contentUri);
-            shareIntent.putExtra(Intent.EXTRA_TEXT, "TubeSpot'ta müzik ikizimi keşfet! 🎧 #TubeSpot");
+            shareIntent.putExtra(Intent.EXTRA_TEXT, context.getString(com.cynorra.tubespot.R.string.story_share_text));
             shareIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            context.startActivity(Intent.createChooser(shareIntent, "Hikayende Paylaş"));
+            context.startActivity(Intent.createChooser(shareIntent, context.getString(com.cynorra.tubespot.R.string.story_share_chooser)));
         }
     }
 
@@ -204,7 +204,7 @@ public class InstagramStoryShareUtil {
             textPaint.setTextSize(28);
             textPaint.setFakeBoldText(true);
             textPaint.setTextAlign(Paint.Align.LEFT);
-            canvas.drawText("🎧 ŞU AN DİNLİYOR", 310, 985, textPaint);
+            canvas.drawText(context.getString(com.cynorra.tubespot.R.string.story_now_playing), 310, 985, textPaint);
 
             textPaint.setColor(Color.WHITE);
             textPaint.setTextSize(36);
@@ -217,7 +217,7 @@ public class InstagramStoryShareUtil {
         textPaint.setColor(Color.parseColor("#E0E0E0"));
         textPaint.setTextSize(36);
         textPaint.setFakeBoldText(true);
-        canvas.drawText("🔥 EN ÇOK DİNLENEN SANATÇILAR", width / 2f, 1140, textPaint);
+        canvas.drawText(context.getString(com.cynorra.tubespot.R.string.story_top_artists), width / 2f, 1140, textPaint);
 
         List<String> artists = user.getTopArtists();
         if (artists != null && !artists.isEmpty()) {
@@ -254,7 +254,7 @@ public class InstagramStoryShareUtil {
         textPaint.setColor(Color.WHITE);
         textPaint.setTextSize(40);
         textPaint.setFakeBoldText(true);
-        canvas.drawText("TubeSpot'ta Müzik İkizini Bul! ⚡", width / 2f, height - 173, textPaint);
+        canvas.drawText(context.getString(com.cynorra.tubespot.R.string.story_cta), width / 2f, height - 173, textPaint);
 
         return bitmap;
     }
