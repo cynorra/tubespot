@@ -145,4 +145,10 @@
     <string name="instrument_bass">Bas</string>
     <string name="instrument_keys">Klavye</string>
     <string name="instrument_producer">Prodüktör</string>
+    <string name="btn_delete_account">Hesabımı Sil</string>
+    <string name="delete_account_title">Hesap silinsin mi?</string>
+    <string name="delete_account_message">Profilin, müzik tercihlerin ve gönderilerin kalıcı olarak silinecek. Bu işlem geri alınamaz.</string>
+    <string name="delete_account_confirm">Sil</string>
+    <string name="delete_account_relogin">Verilerin silindi. Giriş kaydını da kaldırmak için tekrar giriş yapıp bu adımı yinele.</string>
+    <string name="delete_account_failed">Hesap silinemedi. Bağlantını kontrol edip tekrar dene.</string>
 </resources>

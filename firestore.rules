@@ -36,7 +36,8 @@ service cloud.firestore {
                     && request.resource.data.content.size() <= 500
                     && (request.resource.data.get('admin', false) == false
                         || get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('isAdmin', false) == true);
-      allow update, delete: if false;
+      allow update: if false;
+      allow delete: if isSignedIn() && resource.data.authorId == request.auth.uid;
     }
 
     // Concert listings are curated content, not user-generated: readable by

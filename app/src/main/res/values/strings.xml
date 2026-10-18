@@ -145,4 +145,10 @@
     <string name="instrument_bass">Bass</string>
     <string name="instrument_keys">Keys</string>
     <string name="instrument_producer">Producer</string>
+    <string name="btn_delete_account">Delete my account</string>
+    <string name="delete_account_title">Delete account?</string>
+    <string name="delete_account_message">Your profile, music preferences and posts will be permanently deleted. This cannot be undone.</string>
+    <string name="delete_account_confirm">Delete</string>
+    <string name="delete_account_relogin">Your data was deleted. To also remove the sign-in itself, sign in again and repeat this step.</string>
+    <string name="delete_account_failed">Could not delete the account. Check your connection and try again.</string>
 </resources>

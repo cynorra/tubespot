@@ -118,4 +118,10 @@
     <string name="instrument_bass">باس</string>
     <string name="instrument_keys">مفاتيح</string>
     <string name="instrument_producer">منتج</string>
+    <string name="btn_delete_account">حذف حسابي</string>
+    <string name="delete_account_title">حذف الحساب؟</string>
+    <string name="delete_account_message">سيتم حذف ملفك الشخصي وتفضيلاتك الموسيقية ومنشوراتك نهائيًا. لا يمكن التراجع عن هذا الإجراء.</string>
+    <string name="delete_account_confirm">حذف</string>
+    <string name="delete_account_relogin">تم حذف بياناتك. لحذف تسجيل الدخول نفسه، سجّل الدخول مجددًا وكرر هذه الخطوة.</string>
+    <string name="delete_account_failed">تعذر حذف الحساب. تحقق من اتصالك وحاول مجددًا.</string>
 </resources>

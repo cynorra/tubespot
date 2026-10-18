@@ -223,6 +223,13 @@ public class ProfileFragment extends Fragment {
         btnLanguageSetting.setOnClickListener(v -> showLanguagePicker());
 
         btnLogout.setOnClickListener(v -> logout());
+        Button btnDeleteAccount = view.findViewById(R.id.btnDeleteAccount);
+        btnDeleteAccount.setOnClickListener(v -> new AlertDialog.Builder(requireContext())
+                .setTitle(R.string.delete_account_title)
+                .setMessage(R.string.delete_account_message)
+                .setPositiveButton(R.string.delete_account_confirm, (dialog, which) -> deleteAccount())
+                .setNegativeButton(R.string.btn_cancel, null)
+                .show());
         btnPrivacyPolicy.setOnClickListener(v -> {
             if (getContext() != null) {
                 startActivity(new Intent(getContext(), PrivacyPolicyActivity.class));
@@ -268,8 +275,67 @@ public class ProfileFragment extends Fragment {
                 .addOnCompleteListener(task -> finish.run());
     }
 
+    /**
+     * In-app account deletion (Google Play requirement): removes the user's posts and profile
+     * document, then the sign-in itself. If the sign-in is too old to delete, the data is already
+     * gone, so the user is signed out and told to repeat the step after signing in again.
+     */
+    private void deleteAccount() {
+        FirebaseUser user = FirebaseManager.getInstance().getAuth().getCurrentUser();
+        if (user == null || getContext() == null) {
+            return;
+        }
+        final android.content.Context appContext = requireContext().getApplicationContext();
+        final String uid = user.getUid();
+        com.google.firebase.firestore.FirebaseFirestore db = FirebaseManager.getInstance().getDb();
+
+        db.collection("posts").whereEqualTo("authorId", uid).limit(100).get()
+                .addOnCompleteListener(postsTask -> {
+                    com.google.firebase.firestore.WriteBatch batch = db.batch();
+                    if (postsTask.isSuccessful() && postsTask.getResult() != null) {
+                        for (com.google.firebase.firestore.DocumentSnapshot post : postsTask.getResult()) {
+                            batch.delete(post.getReference());
+                        }
+                    }
+                    batch.delete(db.collection("users").document(uid));
+                    batch.commit().addOnCompleteListener(commitTask -> {
+                        if (!commitTask.isSuccessful()) {
+                            Toast.makeText(appContext, R.string.delete_account_failed, Toast.LENGTH_LONG).show();
+                            return;
+                        }
+                        user.delete().addOnCompleteListener(deleteTask -> {
+                            if (!deleteTask.isSuccessful()) {
+                                Toast.makeText(appContext, R.string.delete_account_relogin, Toast.LENGTH_LONG).show();
+                            }
+                            com.cynorra.tubespot.data.local.GuestSession.clear(appContext);
+                            finishLogout();
+                        });
+                    });
+                });
+    }
+
+    private void clearGoogleCredentialState() {
+        if (getContext() == null) {
+            return;
+        }
+        androidx.credentials.CredentialManager.create(requireContext()).clearCredentialStateAsync(
+                new androidx.credentials.ClearCredentialStateRequest(),
+                null,
+                androidx.core.content.ContextCompat.getMainExecutor(requireContext()),
+                new androidx.credentials.CredentialManagerCallback<Void, androidx.credentials.exceptions.ClearCredentialException>() {
+                    @Override
+                    public void onResult(Void result) {
+                    }
+
+                    @Override
+                    public void onError(androidx.credentials.exceptions.ClearCredentialException e) {
+                    }
+                });
+    }
+
     private void finishLogout() {
         FirebaseManager.getInstance().getAuth().signOut();
+        clearGoogleCredentialState();
         if (getContext() != null) {
             TokenStore.getInstance(getContext()).clear();
         }
@@ -301,8 +367,8 @@ public class ProfileFragment extends Fragment {
 
     private void showLanguagePicker() {
         if (getContext() == null) return;
-        String[] options = {"English 🇬🇧", "Türkçe 🇹🇷", "Deutsch 🇩🇪", "Español 🇪🇸", "Français 🇫🇷", "Русский 🇷🇺"};
-        String[] tags = {"en", "tr", "de", "es", "fr", "ru"};
+        String[] options = {"English", "Türkçe", "Español", "Русский", "中文", "日本語", "한국어", "हिन्दी", "العربية"};
+        String[] tags = {"en", "tr", "es", "ru", "zh", "ja", "ko", "hi", "ar"};
         new AlertDialog.Builder(getContext())
             .setTitle(getString(R.string.settings_language))
             .setItems(options, (dialog, which) -> {

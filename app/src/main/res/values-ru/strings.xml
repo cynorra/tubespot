@@ -118,4 +118,10 @@
     <string name="instrument_bass">Бас</string>
     <string name="instrument_keys">Клавиши</string>
     <string name="instrument_producer">Продюсер</string>
+    <string name="btn_delete_account">Удалить аккаунт</string>
+    <string name="delete_account_title">Удалить аккаунт?</string>
+    <string name="delete_account_message">Профиль, музыкальные предпочтения и публикации будут удалены навсегда. Это действие нельзя отменить.</string>
+    <string name="delete_account_confirm">Удалить</string>
+    <string name="delete_account_relogin">Данные удалены. Чтобы удалить и сам вход, войди снова и повтори это действие.</string>
+    <string name="delete_account_failed">Не удалось удалить аккаунт. Проверь соединение и попробуй снова.</string>
 </resources>

@@ -118,4 +118,10 @@
     <string name="instrument_bass">बास</string>
     <string name="instrument_keys">कीबोर्ड</string>
     <string name="instrument_producer">प्रोड्यूसर</string>
+    <string name="btn_delete_account">मेरा खाता हटाएँ</string>
+    <string name="delete_account_title">खाता हटाएँ?</string>
+    <string name="delete_account_message">आपकी प्रोफ़ाइल, संगीत पसंद और पोस्ट हमेशा के लिए हटा दी जाएँगी। इसे वापस नहीं किया जा सकता।</string>
+    <string name="delete_account_confirm">हटाएँ</string>
+    <string name="delete_account_relogin">आपका डेटा हटा दिया गया। साइन-इन भी हटाने के लिए फिर से साइन इन करके यह चरण दोहराएँ।</string>
+    <string name="delete_account_failed">खाता हटाया नहीं जा सका। अपना कनेक्शन जाँचकर फिर प्रयास करें।</string>
 </resources>

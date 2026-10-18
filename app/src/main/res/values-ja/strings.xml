@@ -118,4 +118,10 @@
     <string name="instrument_bass">ベース</string>
     <string name="instrument_keys">キーボード</string>
     <string name="instrument_producer">プロデューサー</string>
+    <string name="btn_delete_account">アカウントを削除</string>
+    <string name="delete_account_title">アカウントを削除しますか？</string>
+    <string name="delete_account_message">プロフィール、音楽の好み、投稿が完全に削除されます。この操作は元に戻せません。</string>
+    <string name="delete_account_confirm">削除</string>
+    <string name="delete_account_relogin">データは削除されました。ログイン情報も削除するには、再度ログインしてこの手順を繰り返してください。</string>
+    <string name="delete_account_failed">アカウントを削除できませんでした。接続を確認してもう一度お試しください。</string>
 </resources>

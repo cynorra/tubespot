@@ -118,4 +118,10 @@
     <string name="instrument_bass">Bajo</string>
     <string name="instrument_keys">Teclado</string>
     <string name="instrument_producer">Productor</string>
+    <string name="btn_delete_account">Eliminar mi cuenta</string>
+    <string name="delete_account_title">¿Eliminar la cuenta?</string>
+    <string name="delete_account_message">Tu perfil, tus preferencias musicales y tus publicaciones se eliminarán de forma permanente. Esta acción no se puede deshacer.</string>
+    <string name="delete_account_confirm">Eliminar</string>
+    <string name="delete_account_relogin">Tus datos se han eliminado. Para borrar también el inicio de sesión, vuelve a iniciar sesión y repite este paso.</string>
+    <string name="delete_account_failed">No se pudo eliminar la cuenta. Revisa tu conexión e inténtalo de nuevo.</string>
 </resources>

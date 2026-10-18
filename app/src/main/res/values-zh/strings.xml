@@ -118,4 +118,10 @@
     <string name="instrument_bass">贝斯</string>
     <string name="instrument_keys">键盘</string>
     <string name="instrument_producer">制作人</string>
+    <string name="btn_delete_account">删除我的账号</string>
+    <string name="delete_account_title">删除账号？</string>
+    <string name="delete_account_message">你的个人资料、音乐偏好和帖子将被永久删除，此操作无法撤销。</string>
+    <string name="delete_account_confirm">删除</string>
+    <string name="delete_account_relogin">你的数据已删除。若要同时移除登录信息，请重新登录并再次执行此操作。</string>
+    <string name="delete_account_failed">无法删除账号。请检查网络后重试。</string>
 </resources>
