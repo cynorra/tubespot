@@ -149,6 +149,34 @@
     <string name="delete_account_title">Delete account?</string>
     <string name="delete_account_message">Your profile, music preferences and posts will be permanently deleted. This cannot be undone.</string>
     <string name="delete_account_confirm">Delete</string>
-    <string name="delete_account_relogin">Your data was deleted. To also remove the sign-in itself, sign in again and repeat this step.</string>
     <string name="delete_account_failed">Could not delete the account. Check your connection and try again.</string>
+
+    <!-- Community Playlists & Points System -->
+    <string name="title_community_playlists">Topluluk Playlistleri</string>
+    <string name="nav_playlists">Playlistler</string>
+    <string name="points_badge_format">%d Puan</string>
+    <string name="btn_share_playlist">Playlist Paylaş (-50 Puan)</string>
+    <string name="btn_submit_song">Şarkı Gönder (-30 Puan)</string>
+    <string name="btn_my_submissions">Gelen Başvurular</string>
+    <string name="dialog_share_playlist_title">Toplulukla Playlist Paylaş</string>
+    <string name="dialog_submit_song_title">Playliste Şarkı Başvurusu Yap</string>
+    <string name="hint_playlist_title">Playlist Başlığı</string>
+    <string name="hint_playlist_url">Spotify Playlist Linki</string>
+    <string name="hint_playlist_desc">Açıklama (Örn: Gece sürüşü, Indie keşifler)</string>
+    <string name="hint_genre">Müzik Türü (Örn: Rock, Hip-Hop, Pop)</string>
+    <string name="hint_song_title">Şarkı Adı</string>
+    <string name="hint_artist_name">Sanatçı Adı</string>
+    <string name="hint_song_url">Spotify Şarkı Linki</string>
+    <string name="hint_submission_note">Küratöre Kısa Not (Örn: Yeni teklimiz, dinlerseniz çok sevinirim!)</string>
+    <string name="insufficient_points_title">Yetersiz Puan!</string>
+    <string name="insufficient_points_msg">Bu işlem için %d puan gerekiyor. Mevcut puanınız: %d.\nTopluluk playlistlerinden şarkı dinleyerek puan kazanabilirsiniz!</string>
+    <string name="points_earned_listen">+%d Puan kazandın! Şarkı açıldı.</string>
+    <string name="submission_sent_success">Şarkı başvurunuz küratöre iletildi!</string>
+    <string name="playlist_shared_success">Playlistiniz toplulukla paylaşıldı!</string>
+    <string name="status_pending">Beklemede</string>
+    <string name="status_accepted">Kabul Edildi (+25 Puan)</string>
+    <string name="status_rejected">Reddedildi</string>
+    <string name="btn_accept">Kabul Et</string>
+    <string name="btn_reject">Reddet</string>
+    <string name="btn_listen">Dinle</string>
 </resources>

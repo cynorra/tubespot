@@ -54,4 +54,10 @@
             app:nullable="true"
             android:defaultValue="@null" />
     </fragment>
+
+    <fragment
+        android:id="@+id/nav_community_playlists"
+        android:name="com.cynorra.tubespot.presentation.playlist.CommunityPlaylistsFragment"
+        android:label="Topluluk Playlistleri"
+        tools:layout="@layout/fragment_community_playlists" />
 </navigation>

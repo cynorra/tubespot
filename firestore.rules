@@ -69,5 +69,20 @@ service cloud.firestore {
         allow update, delete: if false;
       }
     }
+
+    // Community Shared Playlists
+    match /shared_playlists/{playlistId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && request.resource.data.creatorId == request.auth.uid;
+      allow update, delete: if isSignedIn() && resource.data.creatorId == request.auth.uid;
+    }
+
+    // Song Submissions for Playlists
+    match /song_submissions/{submissionId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && request.resource.data.applicantId == request.auth.uid;
+      allow update: if isSignedIn() && (resource.data.playlistOwnerId == request.auth.uid || resource.data.applicantId == request.auth.uid);
+      allow delete: if isSignedIn() && (resource.data.playlistOwnerId == request.auth.uid || resource.data.applicantId == request.auth.uid);
+    }
   }
 }

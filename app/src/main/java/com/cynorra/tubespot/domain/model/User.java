@@ -72,4 +72,8 @@ public class User {
 
     public void setAdmin(boolean isAdmin) { this.isAdmin = isAdmin; }
     public boolean isAdmin() { return isAdmin; }
+
+    private int points = 100;
+    public int getPoints() { return points; }
+    public void setPoints(int points) { this.points = points; }
 }
