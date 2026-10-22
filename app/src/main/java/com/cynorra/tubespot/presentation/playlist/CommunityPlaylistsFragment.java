@@ -95,8 +95,12 @@ public class CommunityPlaylistsFragment extends Fragment {
 
         androidx.appcompat.widget.Toolbar toolbar = view.findViewById(R.id.toolbar);
         toolbar.setNavigationOnClickListener(v -> {
-            if (getActivity() != null) {
-                getActivity().onBackPressed();
+            try {
+                androidx.navigation.fragment.NavHostFragment.findNavController(this).navigateUp();
+            } catch (Exception e) {
+                if (getActivity() != null) {
+                    getActivity().onBackPressed();
+                }
             }
         });
     }
