@@ -66,6 +66,35 @@
             tools:text="Musician" />
 
         <LinearLayout
+            android:id="@+id/llProfilePointsBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_points_badge"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvRoleTitle">
+
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:src="@drawable/ic_points_coin" />
+
+            <TextView
+                android:id="@+id/tvProfilePoints"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:textColor="#D99B00"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                tools:text="100 Puan" />
+
+        </LinearLayout>
+
+        <LinearLayout
             android:id="@+id/llSocialLinks"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -74,7 +103,7 @@
             android:orientation="horizontal"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvRoleTitle">
+            app:layout_constraintTop_toBottomOf="@+id/llProfilePointsBadge">
 
             <!-- Instagram -->
             <LinearLayout

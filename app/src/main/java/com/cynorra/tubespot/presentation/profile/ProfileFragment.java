@@ -58,6 +58,7 @@ public class ProfileFragment extends Fragment {
         ShapeableImageView ivProfilePicture = view.findViewById(R.id.ivProfilePicture);
         TextView tvProfileName = view.findViewById(R.id.tvProfileName);
         TextView tvRoleTitle = view.findViewById(R.id.tvRoleTitle);
+        TextView tvProfilePoints = view.findViewById(R.id.tvProfilePoints);
         LinearLayout llCurrentlyPlaying = view.findViewById(R.id.llCurrentlyPlaying);
         TextView tvCurrentlyPlaying = view.findViewById(R.id.tvCurrentlyPlaying);
         RecyclerView rvTopArtists = view.findViewById(R.id.rvTopArtists);
@@ -109,6 +110,9 @@ public class ProfileFragment extends Fragment {
             String role = RoleUtils.getLocalizedRole(requireContext(), user.getRole());
             String instrument = RoleUtils.getLocalizedInstrument(requireContext(), user.getInstrument());
             tvRoleTitle.setText(role + " • " + instrument);
+            if (tvProfilePoints != null) {
+                tvProfilePoints.setText(getString(R.string.points_badge_format, user.getPoints()));
+            }
             topArtistsAdapter.setArtists(user.getTopArtists());
 
             if (user.getPhotoUrl() != null && !user.getPhotoUrl().isEmpty()) {

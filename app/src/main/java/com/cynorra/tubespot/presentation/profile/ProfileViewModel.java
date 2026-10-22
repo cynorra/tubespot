@@ -9,6 +9,7 @@ import androidx.lifecycle.MutableLiveData;
 
 import com.cynorra.tubespot.R;
 import com.cynorra.tubespot.data.remote.FirebaseManager;
+import com.cynorra.tubespot.data.remote.SpotifyConfig;
 import com.cynorra.tubespot.data.repository.SpotifyRepository;
 import com.cynorra.tubespot.domain.model.User;
 import com.google.firebase.firestore.DocumentSnapshot;
@@ -64,12 +65,14 @@ public class ProfileViewModel extends AndroidViewModel {
         List<String> topArtists = (List<String>) documentSnapshot.get("topArtists");
         @SuppressWarnings("unchecked")
         List<String> topTracks = (List<String>) documentSnapshot.get("topTracks");
-        String currentlyPlaying = documentSnapshot.getString("currentlyPlaying");
-        String currentlyPlayingUrl = documentSnapshot.getString("currentlyPlayingUrl");
+        // Spotify-era leftovers: only trust these while the Spotify integration is on.
+        String currentlyPlaying = SpotifyConfig.ENABLED ? documentSnapshot.getString("currentlyPlaying") : null;
+        String currentlyPlayingUrl = SpotifyConfig.ENABLED ? documentSnapshot.getString("currentlyPlayingUrl") : null;
 
         String instagramHandle = documentSnapshot.getString("instagramHandle");
         String tiktokHandle = documentSnapshot.getString("tiktokHandle");
         Boolean isAdmin = documentSnapshot.getBoolean("isAdmin");
+        Long pts = documentSnapshot.getLong("points");
 
         User user = new User(documentSnapshot.getId(), name, photoUrl, role, instrument, topArtists, topTracks);
         user.setCurrentlyPlaying(currentlyPlaying != null ? currentlyPlaying : "");
@@ -77,6 +80,7 @@ public class ProfileViewModel extends AndroidViewModel {
         user.setInstagramHandle(instagramHandle != null ? instagramHandle : "");
         user.setTiktokHandle(tiktokHandle != null ? tiktokHandle : "");
         user.setAdmin(isAdmin != null && isAdmin);
+        user.setPoints(pts != null ? pts.intValue() : 100);
         userLiveData.setValue(user);
     }
 
