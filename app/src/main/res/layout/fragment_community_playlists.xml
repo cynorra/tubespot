@@ -90,6 +90,7 @@
                 android:clipToPadding="false"
                 android:paddingTop="12dp"
                 android:paddingBottom="88dp"
+                android:layoutAnimation="@anim/layout_animation_fall_down"
                 tools:listitem="@layout/item_shared_playlist" />
 
             <!-- Submissions Feed -->
@@ -100,6 +101,7 @@
                 android:clipToPadding="false"
                 android:paddingTop="12dp"
                 android:paddingBottom="88dp"
+                android:layoutAnimation="@anim/layout_animation_fall_down"
                 android:visibility="gone"
                 tools:listitem="@layout/item_song_submission" />
 

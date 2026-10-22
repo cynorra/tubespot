@@ -124,7 +124,13 @@ public class FeedFragment extends Fragment {
         if (btnCommunityPlaylists != null) {
             btnCommunityPlaylists.setOnClickListener(v -> {
                 NavController navController = NavHostFragment.findNavController(this);
-                navController.navigate(R.id.nav_community_playlists);
+                androidx.navigation.NavOptions navOptions = new androidx.navigation.NavOptions.Builder()
+                        .setEnterAnim(R.anim.slide_in_right)
+                        .setExitAnim(R.anim.slide_out_left)
+                        .setPopEnterAnim(R.anim.slide_in_left)
+                        .setPopExitAnim(R.anim.slide_out_right)
+                        .build();
+                navController.navigate(R.id.nav_community_playlists, null, navOptions);
             });
         }
 
