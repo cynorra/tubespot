@@ -10,6 +10,7 @@ import androidx.lifecycle.MutableLiveData;
 
 import com.cynorra.tubespot.R;
 import com.cynorra.tubespot.data.remote.FirebaseManager;
+import com.cynorra.tubespot.data.remote.SpotifyConfig;
 import com.cynorra.tubespot.domain.model.Match;
 import com.cynorra.tubespot.domain.model.User;
 import com.cynorra.tubespot.domain.usecase.CalculateMatchScoreUseCase;
@@ -173,8 +174,9 @@ public class MatchViewModel extends AndroidViewModel {
         List<String> topTracks = (List<String>) doc.get("topTracks");
         @SuppressWarnings("unchecked")
         List<String> topGenres = (List<String>) doc.get("topGenres");
-        String currentlyPlaying = doc.getString("currentlyPlaying");
-        String currentlyPlayingUrl = doc.getString("currentlyPlayingUrl");
+        // Spotify-era leftovers: only trust these while the Spotify integration is on.
+        String currentlyPlaying = SpotifyConfig.ENABLED ? doc.getString("currentlyPlaying") : null;
+        String currentlyPlayingUrl = SpotifyConfig.ENABLED ? doc.getString("currentlyPlayingUrl") : null;
         String instagramHandle = doc.getString("instagramHandle");
         String tiktokHandle = doc.getString("tiktokHandle");
 
