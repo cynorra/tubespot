@@ -1,0 +1,522 @@
+<en-US>
+🎵 Community Playlists: share playlists and suggest songs.
+🏅 Earn points, shown on your profile.
+✨ Fresh design with smoother animations.
+🔧 Better matching.
+</en-US>
+<af>
+🎵 Gemeenskapssnitlyste: deel snitlyste en stel liedjies voor.
+🏅 Verdien punte, sigbaar op jou profiel.
+✨ Varsk ontwerp met gladder animasies.
+🔧 Beter passing.
+</af>
+<am>
+🎵 የማህበረሰብ ዝርዝሮች፦ ዝርዝሮችን ያጋሩ እና ዘፈኖችን ይጠቁሙ።
+🏅 ነጥቦችን ያግኙ፣ በመገለጫዎ ላይ ይታያሉ።
+✨ አዲስ ንድፍ ከቀላል እንቅስቃሴዎች ጋር።
+🔧 የተሻለ ማዛመድ።
+</am>
+<ar>
+🎵 قوائم تشغيل المجتمع: شارك القوائم واقترح الأغاني.
+🏅 اكسب نقاطًا تظهر في ملفك الشخصي.
+✨ تصميم جديد برسوم متحركة أكثر سلاسة.
+🔧 مطابقة أفضل.
+</ar>
+<az-AZ>
+🎵 İcma pleylistləri: pleylistləri paylaşın və mahnı təklif edin.
+🏅 Xal qazanın, profilinizdə görünür.
+✨ Daha rəvan animasiyalarla yeni dizayn.
+🔧 Daha yaxşı uyğunlaşdırma.
+</az-AZ>
+<be>
+🎵 Плэйлісты супольнасці: дзяліцеся плэйлістамі і прапаноўвайце песні.
+🏅 Зарабляйце ачкі, яны бачныя ў профілі.
+✨ Новы дызайн з больш плаўнымі анімацыямі.
+🔧 Лепшае спалучэнне.
+</be>
+<bg>
+🎵 Плейлисти на общността: споделяйте плейлисти и предлагайте песни.
+🏅 Печелете точки, видими в профила ви.
+✨ Нов дизайн с по-плавни анимации.
+🔧 По-добро съвпадение.
+</bg>
+<bn-BD>
+🎵 কমিউনিটি প্লেলিস্ট: প্লেলিস্ট শেয়ার করুন ও গান প্রস্তাব করুন।
+🏅 পয়েন্ট অর্জন করুন, প্রোফাইলে দেখা যাবে।
+✨ আরও মসৃণ অ্যানিমেশনসহ নতুন ডিজাইন।
+🔧 উন্নত ম্যাচিং।
+</bn-BD>
+<ca>
+🎵 Llistes de la comunitat: comparteix llistes i suggereix cançons.
+🏅 Guanya punts, visibles al teu perfil.
+✨ Disseny renovat amb animacions més fluides.
+🔧 Millor coincidència.
+</ca>
+<cs-CZ>
+🎵 Komunitní playlisty: sdílejte playlisty a navrhujte skladby.
+🏅 Získávejte body zobrazené na profilu.
+✨ Nový vzhled s plynulejšími animacemi.
+🔧 Lepší párování.
+</cs-CZ>
+<da-DK>
+🎵 Fællesskabets playlister: del playlister og foreslå sange.
+🏅 Optjen point, der vises på din profil.
+✨ Nyt design med mere flydende animationer.
+🔧 Bedre matching.
+</da-DK>
+<de-DE>
+🎵 Community-Playlists: Playlists teilen und Songs vorschlagen.
+🏅 Punkte sammeln, sichtbar in deinem Profil.
+✨ Frisches Design mit flüssigeren Animationen.
+🔧 Besseres Matching.
+</de-DE>
+<el-GR>
+🎵 Λίστες της κοινότητας: μοιραστείτε λίστες και προτείνετε τραγούδια.
+🏅 Κερδίστε πόντους που φαίνονται στο προφίλ σας.
+✨ Νέος σχεδιασμός με πιο ομαλά animation.
+🔧 Καλύτερο ταίριασμα.
+</el-GR>
+<en-AU>
+🎵 Community Playlists: share playlists and suggest songs.
+🏅 Earn points, shown on your profile.
+✨ Fresh design with smoother animations.
+🔧 Better matching.
+</en-AU>
+<en-CA>
+🎵 Community Playlists: share playlists and suggest songs.
+🏅 Earn points, shown on your profile.
+✨ Fresh design with smoother animations.
+🔧 Better matching.
+</en-CA>
+<en-GB>
+🎵 Community Playlists: share playlists and suggest songs.
+🏅 Earn points, shown on your profile.
+✨ Fresh design with smoother animations.
+🔧 Better matching.
+</en-GB>
+<en-IN>
+🎵 Community Playlists: share playlists and suggest songs.
+🏅 Earn points, shown on your profile.
+✨ Fresh design with smoother animations.
+🔧 Better matching.
+</en-IN>
+<en-SG>
+🎵 Community Playlists: share playlists and suggest songs.
+🏅 Earn points, shown on your profile.
+✨ Fresh design with smoother animations.
+🔧 Better matching.
+</en-SG>
+<en-ZA>
+🎵 Community Playlists: share playlists and suggest songs.
+🏅 Earn points, shown on your profile.
+✨ Fresh design with smoother animations.
+🔧 Better matching.
+</en-ZA>
+<es-419>
+🎵 Playlists de la comunidad: comparte playlists y sugiere canciones.
+🏅 Gana puntos, visibles en tu perfil.
+✨ Diseño renovado con animaciones más fluidas.
+🔧 Mejor coincidencia.
+</es-419>
+<es-ES>
+🎵 Listas de la comunidad: comparte listas y sugiere canciones.
+🏅 Gana puntos, visibles en tu perfil.
+✨ Diseño renovado con animaciones más fluidas.
+🔧 Mejor coincidencia.
+</es-ES>
+<es-US>
+🎵 Playlists de la comunidad: comparte playlists y sugiere canciones.
+🏅 Gana puntos, visibles en tu perfil.
+✨ Diseño renovado con animaciones más fluidas.
+🔧 Mejor coincidencia.
+</es-US>
+<et>
+🎵 Kogukonna esitusloendid: jaga esitusloendeid ja soovita lugusid.
+🏅 Teeni punkte, mis kuvatakse profiilis.
+✨ Uus kujundus sujuvamate animatsioonidega.
+🔧 Parem sobitamine.
+</et>
+<eu-ES>
+🎵 Komunitatearen zerrendak: partekatu zerrendak eta iradoki abestiak.
+🏅 Irabazi puntuak, zure profilean ikusgai.
+✨ Diseinu berria animazio leunagoekin.
+🔧 Parekatze hobea.
+</eu-ES>
+<fa>
+🎵 پلی‌لیست‌های جامعه: پلی‌لیست به اشتراک بگذارید و آهنگ پیشنهاد دهید.
+🏅 امتیاز کسب کنید، در پروفایل شما نمایش داده می‌شود.
+✨ طراحی تازه با انیمیشن‌های روان‌تر.
+🔧 تطبیق بهتر.
+</fa>
+<fa-AE>
+🎵 پلی‌لیست‌های جامعه: پلی‌لیست به اشتراک بگذارید و آهنگ پیشنهاد دهید.
+🏅 امتیاز کسب کنید، در پروفایل شما نمایش داده می‌شود.
+✨ طراحی تازه با انیمیشن‌های روان‌تر.
+🔧 تطبیق بهتر.
+</fa-AE>
+<fa-AF>
+🎵 پلی‌لیست‌های جامعه: پلی‌لیست شریک کنید و آهنگ پیشنهاد کنید.
+🏅 امتیاز کسب کنید، در پروفایل شما نمایش داده می‌شود.
+✨ طرح تازه با انیمیشن‌های روان‌تر.
+🔧 تطبیق بهتر.
+</fa-AF>
+<fa-IR>
+🎵 پلی‌لیست‌های جامعه: پلی‌لیست به اشتراک بگذارید و آهنگ پیشنهاد دهید.
+🏅 امتیاز کسب کنید، در پروفایل شما نمایش داده می‌شود.
+✨ طراحی تازه با انیمیشن‌های روان‌تر.
+🔧 تطبیق بهتر.
+</fa-IR>
+<fi-FI>
+🎵 Yhteisön soittolistat: jaa soittolistoja ja ehdota kappaleita.
+🏅 Ansaitse pisteitä, jotka näkyvät profiilissasi.
+✨ Uusi ilme sulavammilla animaatioilla.
+🔧 Parempi yhdistäminen.
+</fi-FI>
+<fil>
+🎵 Mga Playlist ng Komunidad: magbahagi ng playlist at magmungkahi ng kanta.
+🏅 Kumita ng puntos, makikita sa iyong profile.
+✨ Bagong disenyo na may mas malinis na animation.
+🔧 Mas mahusay na pagtutugma.
+</fil>
+<fr-CA>
+🎵 Listes de lecture communautaires : partagez des listes et suggérez des chansons.
+🏅 Gagnez des points, visibles sur votre profil.
+✨ Nouveau design avec des animations plus fluides.
+🔧 Meilleur jumelage.
+</fr-CA>
+<fr-FR>
+🎵 Playlists de la communauté : partagez des playlists et suggérez des titres.
+🏅 Gagnez des points, visibles sur votre profil.
+✨ Nouveau design avec des animations plus fluides.
+🔧 Meilleur matching.
+</fr-FR>
+<gl-ES>
+🎵 Listas da comunidade: comparte listas e suxire cancións.
+🏅 Gaña puntos, visibles no teu perfil.
+✨ Deseño renovado con animacións máis fluídas.
+🔧 Mellor coincidencia.
+</gl-ES>
+<gu>
+🎵 કમ્યુનિટી પ્લેલિસ્ટ: પ્લેલિસ્ટ શેર કરો અને ગીતો સૂચવો.
+🏅 પોઈન્ટ કમાઓ, તમારી પ્રોફાઇલમાં દેખાશે.
+✨ વધુ સરળ એનિમેશન સાથે નવી ડિઝાઇન.
+🔧 બહેતર મેચિંગ.
+</gu>
+<hi-IN>
+🎵 कम्युनिटी प्लेलिस्ट: प्लेलिस्ट साझा करें और गाने सुझाएं।
+🏅 पॉइंट कमाएं, आपकी प्रोफ़ाइल में दिखेंगे।
+✨ अधिक सहज एनिमेशन के साथ नया डिज़ाइन।
+🔧 बेहतर मैचिंग।
+</hi-IN>
+<hr>
+🎵 Playlisti zajednice: dijelite playliste i predlažite pjesme.
+🏅 Skupljajte bodove koji se vide na vašem profilu.
+✨ Novi dizajn s glađim animacijama.
+🔧 Bolje povezivanje.
+</hr>
+<hu-HU>
+🎵 Közösségi lejátszási listák: osszon meg listákat és javasoljon dalokat.
+🏅 Gyűjtsön pontokat, amelyek megjelennek a profilján.
+✨ Friss dizájn gördülékenyebb animációkkal.
+🔧 Jobb párosítás.
+</hu-HU>
+<hy-AM>
+🎵 Համայնքի նվագացանկեր. կիսվեք նվագացանկերով և առաջարկեք երգեր։
+🏅 Վաստակեք միավորներ, որոնք երևում են ձեր պրոֆիլում։
+✨ Թարմ դիզայն՝ ավելի սահուն անիմացիաներով։
+🔧 Ավելի լավ համապատասխանեցում։
+</hy-AM>
+<id>
+🎵 Playlist Komunitas: bagikan playlist dan sarankan lagu.
+🏅 Dapatkan poin, tampil di profil Anda.
+✨ Desain baru dengan animasi lebih mulus.
+🔧 Pencocokan lebih baik.
+</id>
+<is-IS>
+🎵 Spilunarlistar samfélagsins: deildu listum og stingdu upp á lögum.
+🏅 Safnaðu stigum sem sjást á prófílnum þínum.
+✨ Ferskt útlit með mýkri hreyfimyndum.
+🔧 Betri pörun.
+</is-IS>
+<it-IT>
+🎵 Playlist della community: condividi playlist e suggerisci brani.
+🏅 Guadagna punti, visibili sul tuo profilo.
+✨ Nuovo design con animazioni più fluide.
+🔧 Abbinamenti migliori.
+</it-IT>
+<iw-IL>
+🎵 פלייליסטים של הקהילה: שתפו פלייליסטים והציעו שירים.
+🏅 צברו נקודות שמוצגות בפרופיל שלכם.
+✨ עיצוב חדש עם אנימציות חלקות יותר.
+🔧 התאמה טובה יותר.
+</iw-IL>
+<ja-JP>
+🎵 コミュニティプレイリスト：プレイリストを共有して曲を提案できます。
+🏅 ポイントを獲得してプロフィールに表示。
+✨ より滑らかなアニメーションの新デザイン。
+🔧 マッチングを改善しました。
+</ja-JP>
+<ka-GE>
+🎵 საზოგადოების პლეილისტები: გააზიარეთ პლეილისტები და შესთავაზეთ სიმღერები.
+🏅 მოიპოვეთ ქულები, რომლებიც ჩანს თქვენს პროფილზე.
+✨ ახალი დიზაინი უფრო გლუვი ანიმაციებით.
+🔧 უკეთესი შეხამება.
+</ka-GE>
+<kk>
+🎵 Қауымдастық плейлисттері: плейлисттермен бөлісіп, әндер ұсыныңыз.
+🏅 Профиліңізде көрінетін ұпайлар жинаңыз.
+✨ Анағұрлым жұмсақ анимациялы жаңа дизайн.
+🔧 Жақсартылған сәйкестендіру.
+</kk>
+<km-KH>
+🎵 បញ្ជីចាក់សហគមន៍៖ ចែករំលែកបញ្ជីចាក់ និងស្នើបទចម្រៀង។
+🏅 ទទួលពិន្ទុ បង្ហាញលើប្រូហ្វាល់របស់អ្នក។
+✨ ការរចនាថ្មីជាមួយចលនាកាន់តែរលូន។
+🔧 ការផ្គូផ្គងកាន់តែប្រសើរ។
+</km-KH>
+<kn-IN>
+🎵 ಸಮುದಾಯ ಪ್ಲೇಲಿಸ್ಟ್‌ಗಳು: ಪ್ಲೇಲಿಸ್ಟ್ ಹಂಚಿಕೊಳ್ಳಿ ಮತ್ತು ಹಾಡುಗಳನ್ನು ಸೂಚಿಸಿ.
+🏅 ಅಂಕಗಳನ್ನು ಗಳಿಸಿ, ನಿಮ್ಮ ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ.
+✨ ಸುಗಮ ಅನಿಮೇಶನ್‌ಗಳೊಂದಿಗೆ ಹೊಸ ವಿನ್ಯಾಸ.
+🔧 ಉತ್ತಮ ಹೊಂದಾಣಿಕೆ.
+</kn-IN>
+<ko-KR>
+🎵 커뮤니티 플레이리스트: 플레이리스트를 공유하고 곡을 제안하세요.
+🏅 포인트를 모으면 프로필에 표시됩니다.
+✨ 더 부드러운 애니메이션의 새로운 디자인.
+🔧 매칭이 개선되었습니다.
+</ko-KR>
+<ky-KG>
+🎵 Жамааттын плейлисттери: плейлисттерди бөлүшүп, ырларды сунуштаңыз.
+🏅 Профилиңизде көрүнгөн упайларды топтоңуз.
+✨ Анимациясы жумшак жаңы дизайн.
+🔧 Жакшыртылган дал келтирүү.
+</ky-KG>
+<lo-LA>
+🎵 ເພລລິດຊຸມຊົນ: ແບ່ງປັນເພລລິດ ແລະ ແນະນຳເພງ.
+🏅 ສະສົມຄະແນນ ສະແດງໃນໂປຣໄຟລ໌ຂອງທ່ານ.
+✨ ດີໄຊນ໌ໃໝ່ພ້ອມແອນິເມຊັນທີ່ລຽບຂຶ້ນ.
+🔧 ການຈັບຄູ່ທີ່ດີຂຶ້ນ.
+</lo-LA>
+<lt>
+🎵 Bendruomenės grojaraščiai: dalinkitės grojaraščiais ir siūlykite dainas.
+🏅 Rinkite taškus, rodomus jūsų profilyje.
+✨ Naujas dizainas su sklandesnėmis animacijomis.
+🔧 Geresnis suderinimas.
+</lt>
+<lv>
+🎵 Kopienas atskaņošanas saraksti: dalieties ar sarakstiem un ieteiciet dziesmas.
+🏅 Pelniet punktus, kas redzami jūsu profilā.
+✨ Jauns dizains ar plūstošākām animācijām.
+🔧 Labāka saskaņošana.
+</lv>
+<mk-MK>
+🎵 Плејлисти на заедницата: споделувајте плејлисти и предлагајте песни.
+🏅 Заработете поени видливи на вашиот профил.
+✨ Нов дизајн со поемазни анимации.
+🔧 Подобро совпаѓање.
+</mk-MK>
+<ml-IN>
+🎵 കമ്മ്യൂണിറ്റി പ്ലേലിസ്റ്റുകൾ: പ്ലേലിസ്റ്റുകൾ പങ്കിടുക, ഗാനങ്ങൾ നിർദ്ദേശിക്കുക.
+🏅 പോയിന്റുകൾ നേടൂ, പ്രൊഫൈലിൽ കാണാം.
+✨ കൂടുതൽ സുഗമമായ ആനിമേഷനുകളുള്ള പുതിയ ഡിസൈൻ.
+🔧 മികച്ച മാച്ചിംഗ്.
+</ml-IN>
+<mn-MN>
+🎵 Нийгэмлэгийн жагсаалт: жагсаалтаа хуваалцаж, дуу санал болгоорой.
+🏅 Профайл дээр харагдах оноо цуглуулаарай.
+✨ Илүү жигд анимацтай шинэ дизайн.
+🔧 Илүү сайн тохируулга.
+</mn-MN>
+<mr-IN>
+🎵 कम्युनिटी प्लेलिस्ट: प्लेलिस्ट शेअर करा आणि गाणी सुचवा.
+🏅 पॉइंट्स मिळवा, तुमच्या प्रोफाइलवर दिसतील.
+✨ अधिक सुरळीत अ‍ॅनिमेशनसह नवीन डिझाइन.
+🔧 उत्तम मॅचिंग.
+</mr-IN>
+<ms>
+🎵 Senarai Main Komuniti: kongsi senarai main dan cadangkan lagu.
+🏅 Dapatkan mata, dipaparkan pada profil anda.
+✨ Reka bentuk baharu dengan animasi lebih lancar.
+🔧 Padanan lebih baik.
+</ms>
+<ms-MY>
+🎵 Senarai Main Komuniti: kongsi senarai main dan cadangkan lagu.
+🏅 Dapatkan mata, dipaparkan pada profil anda.
+✨ Reka bentuk baharu dengan animasi lebih lancar.
+🔧 Padanan lebih baik.
+</ms-MY>
+<my-MM>
+🎵 အသိုင်းအဝိုင်း ဖွင့်ထားသောစာရင်းများ- စာရင်းများ မျှဝေပြီး သီချင်းများ အကြံပြုပါ။
+🏅 ပရိုဖိုင်တွင် ပြသသော အမှတ်များ ရယူပါ။
+✨ ပိုချောမွေ့သော အန်နီမေးရှင်းဖြင့် ဒီဇိုင်းအသစ်။
+🔧 ပိုကောင်းသော ကိုက်ညီမှု။
+</my-MM>
+<ne-NP>
+🎵 सामुदायिक प्लेलिस्ट: प्लेलिस्ट साझा गर्नुहोस् र गीत सुझाउनुहोस्।
+🏅 अंक कमाउनुहोस्, तपाईंको प्रोफाइलमा देखिन्छ।
+✨ अझ सहज एनिमेसनसहितको नयाँ डिजाइन।
+🔧 राम्रो मिलान।
+</ne-NP>
+<nl-NL>
+🎵 Community-afspeellijsten: deel afspeellijsten en stel nummers voor.
+🏅 Verdien punten, zichtbaar op je profiel.
+✨ Nieuw ontwerp met soepelere animaties.
+🔧 Betere matching.
+</nl-NL>
+<no-NO>
+🎵 Fellesskapets spillelister: del spillelister og foreslå sanger.
+🏅 Tjen poeng som vises på profilen din.
+✨ Ny design med jevnere animasjoner.
+🔧 Bedre matching.
+</no-NO>
+<pa>
+🎵 ਕਮਿਊਨਿਟੀ ਪਲੇਲਿਸਟ: ਪਲੇਲਿਸਟ ਸਾਂਝੀਆਂ ਕਰੋ ਅਤੇ ਗੀਤ ਸੁਝਾਓ।
+🏅 ਪੁਆਇੰਟ ਕਮਾਓ, ਤੁਹਾਡੀ ਪ੍ਰੋਫਾਈਲ ਵਿੱਚ ਦਿਖਾਈ ਦੇਣਗੇ।
+✨ ਹੋਰ ਸੁਚਾਰੂ ਐਨੀਮੇਸ਼ਨ ਨਾਲ ਨਵਾਂ ਡਿਜ਼ਾਈਨ।
+🔧 ਬਿਹਤਰ ਮੈਚਿੰਗ।
+</pa>
+<pl-PL>
+🎵 Playlisty społeczności: udostępniaj playlisty i proponuj utwory.
+🏅 Zdobywaj punkty widoczne na profilu.
+✨ Nowy wygląd z płynniejszymi animacjami.
+🔧 Lepsze dopasowanie.
+</pl-PL>
+<pt-BR>
+🎵 Playlists da comunidade: compartilhe playlists e sugira músicas.
+🏅 Ganhe pontos, exibidos no seu perfil.
+✨ Novo visual com animações mais suaves.
+🔧 Melhor combinação.
+</pt-BR>
+<pt-PT>
+🎵 Playlists da comunidade: partilhe playlists e sugira músicas.
+🏅 Ganhe pontos, apresentados no seu perfil.
+✨ Novo visual com animações mais suaves.
+🔧 Melhor correspondência.
+</pt-PT>
+<rm>
+🎵 Glistas da la communitad: parta glistas e propona chanzuns.
+🏅 Guadogna puncts che cumparan en tes profil.
+✨ Nov design cun animaziuns pli flissaivlas.
+🔧 Meglra correspundenza.
+</rm>
+<ro>
+🎵 Playlisturi ale comunității: partajează playlisturi și sugerează melodii.
+🏅 Câștigă puncte, afișate pe profilul tău.
+✨ Design nou cu animații mai fluide.
+🔧 Potrivire mai bună.
+</ro>
+<ru-RU>
+🎵 Плейлисты сообщества: делитесь плейлистами и предлагайте треки.
+🏅 Зарабатывайте баллы, они видны в профиле.
+✨ Новый дизайн с более плавной анимацией.
+🔧 Улучшен подбор.
+</ru-RU>
+<si-LK>
+🎵 ප්‍රජා ප්ලේලිස්ට්: ප්ලේලිස්ට් බෙදාගන්න සහ ගීත යෝජනා කරන්න.
+🏅 ඔබේ පැතිකඩේ පෙනෙන ලකුණු උපයන්න.
+✨ වඩා සුමට සජීවිකරණ සහිත නව සැලසුම.
+🔧 වඩා හොඳ ගැලපීම.
+</si-LK>
+<sk>
+🎵 Komunitné playlisty: zdieľajte playlisty a navrhujte skladby.
+🏅 Získavajte body zobrazené na profile.
+✨ Nový vzhľad s plynulejšími animáciami.
+🔧 Lepšie párovanie.
+</sk>
+<sl>
+🎵 Skupnostni seznami predvajanja: delite sezname in predlagajte skladbe.
+🏅 Zbirajte točke, vidne na vašem profilu.
+✨ Nova podoba z bolj tekočimi animacijami.
+🔧 Boljše ujemanje.
+</sl>
+<sq>
+🎵 Listat e komunitetit: ndani lista dhe sugjeroni këngë.
+🏅 Fitoni pikë, të dukshme në profilin tuaj.
+✨ Dizajn i ri me animacione më të buta.
+🔧 Përputhje më e mirë.
+</sq>
+<sr>
+🎵 Плејлисте заједнице: делите плејлисте и предлажите песме.
+🏅 Сакупљајте поене који се виде на профилу.
+✨ Нови дизајн са глаткијим анимацијама.
+🔧 Боље упаривање.
+</sr>
+<sv-SE>
+🎵 Communityspellistor: dela spellistor och föreslå låtar.
+🏅 Tjäna poäng som visas på din profil.
+✨ Ny design med mjukare animationer.
+🔧 Bättre matchning.
+</sv-SE>
+<sw>
+🎵 Orodha za Jamii: shiriki orodha na pendekeza nyimbo.
+🏅 Pata pointi, zinaonekana kwenye wasifu wako.
+✨ Muundo mpya wenye uhuishaji laini zaidi.
+🔧 Ulinganishaji bora.
+</sw>
+<ta-IN>
+🎵 சமூக பிளேலிஸ்ட்கள்: பிளேலிஸ்ட்களைப் பகிர்ந்து பாடல்களைப் பரிந்துரைக்கவும்.
+🏅 புள்ளிகளைப் பெறுங்கள், உங்கள் சுயவிவரத்தில் தெரியும்.
+✨ மென்மையான அனிமேஷன்களுடன் புதிய வடிவமைப்பு.
+🔧 சிறந்த பொருத்தம்.
+</ta-IN>
+<te-IN>
+🎵 కమ్యూనిటీ ప్లేలిస్ట్‌లు: ప్లేలిస్ట్‌లను షేర్ చేయండి, పాటలను సూచించండి.
+🏅 పాయింట్లు సంపాదించండి, మీ ప్రొఫైల్‌లో కనిపిస్తాయి.
+✨ మరింత సున్నితమైన యానిమేషన్లతో కొత్త డిజైన్.
+🔧 మెరుగైన మ్యాచింగ్.
+</te-IN>
+<th>
+🎵 เพลย์ลิสต์ชุมชน: แชร์เพลย์ลิสต์และแนะนำเพลง
+🏅 สะสมคะแนน แสดงบนโปรไฟล์ของคุณ
+✨ ดีไซน์ใหม่ แอนิเมชันลื่นไหลขึ้น
+🔧 การจับคู่ดีขึ้น
+</th>
+<tr-TR>
+🎵 Topluluk Çalma Listeleri: listeleri paylaşın ve şarkı önerin.
+🏅 Profilinizde görünen puanlar kazanın.
+✨ Daha akıcı animasyonlarla yenilenen tasarım.
+🔧 Daha iyi eşleşme.
+</tr-TR>
+<uk>
+🎵 Плейлисти спільноти: діліться плейлистами та пропонуйте пісні.
+🏅 Заробляйте бали, які видно у профілі.
+✨ Новий дизайн із плавнішою анімацією.
+🔧 Покращено підбір.
+</uk>
+<ur>
+🎵 کمیونٹی پلے لسٹس: پلے لسٹس شیئر کریں اور گانے تجویز کریں۔
+🏅 پوائنٹس کمائیں، آپ کی پروفائل پر نظر آئیں گے۔
+✨ زیادہ ہموار اینیمیشن کے ساتھ نیا ڈیزائن۔
+🔧 بہتر میچنگ۔
+</ur>
+<vi>
+🎵 Playlist cộng đồng: chia sẻ playlist và đề xuất bài hát.
+🏅 Kiếm điểm, hiển thị trên hồ sơ của bạn.
+✨ Thiết kế mới với hiệu ứng mượt mà hơn.
+🔧 Ghép đôi tốt hơn.
+</vi>
+<zh-CN>
+🎵 社区歌单：分享歌单并推荐歌曲。
+🏅 赚取积分，显示在你的个人资料中。
+✨ 全新设计，动画更流畅。
+🔧 优化匹配。
+</zh-CN>
+<zh-HK>
+🎵 社群歌單：分享歌單並推薦歌曲。
+🏅 賺取積分，顯示於你的個人檔案。
+✨ 全新設計，動畫更流暢。
+🔧 改善配對。
+</zh-HK>
+<zh-TW>
+🎵 社群歌單：分享歌單並推薦歌曲。
+🏅 賺取點數，顯示於你的個人檔案。
+✨ 全新設計，動畫更流暢。
+🔧 改善配對。
+</zh-TW>
+<zu>
+🎵 Amalisti Omphakathi: yabelana ngamalisti futhi uphakamise izingoma.
+🏅 Thola amaphoyinti, abonakala kuphrofayela yakho.
+✨ Idizayini entsha enokunyakaza okushelelayo.
+🔧 Ukufanisa okungcono.
+</zu>
