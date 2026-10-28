@@ -2,7 +2,7 @@ rules_version = '2';
 
 // NOT DEPLOYED AUTOMATICALLY. Deploy with:
 //   firebase deploy --only firestore:rules
-// (requires Firebase CLI login for this project, which this environment does not have).
+// (project tubespot-61a46 in .firebaserc; needs a logged-in Firebase CLI).
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -23,6 +23,10 @@ service cloud.firestore {
                     && request.resource.data.get('isAdmin', false) == false;
       allow update: if isSignedIn() && request.auth.uid == userId
                     && request.resource.data.get('isAdmin', false) == resource.data.get('isAdmin', false);
+      // A playlist owner rewards the applicant of an accepted song (PointsManager.addPoints on
+      // another user's doc). Everyone else's doc may only have its "points" field touched.
+      allow update: if isSignedIn()
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['points']);
       allow delete: if isSignedIn() && request.auth.uid == userId;
     }
 
