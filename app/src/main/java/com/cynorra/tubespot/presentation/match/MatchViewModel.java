@@ -68,9 +68,10 @@ public class MatchViewModel extends AndroidViewModel {
                     if (countryCode == null || countryCode.isEmpty()) {
                         countryCode = CountryUtil.getCountryCode(getApplication());
                     }
+                    final String resolvedCountry = countryCode != null ? countryCode : "";
                     Query candidates = db.collection("users");
-                    if (!countryCode.isEmpty()) {
-                        candidates = candidates.whereEqualTo("countryCode", countryCode);
+                    if (!resolvedCountry.isEmpty()) {
+                        candidates = candidates.whereEqualTo("countryCode", resolvedCountry);
                     }
                     candidates.limit(MAX_CANDIDATES).get()
                             .addOnSuccessListener(queryDocumentSnapshots -> {
@@ -82,7 +83,7 @@ public class MatchViewModel extends AndroidViewModel {
                                         others.add(mapUser(doc));
                                     }
                                 }
-                                if (others.size() < 3 && !countryCode.isEmpty()) {
+                                if (others.size() < 3 && !resolvedCountry.isEmpty()) {
                                     // Global fallback so new markets never see an empty Match screen
                                     db.collection("users").limit(MAX_CANDIDATES).get()
                                             .addOnSuccessListener(globalSnap -> {
