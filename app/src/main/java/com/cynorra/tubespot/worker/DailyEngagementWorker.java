@@ -70,10 +70,28 @@ public class DailyEngagementWorker extends Worker {
 
         createNotificationChannel(context);
 
-        Random random = new Random();
-        int index = random.nextInt(ENGAGEMENT_MESSAGES.length);
-        String title = context.getString(ENGAGEMENT_TITLES[index]);
-        String message = context.getString(ENGAGEMENT_MESSAGES[index]);
+        // Gentle by design: nothing if the user already opened the app today or if it is night.
+        if (com.cynorra.tubespot.util.StreakManager.openedToday(context)) {
+            return;
+        }
+        int hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY);
+        if (hour < 9 || hour >= 22) {
+            return;
+        }
+
+        String title;
+        String message;
+        int streak = com.cynorra.tubespot.util.StreakManager.getStreak(context);
+        if (streak >= 2) {
+            // Personal: protect the streak the user has built (the streak is still alive until tonight).
+            title = context.getString(R.string.notif_streak_title_fmt, streak);
+            message = context.getString(R.string.notif_streak_msg);
+        } else {
+            Random random = new Random();
+            int index = random.nextInt(ENGAGEMENT_MESSAGES.length);
+            title = context.getString(ENGAGEMENT_TITLES[index]);
+            message = context.getString(ENGAGEMENT_MESSAGES[index]);
+        }
 
         Intent intent = new Intent(context, MainActivity.class);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);

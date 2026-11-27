@@ -84,6 +84,10 @@ public class ProfileFragment extends Fragment {
             });
         }
 
+        setupGrowthCard(view);
+
+        setupGrowthCard(view);
+
         Button btnLinkGoogle = view.findViewById(R.id.btnLinkGoogle);
         FirebaseUser signedIn = FirebaseManager.getInstance().getAuth().getCurrentUser();
         if (signedIn != null && signedIn.isAnonymous() && !SpotifyConfig.ENABLED) {
@@ -381,5 +385,87 @@ public class ProfileFragment extends Fragment {
                 }
             })
             .show();
+    }
+
+    /** Streak, weekly wrapped card, invite link and "what are you listening to" status. */
+    private void setupGrowthCard(View view) {
+        android.content.Context ctx = requireContext();
+        TextView tvStreak = view.findViewById(R.id.tvStreak);
+        TextView tvBest = view.findViewById(R.id.tvStreakBest);
+        TextView tvBadges = view.findViewById(R.id.tvBadges);
+        final int streak = com.cynorra.tubespot.util.StreakManager.getStreak(ctx);
+        tvStreak.setText("🔥 " + getString(R.string.growth_streak_fmt, streak));
+        tvBest.setText(getString(R.string.growth_best_fmt,
+                com.cynorra.tubespot.util.StreakManager.getLongest(ctx),
+                com.cynorra.tubespot.util.StreakManager.getTotalDays(ctx)));
+        java.util.List<Integer> badges = com.cynorra.tubespot.util.StreakManager.earnedBadges(ctx);
+        if (badges.isEmpty()) {
+            tvBadges.setText(R.string.growth_badges_none);
+        } else {
+            StringBuilder sb = new StringBuilder();
+            for (int b : badges) {
+                if (sb.length() > 0) sb.append(", ");
+                sb.append(getString(R.string.badge_day_fmt, b));
+            }
+            tvBadges.setText(getString(R.string.growth_badge_fmt, sb.toString()));
+        }
+
+        final FirebaseUser me = FirebaseManager.getInstance().getAuth().getCurrentUser();
+        final String uid = me != null ? me.getUid() : "";
+
+        view.findViewById(R.id.btnShareWrapped).setOnClickListener(v -> {
+            int days = com.cynorra.tubespot.util.StreakManager.getWeekDays(ctx);
+            int listens = com.cynorra.tubespot.util.StreakManager.getWeekStat(ctx, com.cynorra.tubespot.util.StreakManager.STAT_LISTENS);
+            int sugg = com.cynorra.tubespot.util.StreakManager.getWeekStat(ctx, com.cynorra.tubespot.util.StreakManager.STAT_SUGGESTIONS);
+            int acc = com.cynorra.tubespot.util.StreakManager.getWeekStat(ctx, com.cynorra.tubespot.util.StreakManager.STAT_ACCEPTED);
+            com.cynorra.tubespot.util.ShareCardUtil.share(ctx, com.cynorra.tubespot.util.ShareCardUtil.KIND_WRAPPED, uid,
+                    getString(R.string.wrapped_kicker), getString(R.string.wrapped_big_fmt, days),
+                    new String[]{
+                            getString(R.string.wrapped_line_listens, listens),
+                            getString(R.string.wrapped_line_suggestions, sugg),
+                            getString(R.string.wrapped_line_accepted, acc),
+                            getString(R.string.wrapped_line_streak, streak)});
+        });
+
+        view.findViewById(R.id.btnShareStreak).setOnClickListener(v ->
+                com.cynorra.tubespot.util.ShareCardUtil.share(ctx, com.cynorra.tubespot.util.ShareCardUtil.KIND_STREAK, uid,
+                        getString(R.string.streak_kicker), getString(R.string.streak_big_fmt, streak),
+                        new String[]{getString(R.string.growth_best_fmt,
+                                com.cynorra.tubespot.util.StreakManager.getLongest(ctx),
+                                com.cynorra.tubespot.util.StreakManager.getTotalDays(ctx))}));
+
+        view.findViewById(R.id.btnInviteFriend).setOnClickListener(v ->
+                com.cynorra.tubespot.util.ReferralManager.shareInvite(ctx, uid, getString(R.string.invite_message)));
+
+        view.findViewById(R.id.btnNowListening).setOnClickListener(v -> showNowListeningDialog(me));
+    }
+
+    /** Posts a short "listening now" status to the feed (manual, so it works without Spotify login). */
+    private void showNowListeningDialog(FirebaseUser me) {
+        if (me == null) return;
+        final android.widget.EditText input = new android.widget.EditText(requireContext());
+        input.setHint(R.string.now_listening_hint);
+        input.setSingleLine(true);
+        input.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(120)});
+        new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                .setTitle(R.string.now_listening_title)
+                .setView(input)
+                .setPositiveButton(R.string.btn_send, (d, w) -> {
+                    String s = input.getText().toString().trim();
+                    if (s.isEmpty()) return;
+                    com.cynorra.tubespot.domain.model.Post post = new com.cynorra.tubespot.domain.model.Post(
+                            me.getUid(),
+                            me.getDisplayName() != null ? me.getDisplayName() : "TubeSpot",
+                            me.getPhotoUrl() != null ? me.getPhotoUrl().toString() : "",
+                            getString(R.string.now_listening_post_fmt, s),
+                            com.cynorra.tubespot.util.CountryUtil.getCountryCode(requireContext()),
+                            false);
+                    FirebaseManager.getInstance().getDb().collection("posts").add(post)
+                            .addOnSuccessListener(r -> {
+                                if (isAdded()) Toast.makeText(getContext(), R.string.now_listening_posted, Toast.LENGTH_SHORT).show();
+                            });
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
     }
 }

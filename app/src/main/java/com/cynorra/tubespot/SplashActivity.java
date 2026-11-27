@@ -28,6 +28,9 @@ public class SplashActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_splash);
 
+        com.cynorra.tubespot.util.ReferralManager.handleDeepLink(this, getIntent().getData());
+        com.cynorra.tubespot.util.ReferralManager.captureInstallReferrer(this);
+
         animateBrandEntrance();
         initializeConsentAndAds();
 

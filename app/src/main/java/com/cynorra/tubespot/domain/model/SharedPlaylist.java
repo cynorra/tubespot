@@ -70,6 +70,20 @@ public class SharedPlaylist {
     public int getSubmissionCount() { return submissionCount; }
     public void setSubmissionCount(int submissionCount) { this.submissionCount = submissionCount; }
 
+    // Counters are maintained server-side by Cloud Functions (functions/index.js); clients never write them.
+    private int likeCount;
+    private int commentCount;
+    private int followerCount;
+
+    public int getLikeCount() { return likeCount; }
+    public void setLikeCount(int likeCount) { this.likeCount = likeCount; }
+
+    public int getCommentCount() { return commentCount; }
+    public void setCommentCount(int commentCount) { this.commentCount = commentCount; }
+
+    public int getFollowerCount() { return followerCount; }
+    public void setFollowerCount(int followerCount) { this.followerCount = followerCount; }
+
     public Timestamp getCreatedAt() { return createdAt; }
     public void setCreatedAt(Timestamp createdAt) { this.createdAt = createdAt; }
 }
