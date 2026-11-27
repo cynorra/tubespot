@@ -26,7 +26,7 @@ TubeSpot brings together music lovers, playlist curators, indie artists, bands, 
 🎵 COMMUNITY PLAYLISTS & SONG SUBMISSIONS
 Create and share playlists with the entire community, or discover curated playlists by genre. Want your favorite track or your own indie release featured? Submit songs to playlists directly inside TubeSpot! Curators listen to instant 30-second song previews in-app and add accepted tracks straight to the playlist tracklist so everyone can play them with one tap.
 
-🎁 100% FREE DAILY POINTS — NO PAYWALLS
+🎁 DAILY FREE POINTS & REWARDS
 Earn free points every single day just by opening TubeSpot and keeping your daily music streak alive. Collect bonus points by exploring community playlists, voting in the Daily Song Battle, or getting your song requests accepted by curators — then spend your points to share playlists and submit songs.
 
 🔥 TRENDING SONGS & IN-APP 30-SECOND AUDIO PLAYER
@@ -36,7 +36,7 @@ Never scroll through a silent feed. Browse live global trending songs updated ev
 Two trending tracks go head-to-head every day. Listen to both previews, vote for your winner, earn free daily points, and automatically build your music taste profile so your matches get sharper every day.
 
 🎧 MUSIC FRIENDS, TASTE MATCH & MUSIC CHAT
-Find your Music Twins — real people who listen to the same artists, genres, and tracks you love. Match by music taste locally or globally, see what others are playing live, and start a music chat instantly without paywalls.
+Find your Music Twins — real people who listen to the same artists, genres, and tracks you love. Match by music taste locally or globally, see what others are playing live, and start a music chat instantly.
 
 🎸 FIND MUSICIANS & MUSIC COLLAB
 Looking for bandmates, vocalists, guitarists, drummers, bassists, or producers? Filter the musician network by instrument, explore artists who share your influences, and send a direct music collab message in one tap.
@@ -77,7 +77,7 @@ TubeSpot; müzik tutkunlarını, playlist küratörlerini, bağımsız sanatçı
 🎵 TOPLULUK PLAYLİSTLERİ & ŞARKI İSTEĞİ GÖNDERME
 Kendi playlistini oluşturup toplulukla paylaş ya da türlere göre en iyi playlistleri keşfet. Sevdiğin bir parçanın veya kendi şarkının bir listede yer almasını mı istiyorsun? Uygulama içinden şarkı ara ve tek dokunuşla playliste şarkı öner! Playlist sahipleri gelen şarkı isteklerini 30 saniyelik önizlemeyle uygulama içinden anında dinleyip listeye ekleyebilir; kabul edilen tüm şarkılar liste içinde herkes tarafından çalınabilir.
 
-🎁 HER GÜN ÜCRETSİZ PUAN TOPLA — ABONELİK YOK
+🎁 HER GÜN ÜCRETSİZ PUAN TOPLA
 Uygulamaya günlük giriş yaparak ve serini koruyarak her gün ücretsiz puan kazan. Topluluk playlistlerini keşfederek, Günün Şarkı Düellosu'nda oy vererek veya önerdiğin şarkıların kabul edilmesiyle ekstra puan topla; kazandığın puanlarla yeni playlist paylaş ve şarkı isteği gönder.
 
 🔥 CANLI TREND ŞARKILAR & UYGULAMA İÇİ MÜZİK ÇALAR
