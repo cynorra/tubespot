@@ -112,29 +112,16 @@ public class MatchFragment extends Fragment implements MatchDetailBottomSheetFra
 
         adapter.setOnMatchClickListener(match -> {
             MatchDetailBottomSheetFragment bottomSheet = MatchDetailBottomSheetFragment.newInstance(match);
-            bottomSheet.setOnStartChatListener(m -> {
-                if (mInterstitialAd != null) {
-                    pendingMatch = m;
-                    mInterstitialAd.show(requireActivity());
-                } else {
-                    openChat(m);
-                }
-            });
+            bottomSheet.setOnStartChatListener(this::openChat);
             bottomSheet.show(getChildFragmentManager(), "MatchDetailBottomSheet");
         });
 
         viewModel.loadMatches();
-        loadInterstitialAd();
     }
 
     @Override
     public void onStartChat(Match match) {
-        if (mInterstitialAd != null && getActivity() != null) {
-            pendingMatch = match;
-            mInterstitialAd.show(requireActivity());
-        } else {
-            openChat(match);
-        }
+        openChat(match);
     }
 
     private boolean hasSameSongMatch(List<MatchListItem> matches) {

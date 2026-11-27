@@ -1,40 +1,30 @@
 # TubeSpot Memory & Mimari Kaydı
 
-## Son Yapılan Geliştirme: Topluluk Playlistleri & Puan Sistemi (Gamification)
-**Tarih:** 2026-10-22
+## Son Büyük Güncelleme: TubeSpot v2.0.0 — Uygulama İçi Canlı Müzik, Günlük Puan Ekonomisi & Sıfır Boş Ekran
+**Tarih:** 2026-11-27 | **Sürüm:** `2.0.0` (`versionCode = 10`)
 
-### 1. Puan Sistemi (Karma & Gamification Engine)
-- **Başlangıç:** Kullanıcılar hesap açtığında veya ilk kontrolde `100 Puan` hoş geldin bakiyesi alır (`users/{userId}.points`).
-- **Puan Kazanımları:**
-  - Topluluk playlistinden şarkı dinleme: **+5 Puan**
-  - Gönderilen şarkının playlist sahibi tarafından kabul edilmesi: **+25 Puan**
-- **Puan Harcamaları:**
-  - Yeni bir playlisti topluluk akışında paylaşma: **-50 Puan**
-  - Bir playliste kendi şarkısını önerme / başvuru gönderme: **-30 Puan**
-- **İlerisi İçin Not:** Google Play Billing (IAP) ile doğrudan puan paketi satın alma entegrasyonu için Firebase Transactions tabanlı `PointsManager.java` mimarisi hazırlandı.
+### 1. Uygulama İçi 30sn Ses Motoru (Zero-Key Deezer API)
+- Spotify Extended Quota kapalı (`SpotifyConfig.ENABLED = false`) olsa bile uygulama artık tamamen canlı çalışır:
+  - `DeezerApi.java` & `DeezerCatalogService.java`: API key gerektirmeden `/chart/0/tracks` ve `/search/track` üzerinden 30 saniyelik MP3 önizlemeleri ve albüm kapakları çeker.
+  - `AudioPreviewPlayer.java` + `MainActivity` alt `MiniPlayer`: Tüm sekmelerde çalışan kalıcı oynatıcı + oynatılan şarkıyı `users/{uid}.currentlyPlaying` alanına yazarak `Same Song Match` konfeti eşleşmesini gerçekten çalıştırır.
 
----
+### 2. Puan Ekonomisi (Tamamen Ücretsiz / IAP Yok!)
+- **Hoş Geldin:** `100 Puan`
+- **Günlük Giriş Ödülü (`PointsManager.claimDailyReward`):** Seri arttıkça yükselen günlük ücretsiz puanlar (`15 → 20 → 25 → 30 → 40 → 50 → 75 Puan`).
+- **Diğer Kazanımlar:**
+  - Günün Şarkı Düellosu oylaması: **+5 Puan** (ve seçilen sanatçıyı otomatik `topArtists`'e ekleyerek müzik zevki profilini güçlendirir).
+  - Topluluk playlisti keşfetme: **+5 Puan**.
+  - Önerilen şarkının küratör tarafından playliste kabul edilmesi: **+25 Puan**.
+- **Harcamalar:**
+  - Yeni topluluk playlisti oluşturma/paylaşma: **-50 Puan** (Spotify linki artık opsiyonel — doğrudan TubeSpot içi playlist açılabilir).
+  - Başkasının playlistine şarkı isteği gönderme: **-30 Puan** (Deezer aramasıyla 30sn önizleme otomatik eklenir).
+- **Kabul Edilen Şarkılar:** Küratör gelen isteği uygulama içinden 30sn dinleyip **Kabul Et** dediğinde şarkı o playlistin kabul edilen parçalar listesinde herkes tarafından 1 tıkla dinlenebilir hale gelir.
 
-### 2. Firestore Koleksiyonları
-- `users/{userId}`: `points: Int` alanı eklendi.
-- `shared_playlists/{playlistId}`:
-  - `title`, `description`, `spotifyUrl`, `coverImageUrl`, `creatorId`, `creatorName`, `creatorPhotoUrl`, `genre`, `playCount`, `submissionCount`, `createdAt`.
-- `song_submissions/{submissionId}`:
-  - `playlistId`, `playlistTitle`, `playlistOwnerId`, `applicantId`, `applicantName`, `applicantPhotoUrl`, `songTitle`, `artistName`, `songSpotifyUrl`, `note`, `status` (`PENDING`, `ACCEPTED`, `REJECTED`), `createdAt`.
-
----
-
-### 3. Arayüz ve Ekranlar
-- **Ekran:** `CommunityPlaylistsFragment.java` & `fragment_community_playlists.xml`.
-- **Erişim:** Feed (Keşfet) ekranı üst başlığındaki **"Playlistler 🎵"** butonu üzerinden.
-- **Sekmeler (Tabs):**
-  - **Keşfet:** Toplulukta paylaşılan playlist kartları, dinleme (+5 Puan) ve şarkı gönderme (-30 Puan) aksiyonları.
-  - **Gelen Başvurular:** Küratörlerin kendi listelerine gelen parçaları dinleyip "Kabul Et (+25 Puan ödül)" veya "Reddet" aksiyonları.
-- **Diyaloglar:**
-  - `dialog_share_playlist.xml` (-50 Puan kontrolü ve paylaşım)
-  - `dialog_submit_song.xml` (-30 Puan kontrolü ve başvuru iletimi)
-
----
+### 3. Cold-Start (Boş Ekran) Koruması & Sosyal Düzeltmeler
+- **Feed:** Günlük Ödül kartı + Canlı Trendler şeridi + Günün Şarkı Düellosu + Şarkı ekli post paylaşımı + Yerel ülke <3 post ise otomatik **Global fallback**.
+- **Match:** Yerel ülke <3 kullanıcı ise otomatik **Global fallback** + sohbet açma butonundaki **Interstitial reklam kaldırıldı**.
+- **Concerts:** Yerel ülkede Ticketmaster konseri yoksa otomatik **Global konserlere** düşer.
+- **Collab:** Müzisyen kartlarındaki **Collab** butonu artık doğrudan o müzisyenle sohbet (`nav_chat`) başlatır.
 
 ### 4. CI/CD & Build Bilgisi
-- Yerel ortamda derleme alınmıyor; tüm derleme ve paketleme işlemleri **GitHub Actions** (`.github/workflows/android-release.yml`) üzerinde otomatik olarak koşturuluyor.
+- Tüm release AAB/APK derlemeleri **GitHub Actions** (`.github/workflows/android-release.yml`) üzerinde otomatik çalışır.

@@ -17,7 +17,16 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CollabAdapter extends RecyclerView.Adapter<CollabAdapter.CollabViewHolder> {
+    public interface OnCollabClickListener {
+        void onCollabClick(User user);
+    }
+
     private List<User> collabs = new ArrayList<>();
+    private OnCollabClickListener collabClickListener;
+
+    public void setOnCollabClickListener(OnCollabClickListener listener) {
+        this.collabClickListener = listener;
+    }
 
     public void setCollabs(List<User> collabs) {
         this.collabs = collabs;
@@ -72,6 +81,14 @@ public class CollabAdapter extends RecyclerView.Adapter<CollabAdapter.CollabView
             });
         } else {
             holder.ivCollabTikTok.setVisibility(View.GONE);
+        }
+
+        if (holder.btnCollab != null) {
+            holder.btnCollab.setOnClickListener(v -> {
+                if (collabClickListener != null) {
+                    collabClickListener.onCollabClick(user);
+                }
+            });
         }
     }
 

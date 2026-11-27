@@ -17,6 +17,8 @@ public class SongSubmission {
     private String songTitle;
     private String artistName;
     private String songSpotifyUrl;
+    private String previewUrl;
+    private String coverUrl;
     private String note;
     private String status; // PENDING, ACCEPTED, REJECTED
     private Timestamp createdAt;
@@ -71,6 +73,12 @@ public class SongSubmission {
 
     public String getSongSpotifyUrl() { return songSpotifyUrl; }
     public void setSongSpotifyUrl(String songSpotifyUrl) { this.songSpotifyUrl = songSpotifyUrl; }
+
+    public String getPreviewUrl() { return previewUrl; }
+    public void setPreviewUrl(String previewUrl) { this.previewUrl = previewUrl; }
+
+    public String getCoverUrl() { return coverUrl; }
+    public void setCoverUrl(String coverUrl) { this.coverUrl = coverUrl; }
 
     public String getNote() { return note; }
     public void setNote(String note) { this.note = note; }

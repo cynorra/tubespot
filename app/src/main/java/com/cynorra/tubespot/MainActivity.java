@@ -57,6 +57,14 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         requestNotificationPermissionIfNeeded();
+        int streak = com.cynorra.tubespot.util.StreakManager.recordOpen(this);
+        for (int b : com.cynorra.tubespot.util.StreakManager.BADGE_STREAKS) {
+            if (streak == b) {
+                android.widget.Toast.makeText(this, getString(R.string.streak_milestone_fmt, b),
+                        android.widget.Toast.LENGTH_LONG).show();
+            }
+        }
+        com.cynorra.tubespot.util.ReferralManager.claimPending(this);
         registerFcmToken();
         com.cynorra.tubespot.worker.DailyEngagementWorker.schedulePeriodicWork(this);
         com.cynorra.tubespot.worker.NewMessageWorker.schedulePeriodicWork(this);
@@ -81,6 +89,68 @@ public class MainActivity extends AppCompatActivity {
             
             setupBottomNavWithAnimations(bottomNav, navController);
         }
+
+        setupMiniPlayer();
+    }
+
+    private com.cynorra.tubespot.util.AudioPreviewPlayer.Listener miniPlayerListener;
+
+    private void setupMiniPlayer() {
+        View card = findViewById(R.id.miniPlayerCard);
+        android.widget.ImageView ivCover = findViewById(R.id.ivMiniCover);
+        android.widget.TextView tvTitle = findViewById(R.id.tvMiniTitle);
+        android.widget.TextView tvArtist = findViewById(R.id.tvMiniArtist);
+        android.widget.TextView btnPlayPause = findViewById(R.id.btnMiniPlayPause);
+        android.widget.TextView btnClose = findViewById(R.id.btnMiniClose);
+        android.widget.ProgressBar pb = findViewById(R.id.pbMiniProgress);
+        if (card == null) return;
+
+        btnPlayPause.setOnClickListener(v -> {
+            com.cynorra.tubespot.domain.model.DeezerTrack t =
+                    com.cynorra.tubespot.util.AudioPreviewPlayer.getInstance().getCurrentTrack();
+            if (t != null) com.cynorra.tubespot.util.AudioPreviewPlayer.getInstance().toggle(t);
+        });
+        btnClose.setOnClickListener(v -> com.cynorra.tubespot.util.AudioPreviewPlayer.getInstance().stop());
+
+        miniPlayerListener = (track, state, permille) -> {
+            if (isFinishing() || isDestroyed()) return;
+            if (track == null || state == com.cynorra.tubespot.util.AudioPreviewPlayer.State.IDLE) {
+                card.setVisibility(View.GONE);
+                return;
+            }
+            if (card.getVisibility() != View.VISIBLE) {
+                card.setVisibility(View.VISIBLE);
+                card.setAlpha(0f);
+                card.setTranslationY(24f);
+                card.animate().alpha(1f).translationY(0f).setDuration(220).start();
+            }
+            tvTitle.setText(track.title);
+            tvArtist.setText(track.artist);
+            pb.setProgress(permille);
+            if (state == com.cynorra.tubespot.util.AudioPreviewPlayer.State.LOADING) {
+                btnPlayPause.setText("…");
+            } else if (state == com.cynorra.tubespot.util.AudioPreviewPlayer.State.PLAYING) {
+                btnPlayPause.setText("⏸");
+            } else {
+                btnPlayPause.setText("▶");
+            }
+            if (!track.coverUrl.isEmpty() && !track.coverUrl.equals(ivCover.getTag())) {
+                ivCover.setTag(track.coverUrl);
+                com.bumptech.glide.Glide.with(this)
+                        .load(track.coverUrl)
+                        .placeholder(R.drawable.ic_nav_playlist)
+                        .into(ivCover);
+            }
+        };
+        com.cynorra.tubespot.util.AudioPreviewPlayer.getInstance().addListener(miniPlayerListener);
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (miniPlayerListener != null) {
+            com.cynorra.tubespot.util.AudioPreviewPlayer.getInstance().removeListener(miniPlayerListener);
+        }
+        super.onDestroy();
     }
 
     private void setupBottomNavWithAnimations(BottomNavigationView bottomNav, NavController navController) {

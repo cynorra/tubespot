@@ -49,6 +49,11 @@ public class FeedAdapter extends RecyclerView.Adapter<FeedAdapter.PostViewHolder
         android.widget.LinearLayout llLikeButton;
         ImageView ivLikeHeart;
         TextView tvLikeCount;
+        View llAttachedTrack;
+        ImageView ivPostTrackCover;
+        TextView tvPostTrackTitle;
+        TextView tvPostTrackArtist;
+        TextView btnPostTrackPlay;
         private boolean isLiked = false;
         private int likeCount = 0;
 
@@ -62,8 +67,14 @@ public class FeedAdapter extends RecyclerView.Adapter<FeedAdapter.PostViewHolder
             llLikeButton = itemView.findViewById(R.id.llLikeButton);
             ivLikeHeart = itemView.findViewById(R.id.ivLikeHeart);
             tvLikeCount = itemView.findViewById(R.id.tvLikeCount);
+            llAttachedTrack = itemView.findViewById(R.id.llAttachedTrack);
+            ivPostTrackCover = itemView.findViewById(R.id.ivPostTrackCover);
+            tvPostTrackTitle = itemView.findViewById(R.id.tvPostTrackTitle);
+            tvPostTrackArtist = itemView.findViewById(R.id.tvPostTrackArtist);
+            btnPostTrackPlay = itemView.findViewById(R.id.btnPostTrackPlay);
             com.cynorra.tubespot.util.MotionUtils.attachPressScale(itemView);
             if (llLikeButton != null) com.cynorra.tubespot.util.MotionUtils.attachPressScale(llLikeButton);
+            if (llAttachedTrack != null) com.cynorra.tubespot.util.MotionUtils.attachPressScale(llAttachedTrack);
         }
 
         void bind(Post post) {
@@ -92,6 +103,38 @@ public class FeedAdapter extends RecyclerView.Adapter<FeedAdapter.PostViewHolder
                         .into(ivPostAuthorPhoto);
             } else {
                 ivPostAuthorPhoto.setImageResource(R.drawable.ic_avatar_placeholder);
+            }
+
+            if (llAttachedTrack != null) {
+                boolean hasTrack = post.getTrackTitle() != null && !post.getTrackTitle().isEmpty()
+                        && post.getTrackPreviewUrl() != null && !post.getTrackPreviewUrl().isEmpty();
+                if (hasTrack) {
+                    llAttachedTrack.setVisibility(View.VISIBLE);
+                    tvPostTrackTitle.setText(post.getTrackTitle());
+                    tvPostTrackArtist.setText(post.getTrackArtist() != null ? post.getTrackArtist() : "");
+                    if (post.getTrackCoverUrl() != null && !post.getTrackCoverUrl().isEmpty()) {
+                        Glide.with(itemView.getContext())
+                                .load(post.getTrackCoverUrl())
+                                .placeholder(R.drawable.ic_nav_playlist)
+                                .into(ivPostTrackCover);
+                    } else {
+                        ivPostTrackCover.setImageResource(R.drawable.ic_nav_playlist);
+                    }
+                    com.cynorra.tubespot.domain.model.DeezerTrack dt = new com.cynorra.tubespot.domain.model.DeezerTrack(
+                            post.getId(), post.getTrackTitle(), post.getTrackArtist(),
+                            post.getTrackCoverUrl(), post.getTrackPreviewUrl(), "");
+                    boolean playing = com.cynorra.tubespot.util.AudioPreviewPlayer.getInstance()
+                            .isPlayingTrack(post.getTrackPreviewUrl());
+                    btnPostTrackPlay.setText(playing ? "⏸" : "▶");
+                    llAttachedTrack.setOnClickListener(v -> {
+                        com.cynorra.tubespot.util.AudioPreviewPlayer.getInstance().toggle(dt);
+                        boolean nowPlaying = com.cynorra.tubespot.util.AudioPreviewPlayer.getInstance()
+                                .isPlayingTrack(post.getTrackPreviewUrl());
+                        btnPostTrackPlay.setText(nowPlaying ? "⏸" : "▶");
+                    });
+                } else {
+                    llAttachedTrack.setVisibility(View.GONE);
+                }
             }
 
             if (llLikeButton != null) {

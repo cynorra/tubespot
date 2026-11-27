@@ -89,6 +89,67 @@
             app:layout_constraintTop_toBottomOf="@+id/flAvatarRing"
             tools:text="Yeni grubum için davulcu arıyorum! Ankara içi ilgilenenler profilime baksın." />
 
+        <!-- Playable Attached Track Card (visible when post includes a track) -->
+        <LinearLayout
+            android:id="@+id/llAttachedTrack"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_glass_card"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="8dp"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvPostContent">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/ivPostTrackCover"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:scaleType="centerCrop"
+                app:shapeAppearanceOverlay="@style/CircleImageView" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="10dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvPostTrackTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="@color/colorTextPrimary"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvPostTrackArtist"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="@color/colorTextSecondary"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/btnPostTrackPlay"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:background="@drawable/bg_points_badge"
+                android:gravity="center"
+                android:text="▶"
+                android:textColor="#1DB954"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
         <LinearLayout
             android:id="@+id/llLikeButton"
             android:layout_width="wrap_content"
@@ -100,7 +161,7 @@
             android:paddingHorizontal="12dp"
             android:paddingVertical="6dp"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvPostContent">
+            app:layout_constraintTop_toBottomOf="@+id/llAttachedTrack">
 
             <ImageView
                 android:id="@+id/ivLikeHeart"

@@ -49,19 +49,21 @@ public class FeedViewModel extends ViewModel {
             .limit(100)
             .get()
             .addOnSuccessListener(queryDocumentSnapshots -> {
-                List<Post> mergedPosts = new ArrayList<>();
+                List<Post> localPosts = new ArrayList<>();
+                List<Post> allPosts = new ArrayList<>();
                 for (DocumentSnapshot doc : queryDocumentSnapshots) {
                     Post p = doc.toObject(Post.class);
                     if (p != null) {
                         p.setId(doc.getId());
-                        // Include if admin OR if countryCode matches or is empty
+                        allPosts.add(p);
                         if (p.isAdmin() || userCountryCode == null || userCountryCode.isEmpty() || userCountryCode.equalsIgnoreCase(p.getCountryCode())) {
-                            mergedPosts.add(p);
+                            localPosts.add(p);
                         }
                     }
                 }
                 loadingLiveData.setValue(false);
-                postsLiveData.setValue(mergedPosts);
+                // Auto Global fallback: never show an empty room if local market has < 3 posts
+                postsLiveData.setValue(localPosts.size() >= 3 ? localPosts : allPosts);
             })
             .addOnFailureListener(e -> {
                 // Fallback query in case timestamp ordering fails before any posts with timestamps are created

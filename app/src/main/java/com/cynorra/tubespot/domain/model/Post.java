@@ -11,6 +11,10 @@ public class Post {
     private String content;
     private String countryCode;
     private boolean isAdmin;
+    private String trackTitle;
+    private String trackArtist;
+    private String trackCoverUrl;
+    private String trackPreviewUrl;
     @ServerTimestamp
     private Date timestamp;
 
@@ -44,4 +48,13 @@ public class Post {
     public void setCountryCode(String countryCode) { this.countryCode = countryCode; }
     public void setAdmin(boolean admin) { this.isAdmin = admin; }
     public void setTimestamp(Date timestamp) { this.timestamp = timestamp; }
+
+    public String getTrackTitle() { return trackTitle; }
+    public void setTrackTitle(String trackTitle) { this.trackTitle = trackTitle; }
+    public String getTrackArtist() { return trackArtist; }
+    public void setTrackArtist(String trackArtist) { this.trackArtist = trackArtist; }
+    public String getTrackCoverUrl() { return trackCoverUrl; }
+    public void setTrackCoverUrl(String trackCoverUrl) { this.trackCoverUrl = trackCoverUrl; }
+    public String getTrackPreviewUrl() { return trackPreviewUrl; }
+    public void setTrackPreviewUrl(String trackPreviewUrl) { this.trackPreviewUrl = trackPreviewUrl; }
 }

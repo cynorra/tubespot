@@ -17,8 +17,8 @@ android {
         applicationId "com.cynorra.tubespot"
         minSdk 24
         targetSdk 36
-        versionCode 9
-        versionName "1.0.8"
+        versionCode 10
+        versionName "2.0.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -88,6 +88,7 @@ dependencies {
     implementation 'androidx.navigation:navigation-fragment:2.7.7'
     implementation 'androidx.navigation:navigation-ui:2.7.7'
     implementation 'androidx.work:work-runtime:2.9.0'
+    implementation 'com.android.installreferrer:installreferrer:2.2'
 
     // AdMob
     implementation 'com.google.android.gms:play-services-ads:23.0.0'

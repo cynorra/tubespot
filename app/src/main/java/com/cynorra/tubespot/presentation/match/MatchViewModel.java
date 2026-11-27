@@ -82,24 +82,45 @@ public class MatchViewModel extends AndroidViewModel {
                                         others.add(mapUser(doc));
                                     }
                                 }
-                                List<MatchListItem> matches = buildMatches(currentUser, others);
-                                boolean hasMatch = false;
-                                for (MatchListItem item : matches) {
-                                    if (item.getType() == MatchListItem.Type.MATCH) {
-                                        hasMatch = true;
-                                        break;
-                                    }
+                                if (others.size() < 3 && !countryCode.isEmpty()) {
+                                    // Global fallback so new markets never see an empty Match screen
+                                    db.collection("users").limit(MAX_CANDIDATES).get()
+                                            .addOnSuccessListener(globalSnap -> {
+                                                List<User> globalOthers = new ArrayList<>();
+                                                for (DocumentSnapshot doc : globalSnap) {
+                                                    String otherName = doc.getString("name");
+                                                    boolean hasProfile = otherName != null && !otherName.trim().isEmpty();
+                                                    if (hasProfile && !doc.getId().equals(currentUserId)) {
+                                                        globalOthers.add(mapUser(doc));
+                                                    }
+                                                }
+                                                deliverMatches(currentUser, globalOthers);
+                                            })
+                                            .addOnFailureListener(e -> deliverMatches(currentUser, others));
+                                } else {
+                                    deliverMatches(currentUser, others);
                                 }
-                                if (hasMatch) {
-                                    Bundle params = new Bundle();
-                                    params.putInt("match_count", matches.size());
-                                    AnalyticsUtil.logEvent(getApplication(), AnalyticsUtil.EVENT_MATCH_FOUND, params);
-                                }
-                                matchesLiveData.setValue(matches);
                             })
                             .addOnFailureListener(e -> errorLiveData.setValue(e.getMessage()));
                 })
                 .addOnFailureListener(e -> errorLiveData.setValue(e.getMessage()));
+    }
+
+    private void deliverMatches(User currentUser, List<User> others) {
+        List<MatchListItem> matches = buildMatches(currentUser, others);
+        boolean hasMatch = false;
+        for (MatchListItem item : matches) {
+            if (item.getType() == MatchListItem.Type.MATCH) {
+                hasMatch = true;
+                break;
+            }
+        }
+        if (hasMatch) {
+            Bundle params = new Bundle();
+            params.putInt("match_count", matches.size());
+            AnalyticsUtil.logEvent(getApplication(), AnalyticsUtil.EVENT_MATCH_FOUND, params);
+        }
+        matchesLiveData.setValue(matches);
     }
 
     /**

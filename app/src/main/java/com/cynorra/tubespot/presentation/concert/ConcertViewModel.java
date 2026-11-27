@@ -87,6 +87,9 @@ public class ConcertViewModel extends ViewModel {
                     loadingLiveData.setValue(false);
                     Collections.shuffle(combinedResults);
                     concertsLiveData.setValue(combinedResults);
+                } else if (!isGlobal && hasTmKey) {
+                    // Auto-fallback to global concerts if local country has 0 Ticketmaster events
+                    loadConcerts(true, countryCode);
                 } else {
                     loadConcertsFromFirebase();
                 }

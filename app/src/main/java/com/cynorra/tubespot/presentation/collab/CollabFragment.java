@@ -40,6 +40,20 @@ public class CollabFragment extends Fragment {
 
         viewModel = new ViewModelProvider(this).get(CollabViewModel.class);
         adapter = new CollabAdapter();
+        adapter.setOnCollabClickListener(user -> {
+            if (user == null || user.getId() == null) return;
+            Bundle args = new Bundle();
+            args.putString(com.cynorra.tubespot.presentation.chat.ChatFragment.ARG_OTHER_USER_ID, user.getId());
+            args.putString(com.cynorra.tubespot.presentation.chat.ChatFragment.ARG_OTHER_USER_NAME, user.getName());
+            args.putString(com.cynorra.tubespot.presentation.chat.ChatFragment.ARG_OTHER_USER_PHOTO_URL, user.getPhotoUrl());
+            androidx.navigation.NavOptions navOptions = new androidx.navigation.NavOptions.Builder()
+                    .setEnterAnim(R.anim.fade_in_slide_up)
+                    .setExitAnim(android.R.anim.fade_out)
+                    .setPopEnterAnim(android.R.anim.fade_in)
+                    .setPopExitAnim(R.anim.fade_out_slide_down)
+                    .build();
+            androidx.navigation.fragment.NavHostFragment.findNavController(this).navigate(R.id.nav_chat, args, navOptions);
+        });
 
         rvCollab = view.findViewById(R.id.rvCollab);
         if (rvCollab != null) {
