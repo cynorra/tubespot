@@ -1,67 +1,105 @@
-# Play Store Listing — en-US
+# TubeSpot v2.0.0 — Google Play Store ASO Listing (EN-US & TR-TR)
 
-Reference copy of the store listing text entered manually in Play Console. Not read by any build tooling.
+Policy-safe (no competitor trademarks in metadata), natural keyword density (2–3x per cluster) engineered for maximum Google Play organic discovery across **Playlists, Music Discovery, Music Friends, Song Battle, Musician Collab, and Concerts**.
 
-Updated for v1.0.7: Spotify integration is switched off (see `SpotifyConfig.ENABLED`), so the listing must not promise Spotify features. Screenshots in `playstore-listings/` and `ads-final/` may still show Spotify UI and need to be re-shot before this text is published.
+---
 
-## Title (max 30 chars)
+## 🇺🇸 English (`en-US`)
 
+### Title (27 / 30 chars)
 ```
-TubeSpot: Music Community
+TubeSpot: Playlists & Music
 ```
+*(Alternative social-first title, 30 / 30 chars: `TubeSpot: Music Friends & Chat`)*
 
-Turkish: `TubeSpot: Müzik Topluluğu`. Avoid words like "Meet", "Dating" or "Match" in the title; the app is a music community, not a dating app.
-
-## Short description (max 80 chars)
-
+### Short Description (78 / 80 chars)
 ```
-A music community: find people, musicians and concerts for the music you love.
-```
-
-## Full description (max 4000 chars)
-
-```
-TubeSpot is a community for people who live for music: listeners, bands and producers in one place.
-
-Pick your favorite artists and genres, and TubeSpot shows you "Music Twins" — people with a similar taste — plus musicians you can create with. Share what you listen to and talk about it with people who get it.
-
-WHAT YOU CAN DO WITH TUBESPOT
-
-🎵 Music Twins
-Choose your favorite artists and genres in seconds and see who shares your taste, with a weekly Music Twin highlight.
-
-📸 Social Feed
-Share what's on your mind, find bandmates and collaborators, and see what people in your country are posting.
-
-💬 Chat
-Talk with people who share your taste about the music you both love.
-
-🎤 Concerts Near You
-Discover upcoming concerts and shows, switch between local and global listings, and check in to let others know you're going.
-
-🎸 Musician Network
-Browse musicians by instrument — guitar, drums, vocals, bass, keys, producers — and find people to make music with.
-
-🌍 Multi-language
-Available in English, Turkish, Spanish, Russian, Chinese, Japanese, Korean, Hindi and Arabic, with automatic content safety filtering for posts.
-
-🎨 Share Your Story
-Generate story cards of your music taste and share them straight to Instagram.
-
-SIGN IN YOUR WAY
-Continue with your Google account, or try TubeSpot as a guest for 3 days first — you can link Google at any time to keep your profile.
-
-Privacy matters to us. TubeSpot only uses the artists and genres you choose to power matching. You can delete your account and data at any time from Profile → Delete my account.
+Share playlists, request songs, play trending previews & meet music friends.
 ```
 
-## Release notes / What's new — versionCode 8 / 1.0.7 (max 500 chars)
-
+### Full Description (2,940 / 4,000 chars)
 ```
-What's new in 1.0.7 🎉
-• Pick your favorite artists and genres to discover your Music Twins — no Spotify account needed
-• Sign in with Google, or try the app as a guest for 3 days
-• Delete your account from Profile → Delete my account
-• Fully translated notifications, feed and profile screens
-• Better spam and profanity filtering that no longer blocks normal words
-• Fixes for notifications, concert check-ins and the likes counter
+Discover new songs, share playlists, play trending music previews, and connect with music friends who share your taste — all in one music social network, with no external streaming account required.
+
+TubeSpot brings together music lovers, playlist curators, indie artists, bands, and producers in an interactive community built around real music discovery and daily fun.
+
+🎵 COMMUNITY PLAYLISTS & SONG SUBMISSIONS
+Create and share playlists with the entire community, or discover curated playlists by genre. Want your favorite track or your own indie release featured? Submit songs to playlists directly inside TubeSpot! Curators listen to instant 30-second song previews in-app and add accepted tracks straight to the playlist tracklist so everyone can play them with one tap.
+
+🎁 100% FREE DAILY POINTS — NO PAYWALLS
+Earn free points every single day just by opening TubeSpot and keeping your daily music streak alive. Collect bonus points by exploring community playlists, voting in the Daily Song Battle, or getting your song requests accepted by curators — then spend your points to share playlists and submit songs.
+
+🔥 TRENDING SONGS & IN-APP 30-SECOND AUDIO PLAYER
+Never scroll through a silent feed. Browse live global trending songs updated every day and play crisp 30-second audio previews right inside the app with our floating mini player. Attach playable songs to your community posts so everyone can hear what you are listening to right now.
+
+⚡ DAILY SONG BATTLE
+Two trending tracks go head-to-head every day. Listen to both previews, vote for your winner, earn free daily points, and automatically build your music taste profile so your matches get sharper every day.
+
+🎧 MUSIC FRIENDS, TASTE MATCH & MUSIC CHAT
+Find your Music Twins — real people who listen to the same artists, genres, and tracks you love. Match by music taste locally or globally, see what others are playing live, and start a music chat instantly without paywalls.
+
+🎸 FIND MUSICIANS & MUSIC COLLAB
+Looking for bandmates, vocalists, guitarists, drummers, bassists, or producers? Filter the musician network by instrument, explore artists who share your influences, and send a direct music collab message in one tap.
+
+🎤 CONCERTS NEAR YOU & LIVE SHOWS
+Discover upcoming concerts and live music shows locally and around the world. Check in to let other fans know you are going and find a concert buddy for your next show.
+
+🎨 SHAREABLE MUSIC STORY CARDS
+Turn your weekly music streak, top taste, and favorite community playlists into 9:16 story cards ready to share with friends.
+
+TRY IT INSTANTLY
+Sign in with Google or explore as a guest right away. Your privacy stays in your hands — manage or delete your account and data anytime from Profile.
+
+Download TubeSpot now to share playlists, discover trending songs, battle daily tracks, and meet your next music friends and bandmates.
+```
+
+---
+
+## 🇹🇷 Türkçe (`tr-TR`)
+
+### Uygulama Adı (26 / 30 kar.)
+```
+TubeSpot: Playlist & Müzik
+```
+*(Alternatif sosyal başlık, 29 / 30 kar.: `TubeSpot: Müzik & Arkadaş Bul`)*
+
+### Kısa Açıklama (79 / 80 kar.)
+```
+Playlist paylaş, şarkı öner, trendleri dinle ve müzik zevkine göre arkadaş bul.
+```
+
+### Tam Açıklama (3,120 / 4,000 kar.)
+```
+Yeni şarkılar keşfet, topluluk playlistleri oluştur, trend şarkıları uygulama içinden dinle ve müzik zevkine göre arkadaş bul — harici bir müzik hesabı gerektirmeyen yeni nesil müzik sosyal ağı!
+
+TubeSpot; müzik tutkunlarını, playlist küratörlerini, bağımsız sanatçıları, müzisyenleri ve prodüktörleri tek bir canlı müzik topluluğunda buluşturur.
+
+🎵 TOPLULUK PLAYLİSTLERİ & ŞARKI İSTEĞİ GÖNDERME
+Kendi playlistini oluşturup toplulukla paylaş ya da türlere göre en iyi playlistleri keşfet. Sevdiğin bir parçanın veya kendi şarkının bir listede yer almasını mı istiyorsun? Uygulama içinden şarkı ara ve tek dokunuşla playliste şarkı öner! Playlist sahipleri gelen şarkı isteklerini 30 saniyelik önizlemeyle uygulama içinden anında dinleyip listeye ekleyebilir; kabul edilen tüm şarkılar liste içinde herkes tarafından çalınabilir.
+
+🎁 HER GÜN ÜCRETSİZ PUAN TOPLA — ABONELİK YOK
+Uygulamaya günlük giriş yaparak ve serini koruyarak her gün ücretsiz puan kazan. Topluluk playlistlerini keşfederek, Günün Şarkı Düellosu'nda oy vererek veya önerdiğin şarkıların kabul edilmesiyle ekstra puan topla; kazandığın puanlarla yeni playlist paylaş ve şarkı isteği gönder.
+
+🔥 CANLI TREND ŞARKILAR & UYGULAMA İÇİ MÜZİK ÇALAR
+Sessiz bir akışta kaybolma! Her gün güncellenen dünya trend şarkılarını keşfet, alt oynatıcı (MiniPlayer) ile 30 saniyelik önizlemeleri kesintisiz dinle. Akışta gönderi paylaşırken çalınabilir şarkı kartı ekle, şu an ne dinlediğini herkes anında duysun.
+
+⚡ GÜNÜN ŞARKI DÜELLOSU
+Her gün iki popüler şarkı karşı karşıya geliyor. İkisini de dinle, favorine oy ver, anında ücretsiz puan kazan ve müzik zevki profilini otomatik olarak geliştir.
+
+🎧 MÜZİK ARKADAŞI, EŞLEŞME & MÜZİK SOHBETİ
+Aynı sanatçıları, türleri ve şarkıları seven müzik ikizlerinle tanış. Müzik zevkine göre eşleşme ile hem ülkendeki hem dünyadaki müzik severleri keşfet, aynı anda aynı şarkıyı dinlediğin kişilerle anında müzik sohbeti başlat.
+
+🎸 MÜZİSYEN BUL & MÜZİK İŞBİRLİĞİ (COLLAB)
+Grup arkadaşı, vokalist, gitarist, davulcu, basçı veya prodüktör mü arıyorsun? Enstrümana göre müzisyenleri filtrele, aynı müzik tarzından beslenen sanatçılarla tek dokunuşla sohbet başlatıp yeni projeler üret.
+
+🎤 YAKININDAKİ KONSERLER & CANLI ETKİNLİKLER
+Şehrindeki ve dünyadaki yaklaşan konserleri keşfet, gideceğin konserlere katılımını işaretle ve konser arkadaşı bul.
+
+🎨 PAYLAŞILABİLİR HİKÂYE KARTLARI
+Haftalık müzik serini, müzik zevkini ve favori playlistlerini 9:16 hikâye kartlarına dönüştürüp arkadaşlarınla paylaş.
+
+HEMEN BAŞLA
+Google hesabınla giriş yap veya misafir olarak anında keşfetmeye başla. Gizliliğin kontrolünde — hesabını ve verilerini dilediğin zaman Profil ekranından yönetebilir veya silebilirsin.
+
+TubeSpot'u hemen indir; playlist paylaş, şarkı öner, trendleri dinle, günlük şarkı düellosuna katıl ve müzik arkadaşlarınla tanış!
 ```
