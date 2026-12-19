@@ -12,6 +12,7 @@ import { newA } from './new-a.mjs';
 import { newB1 } from './new-b1.mjs';
 import { newB2 } from './new-b2.mjs';
 import { newC as partC } from './new-c.mjs';
+import { titleFor } from './titles.mjs';
 
 const partA = { "en-US": oldA["en-US"], "tr-TR": oldA["tr-TR"], ...newA };
 const partB = { ...newB1, ...newB2 };
@@ -61,7 +62,9 @@ const esc = (v) => /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
 let csv = "Language,Title,Short description,Full description\r\n";
 let errors = 0;
 for (const code of LOCALES) {
-  const { t, s, f } = resolve(code);
+  const { s, f } = resolve(code);
+  const t = titleFor(code);
+  if (!t) throw new Error('No keyword title for ' + code);
   if (len(t) > 30 || len(s) > 80 || len(f) > 4000) {
     console.error(`LIMIT ${code}: title ${len(t)}/30, short ${len(s)}/80, full ${len(f)}/4000`);
     errors++;

@@ -4,7 +4,7 @@
 export const partA = {
   "en-US": {
     t: "TubeSpot: Concert Check-in App",
-    s: "Check in at concerts, share the vibe and find a concert buddy and music friends.",
+    s: "Concert app: check in, share the vibe, find a concert buddy and music friends.",
     i: "Going to a show? Check in on TubeSpot, tell everyone how the vibe is and see who else is there. Then keep the night going with daily song battles, community playlists and musicians to meet.",
     sec: [
       ["🎫 CONCERT CHECK-IN", "Browse upcoming concerts near you or around the world and check in with one tap. See how many people are going and which vibe is winning: fire, emotional, dance, sing-along or chill."],
@@ -20,7 +20,7 @@ export const partA = {
   },
   "tr-TR": {
     t: "TubeSpot: Konser Check-in",
-    s: "Konserde check-in yap, vibe'ını paylaş, konser arkadaşı ve müzik dostları bul.",
+    s: "Konser uygulaması: check-in yap, vibe paylaş, konser arkadaşı ve müzik dostu bul",
     i: "Bir konsere mi gidiyorsun? TubeSpot'ta check-in yap, vibe'ın nasıl olduğunu anlat ve orada kimlerin olduğunu gör. Sonra günlük şarkı düellosu, topluluk playlistleri ve müzisyenlerle geceyi uzat.",
     sec: [
       ["🎫 KONSER CHECK-IN", "Yakınındaki ya da dünyadaki yaklaşan konserlere göz at ve tek dokunuşla check-in yap. Kaç kişinin geldiğini ve hangi vibe'ın öne çıktığını gör: ateş, duygusal, dans, hep birlikte ya da sakin."],
