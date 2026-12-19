@@ -17,6 +17,13 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import com.cynorra.tubespot.R;
+import com.cynorra.tubespot.domain.model.Concert;
+import com.cynorra.tubespot.util.ConcertCheckInManager;
+import com.cynorra.tubespot.util.ShareCardUtil;
+import com.google.android.material.chip.Chip;
+import com.google.android.material.chip.ChipGroup;
+import com.google.android.material.snackbar.Snackbar;
+import androidx.appcompat.app.AlertDialog;
 import com.cynorra.tubespot.util.CountryUtil;
 import com.cynorra.tubespot.util.MotionUtils;
 import com.facebook.shimmer.ShimmerFrameLayout;
@@ -33,6 +40,7 @@ public class ConcertFragment extends Fragment {
     private View emptyState;
     
     private boolean isGlobal = false;
+    private Runnable stopStatsListener;
 
     @Nullable
     @Override
@@ -80,8 +88,11 @@ public class ConcertFragment extends Fragment {
             });
         }
 
+        adapter.setOnCheckInClickListener(this::showVibeDialog);
+
         viewModel.getConcertsLiveData().observe(getViewLifecycleOwner(), concerts -> {
             adapter.setConcerts(concerts);
+            restartStatsListener(concerts);
             if (emptyState != null) {
                 boolean isEmpty = concerts == null || concerts.isEmpty();
                 if (isEmpty && emptyState.getVisibility() != View.VISIBLE) {
@@ -122,5 +133,94 @@ public class ConcertFragment extends Fragment {
         String countryCode = CountryUtil.getCountryCode(requireContext());
         if (countryCode.isEmpty()) countryCode = "TR";
         viewModel.loadConcerts(isGlobal, countryCode);
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        if (stopStatsListener != null) {
+            stopStatsListener.run();
+            stopStatsListener = null;
+        }
+    }
+
+    private void restartStatsListener(java.util.List<Concert> concerts) {
+        if (stopStatsListener != null) {
+            stopStatsListener.run();
+            stopStatsListener = null;
+        }
+        if (concerts == null || concerts.isEmpty() || ConcertCheckInManager.currentUid() == null) return;
+        stopStatsListener = ConcertCheckInManager.listen(concerts, stats -> {
+            if (isAdded() && adapter != null) adapter.setStats(stats);
+        });
+    }
+
+    private void showVibeDialog(Concert concert, ConcertCheckInManager.Stats stats) {
+        if (getContext() == null) return;
+        if (ConcertCheckInManager.currentUid() == null) {
+            Toast.makeText(getContext(), R.string.concert_checkin_login, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        final boolean alreadyIn = stats != null && stats.myVibe != null;
+
+        View content = LayoutInflater.from(getContext()).inflate(R.layout.dialog_concert_vibe, null);
+        ChipGroup group = content.findViewById(R.id.chipGroupVibe);
+        android.widget.EditText etNote = content.findViewById(R.id.etVibeNote);
+        String[] labels = getResources().getStringArray(R.array.concert_vibe_labels);
+        int preselect = alreadyIn ? ConcertCheckInManager.vibeIndex(stats.myVibe) : 0;
+        for (int i = 0; i < ConcertCheckInManager.VIBE_KEYS.length; i++) {
+            Chip chip = new Chip(getContext());
+            chip.setId(View.generateViewId());
+            chip.setText(ConcertCheckInManager.VIBE_EMOJI[i] + " " + labels[i]);
+            chip.setCheckable(true);
+            chip.setTag(i);
+            group.addView(chip);
+            if (i == Math.max(preselect, 0)) chip.setChecked(true);
+        }
+
+        AlertDialog.Builder b = new AlertDialog.Builder(getContext())
+                .setTitle(getString(R.string.concert_vibe_title, concert.getName()))
+                .setView(content)
+                .setPositiveButton(R.string.concert_vibe_save, (d, w) -> {
+                    int idx = 0;
+                    Chip sel = group.findViewById(group.getCheckedChipId());
+                    if (sel != null && sel.getTag() instanceof Integer) idx = (Integer) sel.getTag();
+                    final int vibeIdx = idx;
+                    ConcertCheckInManager.checkIn(concert, ConcertCheckInManager.VIBE_KEYS[vibeIdx],
+                            etNote.getText().toString(), ok -> {
+                                if (!isAdded() || getView() == null) return;
+                                if (ok) {
+                                    Snackbar.make(requireView(),
+                                            getString(R.string.concert_checked_in, concert.getName()),
+                                            Snackbar.LENGTH_LONG)
+                                            .setAction(R.string.concert_share, v -> shareCheckIn(concert, vibeIdx))
+                                            .show();
+                                } else {
+                                    Toast.makeText(getContext(), R.string.concert_checkin_failed, Toast.LENGTH_SHORT).show();
+                                }
+                            });
+                })
+                .setNegativeButton(android.R.string.cancel, null);
+        if (alreadyIn) {
+            b.setNeutralButton(R.string.concert_vibe_leave, (d, w) ->
+                    ConcertCheckInManager.leave(concert, ok -> {
+                        if (!ok && isAdded()) {
+                            Toast.makeText(getContext(), R.string.concert_checkin_failed, Toast.LENGTH_SHORT).show();
+                        }
+                    }));
+        }
+        b.show();
+    }
+
+    private void shareCheckIn(Concert concert, int vibeIdx) {
+        if (getContext() == null) return;
+        String[] labels = getResources().getStringArray(R.array.concert_vibe_labels);
+        String venueDate = (concert.getVenue() != null ? concert.getVenue() : "")
+                + (concert.getDate() != null && !concert.getDate().isEmpty() ? "  \u2022  " + concert.getDate() : "");
+        ShareCardUtil.share(getContext(), ShareCardUtil.KIND_CONCERT, ConcertCheckInManager.currentUid(),
+                getString(R.string.concert_card_kicker),
+                concert.getName() != null ? concert.getName() : "",
+                new String[]{venueDate.trim(),
+                        getString(R.string.concert_card_vibe, ConcertCheckInManager.VIBE_EMOJI[vibeIdx], labels[vibeIdx])});
     }
 }

@@ -78,15 +78,73 @@ service cloud.firestore {
     match /shared_playlists/{playlistId} {
       allow read: if isSignedIn();
       allow create: if isSignedIn() && request.resource.data.creatorId == request.auth.uid;
-      allow update, delete: if isSignedIn() && resource.data.creatorId == request.auth.uid;
+      allow update: if isSignedIn() && resource.data.creatorId == request.auth.uid
+                    && !request.resource.data.diff(resource.data).affectedKeys()
+                         .hasAny(['likeCount', 'commentCount', 'followerCount', 'creatorId']);
+      allow delete: if isSignedIn() && resource.data.creatorId == request.auth.uid;
     }
 
-    // Song Submissions for Playlists
+    // Song suggestions. The applicant creates a PENDING request; only the playlist owner may change
+    // its status (accept/reject), and nothing else on the document.
     match /song_submissions/{submissionId} {
       allow read: if isSignedIn();
-      allow create: if isSignedIn() && request.resource.data.applicantId == request.auth.uid;
-      allow update: if isSignedIn() && (resource.data.playlistOwnerId == request.auth.uid || resource.data.applicantId == request.auth.uid);
+      allow create: if isSignedIn() && request.resource.data.applicantId == request.auth.uid
+                    && request.resource.data.status == 'PENDING';
+      allow update: if isSignedIn() && resource.data.playlistOwnerId == request.auth.uid
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+                    && request.resource.data.status in ['ACCEPTED', 'REJECTED'];
       allow delete: if isSignedIn() && (resource.data.playlistOwnerId == request.auth.uid || resource.data.applicantId == request.auth.uid);
+    }
+
+    // Likes / follows: one doc per (playlist, user), id = playlistId_uid. Counters on
+    // shared_playlists are written by Cloud Functions only (Admin SDK bypasses rules).
+    match /playlist_likes/{likeId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid
+                    && likeId == request.resource.data.playlistId + '_' + request.auth.uid;
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow update: if false;
+    }
+    match /playlist_follows/{followId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid
+                    && followId == request.resource.data.playlistId + '_' + request.auth.uid;
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow update: if false;
+    }
+    match /playlist_comments/{commentId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid
+                    && request.resource.data.text is string
+                    && request.resource.data.text.size() > 0
+                    && request.resource.data.text.size() <= 300;
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow update: if false;
+    }
+
+    // Concert vibe check-ins: one doc per (concert, user), id = concertId_uid. The owner can change
+    // their vibe or leave; nobody can write for another user or invent a vibe.
+    match /concert_checkins/{checkinId} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn()
+                    && request.resource.data.userId == request.auth.uid
+                    && request.resource.data.concertId is string
+                    && checkinId == request.resource.data.concertId + '_' + request.auth.uid
+                    && request.resource.data.vibe in ['fire', 'emotional', 'dance', 'sing', 'chill']
+                    && (!('note' in request.resource.data)
+                        || (request.resource.data.note is string && request.resource.data.note.size() <= 140));
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    // Friend invites. The invitee creates exactly one referrals/{inviteeUid} (never editable); the
+    // grantReferralReward Cloud Function validates it and awards points to both users.
+    match /referrals/{inviteeId} {
+      allow read: if isSignedIn() && (request.auth.uid == inviteeId || request.auth.uid == resource.data.inviterId);
+      allow create: if isSignedIn() && request.auth.uid == inviteeId
+                    && request.resource.data.inviteeId == request.auth.uid
+                    && request.resource.data.inviterId is string
+                    && request.resource.data.inviterId != request.auth.uid;
+      allow update, delete: if false;
     }
   }
 }

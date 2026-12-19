@@ -3,33 +3,35 @@
 // ft = features heading, f = feature bullets, o = closing line.
 export const partA = {
   "en-US": {
-    t: "TubeSpot: Music Community",
-    s: "A music community: find people, musicians and concerts for the music you love.",
-    i: "TubeSpot is a community for people who live for music. Pick your favorite artists and genres, meet listeners with a similar taste and connect with musicians to create together.",
+    t: "TubeSpot: Concert Check-in App",
+    s: "Check in at concerts, share the vibe and find a concert buddy and music friends.",
+    i: "Going to a show? Check in on TubeSpot, tell everyone how the vibe is and see who else is there. Then keep the night going with daily song battles, community playlists and musicians to meet.",
     sec: [
-      ["🎵 MUSIC TWINS", "Choose your favorite artists and genres in seconds. TubeSpot compares your taste with other listeners and shows your weekly #1 Music Twin with a compatibility score."],
-      ["🎸 MUSICIAN NETWORK", "Guitarist, drummer, vocalist, bassist, keyboardist or producer? Add your role, browse musicians by instrument and find bandmates and collaborators."],
-      ["🎫 CONCERTS NEAR YOU", "Discover upcoming concerts and shows, switch between local and global listings and check in to let others know you are going."],
-      ["💬 FEED & CHAT", "Share your thoughts about music, see what people in your country are posting and chat with people who share your taste. Posts go through an automatic safety filter."],
-      ["📸 SHARE YOUR STORY", "Turn your music taste into a story card and share it to Instagram in one tap."]
+      ["🎫 CONCERT CHECK-IN", "Browse upcoming concerts near you or around the world and check in with one tap. See how many people are going and which vibe is winning: fire, emotional, dance, sing-along or chill."],
+      ["🔥 VIBE CHECK", "Pick your vibe and add one line about the night. Change it any time, or leave if your plans change."],
+      ["📸 SHARE THE NIGHT", "Turn your check-in into a 9:16 story card with the show, venue and your vibe, ready for Instagram and TikTok."],
+      ["🎧 CONCERT BUDDY & MUSIC FRIENDS", "Compare your taste with other listeners, find your weekly Music Twin and start a chat, so you never go to a show alone."],
+      ["⚡ DAILY SONG BATTLE & PLAYLISTS", "Two tracks go head-to-head every day. Vote, earn free points, build your taste profile and submit songs to community playlists with 30-second in-app previews."],
+      ["🎸 FIND MUSICIANS", "Guitarist, drummer, vocalist or producer? Browse musicians by instrument and message them to start something."]
     ],
     ft: "Key features:",
-    f: ["Pick artists and genres, no streaming account needed", "Weekly Music Twin and compatibility score", "Musician finder by instrument", "Concert discovery and check-ins", "Social feed and private chat", "Sign in with Google or try it as a guest for 3 days", "Available in 9 languages"],
+    f: ["Upcoming concerts, local or global", "One-tap check-in with 5 vibes", "Live check-in counts on every show", "Shareable 9:16 concert story cards", "Taste match, Music Twin and private chat", "Daily song battle and community playlists", "Sign in with Google or try it as a guest for 3 days", "Available in 9 languages"],
     o: "TubeSpot is an independent app for music lovers. You can delete your account and data anytime from Profile."
   },
   "tr-TR": {
-    t: "TubeSpot: Müzik Topluluğu",
-    s: "Müzik topluluğu: aynı zevkteki insanları, müzisyenleri ve konserleri keşfet.",
-    i: "TubeSpot, müzik için yaşayanların topluluğu. Favori sanatçılarını ve türlerini seç, benzer zevkteki dinleyicilerle tanış, müzisyenlerle birlikte üret.",
+    t: "TubeSpot: Konser Check-in",
+    s: "Konserde check-in yap, vibe'ını paylaş, konser arkadaşı ve müzik dostları bul.",
+    i: "Bir konsere mi gidiyorsun? TubeSpot'ta check-in yap, vibe'ın nasıl olduğunu anlat ve orada kimlerin olduğunu gör. Sonra günlük şarkı düellosu, topluluk playlistleri ve müzisyenlerle geceyi uzat.",
     sec: [
-      ["🎵 MÜZİK İKİZLERİ", "Favori sanatçılarını ve türlerini saniyeler içinde seç. TubeSpot zevkini diğer dinleyicilerle karşılaştırır ve haftanın bir numaralı Müzik İkizini uyum skoruyla gösterir."],
-      ["🎸 MÜZİSYEN AĞI", "Gitarist, davulcu, vokalist, basçı, klavyeci ya da prodüktör müsün? Rolünü ekle, müzisyenlere enstrümana göre göz at, grup arkadaşı ve iş birliği ortağı bul."],
-      ["🎫 YAKINDAKİ KONSERLER", "Yaklaşan konserleri ve etkinlikleri keşfet, yerel ve global listeler arasında geç, katılacağını işaretleyerek diğerlerine haber ver."],
-      ["💬 AKIŞ & SOHBET", "Müzik hakkındaki düşüncelerini paylaş, ülkendeki insanların gönderilerini gör, zevkini paylaşanlarla sohbet et. Gönderiler otomatik güvenlik filtresinden geçer."],
-      ["📸 HİKAYENİ PAYLAŞ", "Müzik zevkini bir hikaye kartına dönüştür ve tek dokunuşla Instagram'da paylaş."]
+      ["🎫 KONSER CHECK-IN", "Yakınındaki ya da dünyadaki yaklaşan konserlere göz at ve tek dokunuşla check-in yap. Kaç kişinin geldiğini ve hangi vibe'ın öne çıktığını gör: ateş, duygusal, dans, hep birlikte ya da sakin."],
+      ["🔥 VIBE CHECK", "Vibe'ını seç, gece hakkında tek satır ekle. İstediğin zaman değiştir, planın bozulursa ayrıl."],
+      ["📸 GECEYİ PAYLAŞ", "Check-in'ini konser, mekan ve vibe'ınla 9:16 hikaye kartına dönüştür, Instagram ve TikTok'ta paylaşmaya hazır."],
+      ["🎧 KONSER ARKADAŞI & MÜZİK DOSTLARI", "Zevkini diğer dinleyicilerle karşılaştır, haftalık Müzik İkizini bul ve sohbet başlat. Konsere artık yalnız gitmezsin."],
+      ["⚡ GÜNLÜK ŞARKI DÜELLOSU & PLAYLİSTLER", "Her gün iki parça kapışır. Oy ver, ücretsiz puan kazan, zevk profilini çıkar ve topluluk playlistlerine uygulama içi 30 saniyelik önizlemeyle şarkı öner."],
+      ["🎸 MÜZİSYEN BUL", "Gitarist, davulcu, vokalist ya da prodüktör müsün? Müzisyenlere enstrümana göre göz at ve mesaj atıp bir şeyler başlat."]
     ],
     ft: "Öne çıkan özellikler:",
-    f: ["Sanatçı ve tür seç, müzik servisi hesabı gerekmez", "Haftalık Müzik İkizi ve uyum skoru", "Enstrümana göre müzisyen bulma", "Konser keşfi ve katılım işareti", "Sosyal akış ve özel sohbet", "Google ile giriş yap ya da 3 gün misafir olarak dene", "9 dilde kullanılabilir"],
+    f: ["Yerel ya da global yaklaşan konserler", "5 vibe ile tek dokunuşla check-in", "Her konserde canlı check-in sayısı", "Paylaşılabilir 9:16 konser hikaye kartları", "Zevk eşleşmesi, Müzik İkizi ve özel sohbet", "Günlük şarkı düellosu ve topluluk playlistleri", "Google ile giriş yap ya da 3 gün misafir olarak dene", "9 dilde kullanılabilir"],
     o: "TubeSpot, müzik severler için bağımsız bir uygulamadır. Hesabını ve verilerini istediğin zaman Profil bölümünden silebilirsin."
   },
   "de-DE": {

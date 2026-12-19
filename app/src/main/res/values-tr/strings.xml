@@ -218,4 +218,26 @@
     <string name="playlist_no_accepted_tracks">Bu playliste henüz kabul edilen şarkı yok. İlk şarkıyı sen öner!</string>
     <string name="btn_submit_song_short">Şarkı Öner (-30)</string>
     <string name="playlist_open_spotify">Spotify\'da Aç</string>
+
+    <!-- Concert vibe check-in -->
+    <string name="concert_vibe_title">%s konserinde vibe nasıl?</string>
+    <string name="concert_vibe_note_hint">Gece hakkında tek satır (isteğe bağlı)</string>
+    <string name="concert_vibe_save">Check-in yap</string>
+    <string name="concert_vibe_leave">Ayrıl</string>
+    <string name="concert_share">Paylaş</string>
+    <string name="concert_checkin_login">Konserlere check-in yapmak için giriş yap.</string>
+    <string name="concert_checkin_failed">Check-in kaydedilemedi. Tekrar dene.</string>
+    <string name="concert_card_kicker">KONSER VIBE CHECK</string>
+    <string name="concert_card_vibe">%1$s %2$s</string>
+    <string-array name="concert_vibe_labels">
+        <item>Ateş</item>
+        <item>Duygusal</item>
+        <item>Dans</item>
+        <item>Hep birlikte</item>
+        <item>Sakin</item>
+    </string-array>
+    <plurals name="concert_checked_in_count">
+        <item quantity="one">%d kişi check-in yaptı</item>
+        <item quantity="other">%d kişi check-in yaptı</item>
+    </plurals>
 </resources>

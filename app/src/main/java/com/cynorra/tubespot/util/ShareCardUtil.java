@@ -32,6 +32,7 @@ public final class ShareCardUtil {
     public static final String KIND_WRAPPED = "wrapped";
     public static final String KIND_STREAK = "streak";
     public static final String KIND_PLAYLIST = "playlist";
+    public static final String KIND_CONCERT = "concert";
 
     private static final int W = 1080, H = 1920;
 

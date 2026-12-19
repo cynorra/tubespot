@@ -247,4 +247,26 @@
     <string name="playlist_no_accepted_tracks">No community songs accepted yet. Be the first to request one!</string>
     <string name="btn_submit_song_short">Request Song (-30)</string>
     <string name="playlist_open_spotify">Open in Spotify</string>
+
+    <!-- Concert vibe check-in -->
+    <string name="concert_vibe_title">How\'s the vibe at %s?</string>
+    <string name="concert_vibe_note_hint">One line about the night (optional)</string>
+    <string name="concert_vibe_save">Check in</string>
+    <string name="concert_vibe_leave">Leave</string>
+    <string name="concert_share">Share</string>
+    <string name="concert_checkin_login">Sign in to check in to concerts.</string>
+    <string name="concert_checkin_failed">Could not save your check-in. Try again.</string>
+    <string name="concert_card_kicker">CONCERT VIBE CHECK</string>
+    <string name="concert_card_vibe">%1$s %2$s</string>
+    <string-array name="concert_vibe_labels">
+        <item>Fire</item>
+        <item>Emotional</item>
+        <item>Dance</item>
+        <item>Sing-along</item>
+        <item>Chill</item>
+    </string-array>
+    <plurals name="concert_checked_in_count">
+        <item quantity="one">%d checked in</item>
+        <item quantity="other">%d checked in</item>
+    </plurals>
 </resources>
