@@ -5,9 +5,16 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { partA } from './content-a.mjs';
-import { partB } from './content-b.mjs';
-import { partC } from './content-c.mjs';
+// v2.1.0 concert check-in positioning. en-US and tr-TR are in content-a.mjs; the rest in new-*.mjs.
+// content-b.mjs and content-c.mjs hold the previous "Music Community" copy and are no longer used.
+import { partA as oldA } from './content-a.mjs';
+import { newA } from './new-a.mjs';
+import { newB1 } from './new-b1.mjs';
+import { newB2 } from './new-b2.mjs';
+import { newC as partC } from './new-c.mjs';
+
+const partA = { "en-US": oldA["en-US"], "tr-TR": oldA["tr-TR"], ...newA };
+const partB = { ...newB1, ...newB2 };
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const outCsv = path.join(root, 'assets', 'translations', 'google_play_exact_match_all.csv');
