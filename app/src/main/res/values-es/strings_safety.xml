@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mod_report">Denunciar</string>
+    <string name="mod_block_fmt">Bloquear a %1$s</string>
+    <string name="mod_block_confirm_fmt">Ya no verás a %1$s y no podrá escribirte.</string>
+    <string name="mod_report_reason">¿Por qué lo denuncias?</string>
+    <string name="mod_report_sent">Gracias. Revisaremos tu denuncia.</string>
+    <string name="mod_failed">Algo salió mal. Inténtalo de nuevo.</string>
+    <string name="mod_blocked_users">Usuarios bloqueados</string>
+    <string name="mod_blocked_empty">No has bloqueado a nadie.</string>
+    <string name="mod_unblock">Desbloquear</string>
+    <string name="mod_unblock_confirm_fmt">¿Desbloquear a %1$s?</string>
+    <string name="mod_report_or_block">Denunciar o bloquear</string>
+    <string name="terms_of_use">Términos de uso</string>
+    <string name="terms_gate_title">Antes de empezar</string>
+    <string name="terms_gate_message">Debes tener 13 años o más. Al continuar aceptas los Términos de uso y confirmas que has leído la Política de privacidad. No se tolera el contenido abusivo.</string>
+    <string name="terms_gate_analytics">Queremos usar análisis de uso para mejorar la app y medir nuestros anuncios. Es opcional y puedes desactivarlo después en Perfil, Privacidad y seguridad.</string>
+    <string name="terms_gate_accept">Aceptar y permitir análisis</string>
+    <string name="terms_gate_accept_basic">Continuar sin análisis</string>
+    <string name="terms_gate_exit">Salir</string>
+    <string name="safety_title">Privacidad y seguridad</string>
+    <string name="safety_analytics_on">Análisis de uso: activado (toca para desactivar)</string>
+    <string name="safety_analytics_off">Análisis de uso: desactivado (toca para activar)</string>
+    <string name="safety_ad_choices">Opciones de consentimiento de anuncios</string>
+    <string name="delete_account_signin_first">Por seguridad, vuelve a iniciar sesión y elimina tu cuenta. Aún no se ha borrado nada.</string>
+    <string-array name="mod_report_reasons">
+        <item>Spam o estafa</item>
+        <item>Acoso o amenazas</item>
+        <item>Discurso de odio</item>
+        <item>Contenido sexual o violento</item>
+        <item>Otro</item>
+    </string-array>
+</resources>

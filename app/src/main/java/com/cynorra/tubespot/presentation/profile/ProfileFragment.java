@@ -238,6 +238,8 @@ public class ProfileFragment extends Fragment {
                 .setPositiveButton(R.string.delete_account_confirm, (dialog, which) -> deleteAccount())
                 .setNegativeButton(R.string.btn_cancel, null)
                 .show());
+        view.findViewById(R.id.btnSafety).setOnClickListener(v ->
+                com.cynorra.tubespot.util.ConsentManager.showSafetyMenu(requireActivity()));
         btnPrivacyPolicy.setOnClickListener(v -> {
             if (getContext() != null) {
                 startActivity(new Intent(getContext(), PrivacyPolicyActivity.class));
@@ -268,25 +270,23 @@ public class ProfileFragment extends Fragment {
             finishLogout();
             return;
         }
-        // A guest account is abandoned on sign-out, so remove its profile instead of leaving a
-        // ghost user behind in other people's match and collab lists. Sign out only once the
-        // delete has settled (the rules need the signed-in user), but never hang on a slow network.
+        // A guest account is abandoned on sign-out, so remove its data instead of leaving a ghost
+        // user behind in other people's lists. Sign out only once that has settled (the rules need
+        // the signed-in user), but never hang on a slow network.
         final java.util.concurrent.atomic.AtomicBoolean done = new java.util.concurrent.atomic.AtomicBoolean(false);
         Runnable finish = () -> {
-            if (done.compareAndSet(false, true)) {
+            if (done.compareAndSet(false, true) && isAdded()) {
                 finishLogout();
             }
         };
-        new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(finish, 3000L);
-        FirebaseManager.getInstance().getDb().collection("users").document(user.getUid())
-                .delete()
-                .addOnCompleteListener(task -> finish.run());
+        new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(finish, 8000L);
+        com.cynorra.tubespot.util.AccountDeleter.deleteUserData(user.getUid(), ok -> finish.run());
     }
 
     /**
-     * In-app account deletion (Google Play requirement): removes the user's posts and profile
-     * document, then the sign-in itself. If the sign-in is too old to delete, the data is already
-     * gone, so the user is signed out and told to repeat the step after signing in again.
+     * In-app account deletion (Google Play requirement): removes everything the user wrote, then
+     * the sign-in itself. Firebase only deletes a recently authenticated user, so an older session
+     * is asked to sign in again before anything is touched.
      */
     private void deleteAccount() {
         FirebaseUser user = FirebaseManager.getInstance().getAuth().getCurrentUser();
@@ -294,32 +294,28 @@ public class ProfileFragment extends Fragment {
             return;
         }
         final android.content.Context appContext = requireContext().getApplicationContext();
-        final String uid = user.getUid();
-        com.google.firebase.firestore.FirebaseFirestore db = FirebaseManager.getInstance().getDb();
-
-        db.collection("posts").whereEqualTo("authorId", uid).limit(100).get()
-                .addOnCompleteListener(postsTask -> {
-                    com.google.firebase.firestore.WriteBatch batch = db.batch();
-                    if (postsTask.isSuccessful() && postsTask.getResult() != null) {
-                        for (com.google.firebase.firestore.DocumentSnapshot post : postsTask.getResult()) {
-                            batch.delete(post.getReference());
-                        }
-                    }
-                    batch.delete(db.collection("users").document(uid));
-                    batch.commit().addOnCompleteListener(commitTask -> {
-                        if (!commitTask.isSuccessful()) {
-                            Toast.makeText(appContext, R.string.delete_account_failed, Toast.LENGTH_LONG).show();
-                            return;
-                        }
-                        user.delete().addOnCompleteListener(deleteTask -> {
-                            if (!deleteTask.isSuccessful()) {
-                                Toast.makeText(appContext, R.string.delete_account_relogin, Toast.LENGTH_LONG).show();
-                            }
-                            com.cynorra.tubespot.data.local.GuestSession.clear(appContext);
-                            finishLogout();
-                        });
-                    });
-                });
+        boolean stale = !user.isAnonymous() && user.getMetadata() != null
+                && System.currentTimeMillis() - user.getMetadata().getLastSignInTimestamp() > 5 * 60 * 1000L;
+        if (stale) {
+            Toast.makeText(appContext, R.string.delete_account_signin_first, Toast.LENGTH_LONG).show();
+            finishLogout();
+            return;
+        }
+        com.cynorra.tubespot.util.AccountDeleter.deleteUserData(user.getUid(), ok -> {
+            if (!ok) {
+                Toast.makeText(appContext, R.string.delete_account_failed, Toast.LENGTH_LONG).show();
+                return;
+            }
+            user.delete().addOnCompleteListener(deleteTask -> {
+                if (!deleteTask.isSuccessful()) {
+                    Toast.makeText(appContext, R.string.delete_account_relogin, Toast.LENGTH_LONG).show();
+                }
+                com.cynorra.tubespot.data.local.GuestSession.clear(appContext);
+                if (isAdded()) {
+                    finishLogout();
+                }
+            });
+        });
     }
 
     private void clearGoogleCredentialState() {

@@ -19,7 +19,14 @@ public class FeedAdapter extends RecyclerView.Adapter<FeedAdapter.PostViewHolder
     private List<Post> posts = new ArrayList<>();
 
     public void setPosts(List<Post> posts) {
-        this.posts = posts;
+        this.posts = new ArrayList<>();
+        if (posts != null) {
+            for (Post post : posts) {
+                if (!com.cynorra.tubespot.util.ModerationUtil.isBlocked(post.getAuthorId())) {
+                    this.posts.add(post);
+                }
+            }
+        }
         notifyDataSetChanged();
     }
 
@@ -32,7 +39,14 @@ public class FeedAdapter extends RecyclerView.Adapter<FeedAdapter.PostViewHolder
 
     @Override
     public void onBindViewHolder(@NonNull PostViewHolder holder, int position) {
-        holder.bind(posts.get(position));
+        Post post = posts.get(position);
+        holder.bind(post);
+        View more = holder.itemView.findViewById(R.id.btnPostMore);
+        String me = com.google.firebase.auth.FirebaseAuth.getInstance().getUid();
+        more.setVisibility(post.getAuthorId() == null || post.getAuthorId().equals(me) ? View.GONE : View.VISIBLE);
+        more.setOnClickListener(v -> com.cynorra.tubespot.util.ModerationUtil.showActions(v.getContext(), post.getAuthorId(),
+                post.getAuthorName(), "post", post.getId(), post.getContent(),
+                () -> setPosts(new ArrayList<>(this.posts))));
     }
 
     @Override

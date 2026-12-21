@@ -29,6 +29,16 @@
             app:layout_constraintTop_toTopOf="parent"
             app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Medium" />
 
+        <ImageButton
+        android:id="@+id/btnPlaylistMore"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/mod_report_or_block"
+        android:src="@drawable/ic_more_vert"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/ivCover" />
+
         <TextView
             android:id="@+id/tvPlaylistTitle"
             android:layout_width="0dp"
@@ -40,7 +50,7 @@
             android:textColor="@color/colorTextPrimary"
             android:textSize="17sp"
             android:textStyle="bold"
-            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/btnPlaylistMore"
             app:layout_constraintStart_toEndOf="@id/ivCover"
             app:layout_constraintTop_toTopOf="@id/ivCover"
             tools:text="Gece Sürüşü &amp; Lo-Fi" />

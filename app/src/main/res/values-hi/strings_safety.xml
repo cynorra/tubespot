@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mod_report">रिपोर्ट करें</string>
+    <string name="mod_block_fmt">%1$s को ब्लॉक करें</string>
+    <string name="mod_block_confirm_fmt">अब आपको %1$s नहीं दिखेंगे और वे आपको संदेश नहीं भेज सकेंगे।</string>
+    <string name="mod_report_reason">आप इसकी रिपोर्ट क्यों कर रहे हैं?</string>
+    <string name="mod_report_sent">धन्यवाद। हम आपकी रिपोर्ट की समीक्षा करेंगे।</string>
+    <string name="mod_failed">कुछ गलत हुआ। फिर कोशिश करें।</string>
+    <string name="mod_blocked_users">ब्लॉक किए गए उपयोगकर्ता</string>
+    <string name="mod_blocked_empty">आपने किसी को ब्लॉक नहीं किया है।</string>
+    <string name="mod_unblock">अनब्लॉक करें</string>
+    <string name="mod_unblock_confirm_fmt">%1$s को अनब्लॉक करें?</string>
+    <string name="mod_report_or_block">रिपोर्ट या ब्लॉक करें</string>
+    <string name="terms_of_use">उपयोग की शर्तें</string>
+    <string name="terms_gate_title">शुरू करने से पहले</string>
+    <string name="terms_gate_message">आपकी आयु 13 वर्ष या अधिक होनी चाहिए। आगे बढ़कर आप उपयोग की शर्तें स्वीकार करते हैं और पुष्टि करते हैं कि आपने गोपनीयता नीति पढ़ी है। आपत्तिजनक सामग्री की अनुमति नहीं है।</string>
+    <string name="terms_gate_analytics">ऐप बेहतर करने और अपने विज्ञापन मापने के लिए हम उपयोग विश्लेषण करना चाहते हैं। यह वैकल्पिक है; बाद में प्रोफ़ाइल, गोपनीयता और सुरक्षा से बंद कर सकते हैं।</string>
+    <string name="terms_gate_accept">स्वीकार करें और विश्लेषण की अनुमति दें</string>
+    <string name="terms_gate_accept_basic">विश्लेषण के बिना जारी रखें</string>
+    <string name="terms_gate_exit">बाहर निकलें</string>
+    <string name="safety_title">गोपनीयता और सुरक्षा</string>
+    <string name="safety_analytics_on">उपयोग विश्लेषण: चालू (बंद करने के लिए टैप करें)</string>
+    <string name="safety_analytics_off">उपयोग विश्लेषण: बंद (चालू करने के लिए टैप करें)</string>
+    <string name="safety_ad_choices">विज्ञापन सहमति विकल्प</string>
+    <string name="delete_account_signin_first">सुरक्षा के लिए दोबारा साइन इन करें, फिर खाता हटाएँ। अभी कुछ नहीं हटाया गया है।</string>
+    <string-array name="mod_report_reasons">
+        <item>स्पैम या धोखाधड़ी</item>
+        <item>उत्पीड़न या धमकी</item>
+        <item>नफ़रत भरी भाषा</item>
+        <item>यौन या हिंसक सामग्री</item>
+        <item>अन्य</item>
+    </string-array>
+</resources>

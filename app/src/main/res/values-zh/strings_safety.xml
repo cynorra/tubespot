@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mod_report">举报</string>
+    <string name="mod_block_fmt">屏蔽 %1$s</string>
+    <string name="mod_block_confirm_fmt">你将不再看到 %1$s，对方也无法给你发消息。</string>
+    <string name="mod_report_reason">举报原因是什么？</string>
+    <string name="mod_report_sent">谢谢。我们会审核你的举报。</string>
+    <string name="mod_failed">出错了，请重试。</string>
+    <string name="mod_blocked_users">已屏蔽用户</string>
+    <string name="mod_blocked_empty">你还没有屏蔽任何人。</string>
+    <string name="mod_unblock">取消屏蔽</string>
+    <string name="mod_unblock_confirm_fmt">取消屏蔽 %1$s？</string>
+    <string name="mod_report_or_block">举报或屏蔽</string>
+    <string name="terms_of_use">使用条款</string>
+    <string name="terms_gate_title">开始之前</string>
+    <string name="terms_gate_message">你必须年满 13 周岁。继续即表示你接受使用条款，并确认已阅读隐私政策。禁止辱骂性内容。</string>
+    <string name="terms_gate_analytics">我们希望使用使用情况分析来改进应用并衡量广告效果。此项为可选，之后可在“个人资料 - 隐私与安全”中关闭。</string>
+    <string name="terms_gate_accept">同意并允许分析</string>
+    <string name="terms_gate_accept_basic">不使用分析并继续</string>
+    <string name="terms_gate_exit">退出</string>
+    <string name="safety_title">隐私与安全</string>
+    <string name="safety_analytics_on">使用分析：已开启（点按关闭）</string>
+    <string name="safety_analytics_off">使用分析：已关闭（点按开启）</string>
+    <string name="safety_ad_choices">广告同意选项</string>
+    <string name="delete_account_signin_first">为了安全，请重新登录后再删除账号。目前尚未删除任何内容。</string>
+    <string-array name="mod_report_reasons">
+        <item>垃圾信息或诈骗</item>
+        <item>骚扰或威胁</item>
+        <item>仇恨言论</item>
+        <item>色情或暴力内容</item>
+        <item>其他</item>
+    </string-array>
+</resources>

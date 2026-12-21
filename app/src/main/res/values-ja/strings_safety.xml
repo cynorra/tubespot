@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mod_report">報告する</string>
+    <string name="mod_block_fmt">%1$sをブロック</string>
+    <string name="mod_block_confirm_fmt">%1$sは表示されなくなり、あなたにメッセージを送れなくなります。</string>
+    <string name="mod_report_reason">報告する理由は？</string>
+    <string name="mod_report_sent">ありがとうございます。内容を確認します。</string>
+    <string name="mod_failed">エラーが発生しました。もう一度お試しください。</string>
+    <string name="mod_blocked_users">ブロックしたユーザー</string>
+    <string name="mod_blocked_empty">ブロックしたユーザーはいません。</string>
+    <string name="mod_unblock">ブロック解除</string>
+    <string name="mod_unblock_confirm_fmt">%1$sのブロックを解除しますか？</string>
+    <string name="mod_report_or_block">報告またはブロック</string>
+    <string name="terms_of_use">利用規約</string>
+    <string name="terms_gate_title">はじめる前に</string>
+    <string name="terms_gate_message">13歳以上である必要があります。続行すると利用規約に同意し、プライバシーポリシーを読んだことを確認したものとみなされます。迷惑なコンテンツは禁止です。</string>
+    <string name="terms_gate_analytics">アプリの改善と広告効果の測定のため、利用状況分析を行いたいと考えています。任意であり、後からプロフィールの「プライバシーと安全」でオフにできます。</string>
+    <string name="terms_gate_accept">同意して分析を許可</string>
+    <string name="terms_gate_accept_basic">分析なしで続行</string>
+    <string name="terms_gate_exit">終了</string>
+    <string name="safety_title">プライバシーと安全</string>
+    <string name="safety_analytics_on">利用状況分析：オン（タップでオフ）</string>
+    <string name="safety_analytics_off">利用状況分析：オフ（タップでオン）</string>
+    <string name="safety_ad_choices">広告の同意設定</string>
+    <string name="delete_account_signin_first">安全のため、再度ログインしてからアカウントを削除してください。まだ何も削除されていません。</string>
+    <string-array name="mod_report_reasons">
+        <item>スパム・詐欺</item>
+        <item>嫌がらせ・脅迫</item>
+        <item>ヘイトスピーチ</item>
+        <item>性的・暴力的な内容</item>
+        <item>その他</item>
+    </string-array>
+</resources>

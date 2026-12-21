@@ -36,7 +36,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="12dp"
-        android:layout_marginEnd="16dp"
+        android:layout_marginEnd="56dp"
         android:textColor="@color/colorTextPrimary"
         android:textSize="18sp"
         android:textStyle="bold"
@@ -45,6 +45,18 @@
         app:layout_constraintStart_toEndOf="@+id/ivChatProfile"
         app:layout_constraintTop_toTopOf="@+id/ivChatProfile"
         tools:text="Oğuzhan" />
+
+    <ImageButton
+        android:id="@+id/btnChatMore"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/mod_report_or_block"
+        android:src="@drawable/ic_more_vert"
+        android:layout_marginEnd="8dp"
+        app:layout_constraintBottom_toBottomOf="@+id/btnChatBack"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/btnChatBack" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvMessages"

@@ -42,7 +42,11 @@ public class PlaylistAdapter extends RecyclerView.Adapter<PlaylistAdapter.Playli
     public void setPlaylists(List<SharedPlaylist> newPlaylists) {
         this.playlists.clear();
         if (newPlaylists != null) {
-            this.playlists.addAll(newPlaylists);
+            for (SharedPlaylist playlist : newPlaylists) {
+                if (!com.cynorra.tubespot.util.ModerationUtil.isBlocked(playlist.getCreatorId())) {
+                    this.playlists.add(playlist);
+                }
+            }
         }
         notifyDataSetChanged();
     }
@@ -85,6 +89,12 @@ public class PlaylistAdapter extends RecyclerView.Adapter<PlaylistAdapter.Playli
         boolean liked = likedIds.contains(item.getId());
         boolean followed = followedIds.contains(item.getId());
         holder.bind(item, liked, followed, listener);
+        View more = holder.itemView.findViewById(R.id.btnPlaylistMore);
+        String me = com.google.firebase.auth.FirebaseAuth.getInstance().getUid();
+        more.setVisibility(item.getCreatorId() == null || item.getCreatorId().equals(me) ? View.GONE : View.VISIBLE);
+        more.setOnClickListener(v -> com.cynorra.tubespot.util.ModerationUtil.showActions(v.getContext(), item.getCreatorId(),
+                item.getCreatorName(), "playlist", item.getId(), item.getTitle() + " - " + item.getDescription(),
+                () -> setPlaylists(new java.util.ArrayList<>(this.playlists))));
     }
 
     @Override

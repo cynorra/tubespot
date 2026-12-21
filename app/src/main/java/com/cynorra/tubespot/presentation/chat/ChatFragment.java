@@ -53,6 +53,15 @@ public class ChatFragment extends Fragment {
             return;
         }
 
+        if (com.cynorra.tubespot.util.ModerationUtil.isBlocked(otherUserId)) {
+            NavHostFragment.findNavController(this).popBackStack();
+            return;
+        }
+        view.findViewById(R.id.btnChatMore).setOnClickListener(v -> com.cynorra.tubespot.util.ModerationUtil.showActions(
+                requireContext(), otherUserId, otherUserName, "chat",
+                com.cynorra.tubespot.util.ChatUtils.buildChatId(com.google.firebase.auth.FirebaseAuth.getInstance().getUid(), otherUserId), null,
+                () -> NavHostFragment.findNavController(this).popBackStack()));
+
         viewModel = new ViewModelProvider(this).get(ChatViewModel.class);
         adapter.setCurrentUserId(viewModel.getCurrentUserId());
 

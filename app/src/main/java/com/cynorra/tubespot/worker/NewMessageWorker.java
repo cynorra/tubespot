@@ -91,6 +91,8 @@ public class NewMessageWorker extends Worker {
                 String senderId = message.getString("senderId");
                 Date createdAt = message.getDate("createdAt");
                 if (senderId == null || senderId.equals(user.getUid())
+                        || context.getSharedPreferences("tubespot_blocked_" + user.getUid(), Context.MODE_PRIVATE)
+                                .contains(senderId)
                         || createdAt == null || createdAt.getTime() <= lastCheck) {
                     continue;
                 }

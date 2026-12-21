@@ -16,6 +16,16 @@
         android:background="@drawable/bg_glass_card"
         android:padding="16dp">
 
+        <ImageButton
+        android:id="@+id/btnPostMore"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/mod_report_or_block"
+        android:src="@drawable/ic_more_vert"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
         <FrameLayout
             android:id="@+id/flAvatarRing"
             android:layout_width="54dp"
@@ -38,6 +48,7 @@
 
         <TextView
             android:id="@+id/tvPostAuthorName"
+            android:layout_marginEnd="36dp"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"

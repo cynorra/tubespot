@@ -134,6 +134,9 @@ public class MatchViewModel extends AndroidViewModel {
         List<Match> genreMatches = new ArrayList<>();
 
         for (User other : others) {
+            if (com.cynorra.tubespot.util.ModerationUtil.isBlocked(other.getId())) {
+                continue;
+            }
             float score = calculateMatchScoreUseCase.execute(currentUser, other);
 
             boolean sameSong = currentUser.getCurrentlyPlaying() != null

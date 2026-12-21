@@ -29,7 +29,14 @@ public class CollabAdapter extends RecyclerView.Adapter<CollabAdapter.CollabView
     }
 
     public void setCollabs(List<User> collabs) {
-        this.collabs = collabs;
+        this.collabs = new java.util.ArrayList<>();
+        if (collabs != null) {
+            for (User user : collabs) {
+                if (!com.cynorra.tubespot.util.ModerationUtil.isBlocked(user.getId())) {
+                    this.collabs.add(user);
+                }
+            }
+        }
         notifyDataSetChanged();
     }
 

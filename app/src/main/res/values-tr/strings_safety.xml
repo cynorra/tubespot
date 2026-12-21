@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mod_report">Şikayet et</string>
+    <string name="mod_block_fmt">%1$s kullanıcısını engelle</string>
+    <string name="mod_block_confirm_fmt">%1$s artık sana görünmeyecek ve mesaj gönderemeyecek.</string>
+    <string name="mod_report_reason">Neden şikayet ediyorsun?</string>
+    <string name="mod_report_sent">Teşekkürler. Şikayetini inceleyeceğiz.</string>
+    <string name="mod_failed">Bir sorun oluştu. Tekrar dene.</string>
+    <string name="mod_blocked_users">Engellenen kullanıcılar</string>
+    <string name="mod_blocked_empty">Kimseyi engellemedin.</string>
+    <string name="mod_unblock">Engeli kaldır</string>
+    <string name="mod_unblock_confirm_fmt">%1$s için engel kaldırılsın mı?</string>
+    <string name="mod_report_or_block">Şikayet et veya engelle</string>
+    <string name="terms_of_use">Kullanım Koşulları</string>
+    <string name="terms_gate_title">Başlamadan önce</string>
+    <string name="terms_gate_message">13 yaşında veya daha büyük olmalısın. Devam ederek Kullanım Koşullarını kabul eder, Gizlilik Politikasını okuduğunu onaylarsın. Rahatsız edici içeriğe izin verilmez.</string>
+    <string name="terms_gate_analytics">Uygulamayı geliştirmek ve reklamlarımızı ölçmek için kullanım analizi yapmak istiyoruz. İsteğe bağlıdır; sonradan Profil, Gizlilik ve güvenlik menüsünden kapatabilirsin.</string>
+    <string name="terms_gate_accept">Kabul et, analize izin ver</string>
+    <string name="terms_gate_accept_basic">Analizsiz devam et</string>
+    <string name="terms_gate_exit">Çıkış</string>
+    <string name="safety_title">Gizlilik ve güvenlik</string>
+    <string name="safety_analytics_on">Kullanım analizi: açık (kapatmak için dokun)</string>
+    <string name="safety_analytics_off">Kullanım analizi: kapalı (açmak için dokun)</string>
+    <string name="safety_ad_choices">Reklam izni tercihleri</string>
+    <string name="delete_account_signin_first">Güvenliğin için tekrar giriş yap, sonra hesabını sil. Henüz hiçbir şey silinmedi.</string>
+    <string-array name="mod_report_reasons">
+        <item>Spam veya dolandırıcılık</item>
+        <item>Taciz veya tehdit</item>
+        <item>Nefret söylemi</item>
+        <item>Cinsel veya şiddet içeriği</item>
+        <item>Diğer</item>
+    </string-array>
+</resources>

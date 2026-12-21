@@ -634,15 +634,20 @@ public class CommunityPlaylistsFragment extends Fragment {
         if (submission.getId() == null || submission.getId().isEmpty()) return;
 
         DocumentReference docRef = db.collection("song_submissions").document(submission.getId());
-        docRef.update("status", SongSubmission.STATUS_ACCEPTED).addOnSuccessListener(aVoid -> {
-            // Reward applicant user with +25 points
-            PointsManager.addPoints(submission.getApplicantId(), PointsManager.REWARD_ACCEPTED_SUBMISSION, new PointsManager.PointsCallback() {
-                @Override
-                public void onSuccess(int currentPoints) {}
-
-                @Override
-                public void onError(String message) {}
-            });
+        // Status and the applicant's reward go in one batch; firestore.rules only allows the pair.
+        com.google.firebase.firestore.WriteBatch batch = db.batch();
+        batch.update(docRef, "status", SongSubmission.STATUS_ACCEPTED);
+        String applicantId = submission.getApplicantId();
+        if (applicantId != null && !applicantId.equals(currentUserId)) {
+            batch.update(db.collection("users").document(applicantId),
+                    "points", com.google.firebase.firestore.FieldValue.increment(PointsManager.REWARD_ACCEPTED_SUBMISSION),
+                    "lastRewardId", submission.getId());
+        }
+        // A deleted applicant profile would fail the batch, so still record the decision then.
+        com.google.android.gms.tasks.Task<Void> commit = batch.commit();
+        commit.addOnFailureListener(e -> docRef.update("status", SongSubmission.STATUS_ACCEPTED)
+                .addOnSuccessListener(v -> loadSubmissions()));
+        commit.addOnSuccessListener(aVoid -> {
 
             if (getContext() != null) StreakManager.increment(getContext(), StreakManager.STAT_ACCEPTED);
             if (isAdded()) Toast.makeText(getContext(), R.string.submission_accepted_toast, Toast.LENGTH_LONG).show();
@@ -752,7 +757,12 @@ public class CommunityPlaylistsFragment extends Fragment {
                     for (QueryDocumentSnapshot d : docs) {
                         TextView tv = new TextView(ctx);
                         tv.setPadding(0, pad / 3, 0, pad / 3);
+                        if (com.cynorra.tubespot.util.ModerationUtil.isBlocked(d.getString("userId"))) continue;
                         tv.setText(d.getString("userName") + ": " + d.getString("text"));
+                        // Tap someone else's comment to report it or block its author.
+                        tv.setOnClickListener(v -> com.cynorra.tubespot.util.ModerationUtil.showActions(ctx, d.getString("userId"),
+                                d.getString("userName"), "comment", d.getId(), d.getString("text"),
+                                () -> tv.setVisibility(View.GONE)));
                         list.addView(tv);
                     }
                 });

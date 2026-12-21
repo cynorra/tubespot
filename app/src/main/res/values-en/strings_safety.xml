@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mod_report">Report</string>
+    <string name="mod_block_fmt">Block %1$s</string>
+    <string name="mod_block_confirm_fmt">You will no longer see %1$s and they cannot message you.</string>
+    <string name="mod_report_reason">Why are you reporting this?</string>
+    <string name="mod_report_sent">Thanks. We will review your report.</string>
+    <string name="mod_failed">Something went wrong. Try again.</string>
+    <string name="mod_blocked_users">Blocked users</string>
+    <string name="mod_blocked_empty">You have not blocked anyone.</string>
+    <string name="mod_unblock">Unblock</string>
+    <string name="mod_unblock_confirm_fmt">Unblock %1$s?</string>
+    <string name="mod_report_or_block">Report or block</string>
+    <string name="terms_of_use">Terms of Use</string>
+    <string name="terms_gate_title">Before you start</string>
+    <string name="terms_gate_message">You must be 13 or older. By continuing you accept the Terms of Use and confirm you have read the Privacy Policy. Abusive content is not tolerated.</string>
+    <string name="terms_gate_analytics">We would like to use usage analytics to improve the app and measure our ads. This is optional and you can turn it off later under Profile, Privacy and safety.</string>
+    <string name="terms_gate_accept">Accept and allow analytics</string>
+    <string name="terms_gate_accept_basic">Continue without analytics</string>
+    <string name="terms_gate_exit">Exit</string>
+    <string name="safety_title">Privacy and safety</string>
+    <string name="safety_analytics_on">Usage analytics: on (tap to turn off)</string>
+    <string name="safety_analytics_off">Usage analytics: off (tap to turn on)</string>
+    <string name="safety_ad_choices">Ad consent choices</string>
+    <string name="delete_account_signin_first">For your security, sign in again, then delete your account. Nothing has been deleted yet.</string>
+    <string-array name="mod_report_reasons">
+        <item>Spam or scam</item>
+        <item>Harassment or threats</item>
+        <item>Hate speech</item>
+        <item>Sexual or violent content</item>
+        <item>Other</item>
+    </string-array>
+</resources>

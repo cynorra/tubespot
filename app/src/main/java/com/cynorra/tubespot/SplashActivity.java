@@ -31,10 +31,16 @@ public class SplashActivity extends AppCompatActivity {
         com.cynorra.tubespot.util.ReferralManager.handleDeepLink(this, getIntent().getData());
         com.cynorra.tubespot.util.ReferralManager.captureInstallReferrer(this);
 
+        com.cynorra.tubespot.util.ConsentManager.applyAnalytics(this);
+        com.cynorra.tubespot.util.ModerationUtil.load(this);
         animateBrandEntrance();
         initializeConsentAndAds();
 
-        new Handler(Looper.getMainLooper()).postDelayed(this::resolveStartDestination, MIN_SPLASH_DELAY_MS);
+        new Handler(Looper.getMainLooper()).postDelayed(() -> {
+            if (!isFinishing() && !isDestroyed()) {
+                com.cynorra.tubespot.util.ConsentManager.requireAccepted(this, this::resolveStartDestination);
+            }
+        }, MIN_SPLASH_DELAY_MS);
     }
 
     private void animateBrandEntrance() {

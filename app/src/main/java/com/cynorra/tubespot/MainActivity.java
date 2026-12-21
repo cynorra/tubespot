@@ -53,6 +53,14 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // Notification taps can land here directly; the terms gate lives in SplashActivity.
+        if (!com.cynorra.tubespot.util.ConsentManager.isAccepted(this)) {
+            startActivity(new android.content.Intent(this, SplashActivity.class));
+            finish();
+            return;
+        }
+        com.cynorra.tubespot.util.ConsentManager.recordAcceptance(this);
+        com.cynorra.tubespot.util.ModerationUtil.load(this);
         androidx.core.view.WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
         setContentView(R.layout.activity_main);
 
@@ -256,10 +264,7 @@ public class MainActivity extends AppCompatActivity {
         }
         com.google.firebase.messaging.FirebaseMessaging.getInstance().getToken()
                 .addOnSuccessListener(token -> {
-                    java.util.Map<String, Object> update = new java.util.HashMap<>();
-                    update.put("fcmToken", token);
-                    FirebaseManager.getInstance().getDb().collection("users").document(user.getUid())
-                            .set(update, com.google.firebase.firestore.SetOptions.merge());
+                    com.cynorra.tubespot.util.PushTokenStore.save(user.getUid(), token);
                 });
     }
 

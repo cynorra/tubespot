@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mod_report">신고</string>
+    <string name="mod_block_fmt">%1$s 차단</string>
+    <string name="mod_block_confirm_fmt">%1$s님이 더 이상 표시되지 않으며 메시지를 보낼 수 없습니다.</string>
+    <string name="mod_report_reason">신고 사유를 선택하세요</string>
+    <string name="mod_report_sent">감사합니다. 신고를 검토하겠습니다.</string>
+    <string name="mod_failed">문제가 발생했습니다. 다시 시도하세요.</string>
+    <string name="mod_blocked_users">차단한 사용자</string>
+    <string name="mod_blocked_empty">차단한 사용자가 없습니다.</string>
+    <string name="mod_unblock">차단 해제</string>
+    <string name="mod_unblock_confirm_fmt">%1$s님 차단을 해제할까요?</string>
+    <string name="mod_report_or_block">신고 또는 차단</string>
+    <string name="terms_of_use">이용약관</string>
+    <string name="terms_gate_title">시작하기 전에</string>
+    <string name="terms_gate_message">13세 이상이어야 합니다. 계속하면 이용약관에 동의하고 개인정보처리방침을 읽었음을 확인합니다. 불쾌한 콘텐츠는 허용되지 않습니다.</string>
+    <string name="terms_gate_analytics">앱 개선과 광고 성과 측정을 위해 사용 분석을 하려고 합니다. 선택 사항이며 나중에 프로필의 개인정보 및 안전에서 끌 수 있습니다.</string>
+    <string name="terms_gate_accept">동의하고 분석 허용</string>
+    <string name="terms_gate_accept_basic">분석 없이 계속</string>
+    <string name="terms_gate_exit">종료</string>
+    <string name="safety_title">개인정보 및 안전</string>
+    <string name="safety_analytics_on">사용 분석: 켜짐 (눌러서 끄기)</string>
+    <string name="safety_analytics_off">사용 분석: 꺼짐 (눌러서 켜기)</string>
+    <string name="safety_ad_choices">광고 동의 설정</string>
+    <string name="delete_account_signin_first">보안을 위해 다시 로그인한 후 계정을 삭제하세요. 아직 삭제된 항목은 없습니다.</string>
+    <string-array name="mod_report_reasons">
+        <item>스팸 또는 사기</item>
+        <item>괴롭힘 또는 협박</item>
+        <item>혐오 발언</item>
+        <item>성적 또는 폭력적 콘텐츠</item>
+        <item>기타</item>
+    </string-array>
+</resources>

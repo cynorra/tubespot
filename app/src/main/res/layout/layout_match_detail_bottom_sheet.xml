@@ -146,4 +146,12 @@
         app:layout_constraintTop_toBottomOf="@+id/btnStartChat"
         app:strokeColor="#40FFFFFF" />
 
+    <Button
+        android:id="@+id/btnMatchReport"
+        style="@style/Widget.MaterialComponents.Button.TextButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/mod_report_or_block"
+        app:layout_constraintTop_toBottomOf="@+id/btnShareMatchStory" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>

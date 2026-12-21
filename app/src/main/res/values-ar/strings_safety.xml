@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mod_report">إبلاغ</string>
+    <string name="mod_block_fmt">حظر %1$s</string>
+    <string name="mod_block_confirm_fmt">لن ترى %1$s بعد الآن ولن يتمكن من مراسلتك.</string>
+    <string name="mod_report_reason">لماذا تبلغ عن هذا؟</string>
+    <string name="mod_report_sent">شكرًا. سنراجع بلاغك.</string>
+    <string name="mod_failed">حدث خطأ. حاول مرة أخرى.</string>
+    <string name="mod_blocked_users">المستخدمون المحظورون</string>
+    <string name="mod_blocked_empty">لم تحظر أحدًا.</string>
+    <string name="mod_unblock">إلغاء الحظر</string>
+    <string name="mod_unblock_confirm_fmt">إلغاء حظر %1$s؟</string>
+    <string name="mod_report_or_block">إبلاغ أو حظر</string>
+    <string name="terms_of_use">شروط الاستخدام</string>
+    <string name="terms_gate_title">قبل أن تبدأ</string>
+    <string name="terms_gate_message">يجب أن يكون عمرك 13 عامًا أو أكثر. بالمتابعة فإنك توافق على شروط الاستخدام وتؤكد أنك قرأت سياسة الخصوصية. لا يُسمح بالمحتوى المسيء.</string>
+    <string name="terms_gate_analytics">نود استخدام تحليلات الاستخدام لتحسين التطبيق وقياس إعلاناتنا. هذا اختياري ويمكنك إيقافه لاحقًا من الملف الشخصي، الخصوصية والأمان.</string>
+    <string name="terms_gate_accept">موافقة والسماح بالتحليلات</string>
+    <string name="terms_gate_accept_basic">متابعة بدون تحليلات</string>
+    <string name="terms_gate_exit">خروج</string>
+    <string name="safety_title">الخصوصية والأمان</string>
+    <string name="safety_analytics_on">تحليلات الاستخدام: مفعّلة (اضغط للإيقاف)</string>
+    <string name="safety_analytics_off">تحليلات الاستخدام: متوقفة (اضغط للتفعيل)</string>
+    <string name="safety_ad_choices">خيارات الموافقة على الإعلانات</string>
+    <string name="delete_account_signin_first">لأمانك، سجّل الدخول مجددًا ثم احذف حسابك. لم يُحذف أي شيء بعد.</string>
+    <string-array name="mod_report_reasons">
+        <item>بريد مزعج أو احتيال</item>
+        <item>تحرش أو تهديد</item>
+        <item>خطاب كراهية</item>
+        <item>محتوى جنسي أو عنيف</item>
+        <item>أخرى</item>
+    </string-array>
+</resources>

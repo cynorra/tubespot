@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mod_report">Пожаловаться</string>
+    <string name="mod_block_fmt">Заблокировать %1$s</string>
+    <string name="mod_block_confirm_fmt">Вы больше не увидите %1$s, и этот пользователь не сможет вам писать.</string>
+    <string name="mod_report_reason">Почему вы жалуетесь?</string>
+    <string name="mod_report_sent">Спасибо. Мы рассмотрим жалобу.</string>
+    <string name="mod_failed">Что-то пошло не так. Повторите попытку.</string>
+    <string name="mod_blocked_users">Заблокированные</string>
+    <string name="mod_blocked_empty">Вы никого не заблокировали.</string>
+    <string name="mod_unblock">Разблокировать</string>
+    <string name="mod_unblock_confirm_fmt">Разблокировать %1$s?</string>
+    <string name="mod_report_or_block">Пожаловаться или заблокировать</string>
+    <string name="terms_of_use">Условия использования</string>
+    <string name="terms_gate_title">Перед началом</string>
+    <string name="terms_gate_message">Вам должно быть не меньше 13 лет. Продолжая, вы принимаете Условия использования и подтверждаете, что прочитали Политику конфиденциальности. Оскорбительный контент запрещён.</string>
+    <string name="terms_gate_analytics">Мы хотим использовать аналитику, чтобы улучшать приложение и оценивать нашу рекламу. Это необязательно, и позже её можно отключить в Профиле, раздел «Конфиденциальность и безопасность».</string>
+    <string name="terms_gate_accept">Принять и разрешить аналитику</string>
+    <string name="terms_gate_accept_basic">Продолжить без аналитики</string>
+    <string name="terms_gate_exit">Выйти</string>
+    <string name="safety_title">Конфиденциальность и безопасность</string>
+    <string name="safety_analytics_on">Аналитика: включена (нажмите, чтобы выключить)</string>
+    <string name="safety_analytics_off">Аналитика: выключена (нажмите, чтобы включить)</string>
+    <string name="safety_ad_choices">Согласие на рекламу</string>
+    <string name="delete_account_signin_first">В целях безопасности войдите снова и удалите аккаунт. Пока ничего не удалено.</string>
+    <string-array name="mod_report_reasons">
+        <item>Спам или мошенничество</item>
+        <item>Травля или угрозы</item>
+        <item>Разжигание ненависти</item>
+        <item>Сексуальный или жестокий контент</item>
+        <item>Другое</item>
+    </string-array>
+</resources>

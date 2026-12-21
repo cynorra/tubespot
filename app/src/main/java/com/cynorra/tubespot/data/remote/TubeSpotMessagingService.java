@@ -13,12 +13,9 @@ import androidx.core.content.ContextCompat;
 
 import com.cynorra.tubespot.R;
 import com.google.firebase.auth.FirebaseUser;
-import com.google.firebase.firestore.SetOptions;
 import com.google.firebase.messaging.FirebaseMessagingService;
 import com.google.firebase.messaging.RemoteMessage;
 
-import java.util.HashMap;
-import java.util.Map;
 
 /**
  * Client-side push plumbing: registers the FCM token on the user's profile and shows a
@@ -36,10 +33,7 @@ public class TubeSpotMessagingService extends FirebaseMessagingService {
         if (currentUser == null) {
             return;
         }
-        Map<String, Object> update = new HashMap<>();
-        update.put("fcmToken", token);
-        FirebaseManager.getInstance().getDb().collection("users").document(currentUser.getUid())
-                .set(update, SetOptions.merge());
+        com.cynorra.tubespot.util.PushTokenStore.save(currentUser.getUid(), token);
     }
 
     @Override

@@ -38,7 +38,11 @@ public class SubmissionAdapter extends RecyclerView.Adapter<SubmissionAdapter.Su
     public void setSubmissions(List<SongSubmission> newSubmissions) {
         this.submissions.clear();
         if (newSubmissions != null) {
-            this.submissions.addAll(newSubmissions);
+            for (SongSubmission submission : newSubmissions) {
+                if (!com.cynorra.tubespot.util.ModerationUtil.isBlocked(submission.getApplicantId())) {
+                    this.submissions.add(submission);
+                }
+            }
         }
         notifyDataSetChanged();
     }
@@ -94,6 +98,13 @@ public class SubmissionAdapter extends RecyclerView.Adapter<SubmissionAdapter.Su
             tvApplicantName.setText(submission.getApplicantName() != null ? submission.getApplicantName() : "Sanatçı");
             tvPlaylistTarget.setText("Hedef: " + (submission.getPlaylistTitle() != null ? submission.getPlaylistTitle() : "Playlist"));
             tvSongTitle.setText("Şarkı: " + submission.getSongTitle());
+            // Long-press to report or block the applicant.
+            itemView.setOnLongClickListener(v -> {
+                com.cynorra.tubespot.util.ModerationUtil.showActions(v.getContext(), submission.getApplicantId(),
+                        submission.getApplicantName(), "submission", submission.getId(),
+                        submission.getSongTitle() + " - " + submission.getNote(), () -> itemView.setVisibility(View.GONE));
+                return true;
+            });
             tvArtistName.setText("Sanatçı: " + submission.getArtistName());
 
             if (submission.getNote() != null && !submission.getNote().isEmpty()) {

@@ -14,6 +14,20 @@ service cloud.firestore {
       return isSignedIn() && request.auth.uid in participants;
     }
 
+    // True when either participant has blocked the caller (nobody can block themselves).
+    function blockedByParticipant(participants) {
+      return exists(/databases/$(database)/documents/users/$(participants[0])/blocked/$(request.auth.uid))
+          || exists(/databases/$(database)/documents/users/$(participants[1])/blocked/$(request.auth.uid));
+    }
+
+    function paysAcceptedRequest(submissionId, applicantId) {
+      let path = /databases/$(database)/documents/song_submissions/$(submissionId);
+      return get(path).data.status == 'PENDING'
+          && getAfter(path).data.status == 'ACCEPTED'
+          && get(path).data.playlistOwnerId == request.auth.uid
+          && get(path).data.applicantId == applicantId;
+    }
+
     // Public-ish profile documents, one per user. Anyone signed in can read
     // (needed for feed/match discovery); only the owner can write their own doc,
     // and nobody can grant themselves the admin flag from the client.
@@ -23,11 +37,28 @@ service cloud.firestore {
                     && request.resource.data.get('isAdmin', false) == false;
       allow update: if isSignedIn() && request.auth.uid == userId
                     && request.resource.data.get('isAdmin', false) == resource.data.get('isAdmin', false);
-      // A playlist owner rewards the applicant of an accepted song (PointsManager.addPoints on
-      // another user's doc). Everyone else's doc may only have its "points" field touched.
-      allow update: if isSignedIn()
-                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['points']);
       allow delete: if isSignedIn() && request.auth.uid == userId;
+      // Accept reward: a playlist owner may add exactly 25 points to the applicant, only in the same
+      // batch that moves that applicant's request from PENDING to ACCEPTED (so it is paid once).
+      allow update: if isSignedIn() && request.auth.uid != userId
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['points', 'lastRewardId'])
+                    && request.resource.data.points == resource.data.get('points', 100) + 25
+                    && paysAcceptedRequest(request.resource.data.lastRewardId, userId);
+
+      // Push token and block list: the owner only (Cloud Functions bypass rules).
+      match /private/{docId} {
+        allow read, write: if isSignedIn() && request.auth.uid == userId;
+      }
+      match /blocked/{blockedId} {
+        allow read, write: if isSignedIn() && request.auth.uid == userId;
+      }
+    }
+
+    // Abuse reports: write-only for users, reviewed in the Firebase console.
+    match /reports/{reportId} {
+      allow create: if isSignedIn() && request.resource.data.reporterId == request.auth.uid
+                    && request.resource.data.text is string
+                    && request.resource.data.text.size() <= 500;
     }
 
     // Feed posts. The Post model serializes its admin flag as "admin" (from isAdmin()).
@@ -69,8 +100,11 @@ service cloud.firestore {
       match /messages/{messageId} {
         allow read: if isParticipant(get(/databases/$(database)/documents/chats/$(chatId)).data.participants);
         allow create: if isParticipant(get(/databases/$(database)/documents/chats/$(chatId)).data.participants)
-                      && request.resource.data.senderId == request.auth.uid;
-        allow update, delete: if false;
+                      && request.resource.data.senderId == request.auth.uid
+                      && !blockedByParticipant(get(/databases/$(database)/documents/chats/$(chatId)).data.participants);
+        allow update: if false;
+        // Account deletion removes the messages the user sent.
+        allow delete: if isSignedIn() && resource.data.senderId == request.auth.uid;
       }
     }
 
@@ -90,7 +124,9 @@ service cloud.firestore {
       allow read: if isSignedIn();
       allow create: if isSignedIn() && request.resource.data.applicantId == request.auth.uid
                     && request.resource.data.status == 'PENDING';
+      // Only a pending request can be decided, so the accept reward is paid once.
       allow update: if isSignedIn() && resource.data.playlistOwnerId == request.auth.uid
+                    && resource.data.status == 'PENDING'
                     && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
                     && request.resource.data.status in ['ACCEPTED', 'REJECTED'];
       allow delete: if isSignedIn() && (resource.data.playlistOwnerId == request.auth.uid || resource.data.applicantId == request.auth.uid);
@@ -144,7 +180,8 @@ service cloud.firestore {
                     && request.resource.data.inviteeId == request.auth.uid
                     && request.resource.data.inviterId is string
                     && request.resource.data.inviterId != request.auth.uid;
-      allow update, delete: if false;
+      allow update: if false;
+      allow delete: if isSignedIn() && (request.auth.uid == inviteeId || request.auth.uid == resource.data.inviterId);
     }
   }
 }

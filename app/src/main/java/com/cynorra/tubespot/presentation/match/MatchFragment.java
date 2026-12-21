@@ -171,6 +171,12 @@ public class MatchFragment extends Fragment implements MatchDetailBottomSheetFra
         NavHostFragment.findNavController(this).navigate(R.id.nav_chat, args, navOptions);
     }
 
+    void reloadMatches() {
+        if (viewModel != null) {
+            viewModel.loadMatches();
+        }
+    }
+
     private void loadInterstitialAd() {
         AdRequest adRequest = new AdRequest.Builder().build();
         InterstitialAd.load(requireContext(), getString(R.string.admob_interstitial_match_unit_id), adRequest,
